@@ -24,6 +24,10 @@
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(120,90,20,0.05), 0 8px 24px rgba(120,90,20,0.07);
 }
+/* Enlaces escritos dentro de una tarjeta (p. ej. en Info): el tema oscuro de Fandom
+   los pinta claros, ilegibles sobre crema. Va aquí arriba para que las reglas
+   más concretas de abajo (nombres, Wattpad…) sigan mandando. */
+.arc-bloque a, .arc-bloque a:visited { color: #8A6D00; }
 .arc-provisional {
   display: inline-block;
   font-size: 11px;
@@ -79,13 +83,15 @@
   gap: 18px;
   min-height: 64px;
   padding: 10px 14px;
-  border-top: 1px solid #E9DDBE;
+  position: relative;
   border-radius: 12px;
   cursor: pointer;
   background: linear-gradient(100deg, rgba(255,228,148,0.45), rgba(255,228,148,0.12)) no-repeat;
   background-size: 0% 100%;
   transition: background-size 0.45s ease;
 }
+/* línea fina entre filas, recta (un borde con esquinas redondeadas salía curvado en los extremos) */
+.arc-mc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: #E9DDBE; }
 .arc-mc-num { font-size: 24px; font-weight: 700; color: #E6C65C; transition: color 0.3s; }
 .arc-mc-nombre {
   font-size: 19px;
@@ -248,46 +254,22 @@
 .arc-pie-linea { font-size: 14px; color: #A0AEC0; margin: 2px 0 10px; }
 .arc-pie-enlaces a, .arc-pie-enlaces a:visited { margin: 0 10px; font-family: "Fraunces", Georgia, serif; font-weight: 600; color: #E6C65C; text-decoration: none; }
 
-/* ===== Entrada mística (solo CSS, ~1.4 s) ===== */
+/* ===== Entrada suave (solo CSS, ~0.9 s) =====
+   Sin velo ni destello: sobre el fondo negro de Fandom se veían como un fogonazo amarillo.
+   Los bloques solo aparecen uno tras otro. */
 .arc { position: relative; }
-/* Velo de luz que se disuelve */
-.arc::before {
-  content: ""; position: absolute; top: -12px; left: -12px; right: -12px; bottom: -12px; z-index: 3;
-  border-radius: 18px;
-  background: radial-gradient(ellipse 60% 40% at 50% 18%, rgba(255,248,220,0.98), rgba(244,236,216,0.96) 70%);
-  animation: arc-velo 1.4s ease 0.15s both;
-}
-/* Anillo dorado que se expande como un destello */
-.arc::after {
-  content: ""; position: absolute; z-index: 4; left: 50%; top: 110px;
-  width: 90px; height: 90px; margin-left: -45px; border-radius: 50%;
-  border: 2px solid rgba(255,228,148,0.9);
-  box-shadow: 0 0 24px 6px rgba(255,228,148,0.55), inset 0 0 18px rgba(255,228,148,0.5);
-  animation: arc-halo 1.3s ease-out both;
-}
-/* Los bloques se materializan uno tras otro */
-.arc > div { animation: arc-aparecer 0.9s ease both; }
-.arc > div:nth-child(1) { animation-delay: 0.55s; }
-.arc > div:nth-child(2) { animation-delay: 0.7s; }
-.arc > div:nth-child(3) { animation-delay: 0.85s; }
-.arc > div:nth-child(4) { animation-delay: 1s; }
-.arc > div:nth-child(n+5) { animation-delay: 1.1s; }
+.arc > div { animation: arc-aparecer 0.6s ease both; }
+.arc > div:nth-child(1) { animation-delay: 0.05s; }
+.arc > div:nth-child(2) { animation-delay: 0.15s; }
+.arc > div:nth-child(3) { animation-delay: 0.25s; }
+.arc > div:nth-child(4) { animation-delay: 0.35s; }
+.arc > div:nth-child(n+5) { animation-delay: 0.45s; }
 /* El nombre termina con un pulso de luz */
-.arc-logo { animation: arc-pulso 1.6s ease 1s both, arc-brillo 4s ease-in-out 2.6s infinite alternate; }
+.arc-logo { animation: arc-pulso 1.6s ease 0.4s both, arc-brillo 4s ease-in-out 2s infinite alternate; }
 
-@keyframes arc-velo {
-  0% { opacity: 1; visibility: visible; }
-  60% { opacity: 0.6; }
-  100% { opacity: 0; visibility: hidden; }
-}
-@keyframes arc-halo {
-  0% { transform: scale(0.3); opacity: 0; visibility: visible; }
-  35% { opacity: 1; }
-  100% { transform: scale(2.4); opacity: 0; visibility: hidden; }
-}
 @keyframes arc-aparecer {
-  0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 @keyframes arc-pulso {
   0% { text-shadow: 0 0 0 rgba(255,228,148,0); }
@@ -296,9 +278,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arc::before, .arc::after { display: none; }
   .arc > div, .arc-logo { animation: none; }
 }
+
+/* ===== Página oscura de Fandom =====
+   El wiki tiene fondo negro: las tarjetas son crema, pero todo lo que va FUERA
+   de una tarjeta (relaciones, galería, lore, pie, volver) tiene que ser claro. */
+.arc-bloque, .arc-header { box-shadow: 0 10px 30px rgba(0,0,0,0.45); border-color: #3A3222; }
+.arc-perfil-seccion { color: #EDE6D6; }
+.arc-perfil-seccion a, .arc-perfil-seccion a:visited { color: #FFE494; }
+.arc-perfil-seccion .arc-lorem, .arc-pie .arc-lorem { color: #B8AE98; opacity: 0.9; }
+.arc-perfil-seccion ul { margin-top: 4px; }
+.arc-perfil-seccion li { padding: 2px 0; }
+.arc-volver { margin-bottom: 14px; }
+.arc-volver a, .arc-volver a:visited { color: #FFE494; text-decoration: none; }
+.arc-volver a:hover { text-decoration: underline; }
+.arc-galeria-vacia div { opacity: 0.35; }
+.arc-pie-linea { color: #B8AE98; }
+.arc-pie-enlaces a:hover { color: #FFE494; }
 
 /* ===== Tablet: encabezado apilado (igual que la web) ===== */
 @media (max-width: 900px) {

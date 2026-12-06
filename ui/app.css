@@ -73,7 +73,7 @@ h2::before{content:"";width:18px;height:14px;flex:0 0 18px;border-radius:4px;
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:start}
 .pv{position:sticky;top:28px;padding:10px;background:var(--mint);border-color:var(--mint2)}
 .pv-lbl{font-family:var(--head);font-size:15px;color:var(--jungle);padding:4px 8px 10px}
-.pv iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:420px;border:0;border-radius:16px;background:#F3EAD8}
+.pv iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:420px;border:0;border-radius:16px;background:#121212}
 
 /* ---------- fields ---------- */
 .f{display:block;margin-bottom:12px}

@@ -228,10 +228,9 @@
   }
   function previewDoc(body) {
     return "<!doctype html><html><head><meta charset=\"utf-8\"><style>" + D.commonCss + "\n" + D.designCss +
-      // page background as on the reference: warm cream → soft gold
-      "\nhtml{background:#F3EAD8}body{margin:0;padding:24px 34px 40px;min-height:100vh;font-family:Nunito,system-ui,sans-serif;" +
-      "background:linear-gradient(110deg,#F3EBDC 0%,#F2E6C9 55%,#F1DDB0 100%) fixed}" +
-      ".main-container .arc{max-width:656px;margin:0}a{color:#8A6D00}" +
+      // page background as on the live wiki: Fandom's dark theme (black page, links in the theme color)
+      "\nhtml{background:#121212}body{margin:0;padding:24px 34px 40px;min-height:100vh;font-family:Nunito,system-ui,sans-serif;background:#121212;color:#E6E6E6}" +
+      ".main-container .arc{max-width:656px;margin:0}a{color:#E6C65C}" +
       // the live preview reloads while typing: skip the design's entrance animation so it doesn't flash
       ".arc::before,.arc::after{display:none!important}.arc>div,.arc-logo{animation:none!important}" +
       ".pv-gal{display:flex;flex-wrap:wrap;gap:10px}.pv-gal img{width:120px;height:120px;object-fit:cover;border-radius:8px}</style></head>" +

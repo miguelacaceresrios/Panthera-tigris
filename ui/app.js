@@ -1,6 +1,6 @@
-// Harimau — app logic. Inlined into "Harimau.html" by build.mjs.
+// Panthera tigris — app logic. Inlined into "Panthera-tigris.html" by build.mjs.
 // window.DATA comes from build.mjs: { wiki, homePage, homeText, designCss, commonCss, steps[] }
-// Made for someone young with no tech background: few words, one big button, live preview always visible.
+// Made for someone young with no tech background: you see your wiki page, tap what you want to change, one big button to publish.
 (function () {
   "use strict";
   var D = window.DATA;
@@ -11,7 +11,7 @@
     en: {
       tab_home: "Home page", tab_char: "Characters", tab_setup: "Setup",
       status_ok: "✓ On the wiki", status_no: "Not on the wiki yet", publish: "Put it on the wiki",
-      preview: "This is how it will look",
+      preview: "This is how it will look", tapHint: "Tap whatever you want to change", ok: "Done", tag: "Label", type: "Type",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
       addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", del: "Remove",
@@ -41,7 +41,7 @@
     es: {
       tab_home: "Portada", tab_char: "Personajes", tab_setup: "Instalación",
       status_ok: "✓ En el wiki", status_no: "Aún no está en el wiki", publish: "Ponerlo en el wiki",
-      preview: "Así se va a ver",
+      preview: "Así se va a ver", tapHint: "Toca lo que quieras cambiar", ok: "Listo", tag: "Etiqueta", type: "Tipo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
       addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", del: "Quitar",
@@ -71,7 +71,7 @@
     ms: {
       tab_home: "Halaman utama", tab_char: "Watak", tab_setup: "Pemasangan",
       status_ok: "✓ Sudah ada di wiki", status_no: "Belum ada di wiki", publish: "Letak di wiki",
-      preview: "Beginilah rupanya nanti",
+      preview: "Beginilah rupanya nanti", tapHint: "Sentuh apa yang kamu mahu ubah", ok: "Siap", tag: "Label", type: "Jenis",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
       addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", del: "Buang",
@@ -200,28 +200,32 @@
     var m = String(h.wattpad_url || "").match(/wattpad\.com\/user\/([^\/?#]+)/);
     return m ? m[1] : "summeryummez";
   }
+  // data-edit="path" marks what you can tap in the preview to jump to its box
+  function E(p) { return ' data-edit="' + p + '"'; }
   function homePreview(h) {
     var lore = h_(h.lore_url);
-    var mc = h.main.filter(function (m) { return m.nombre.trim(); }).map(function (m, i) {
-      return '<div class="arc-mc"><span class="arc-mc-num">' + String(i + 1).padStart(2, "0") + '</span><span class="arc-mc-nombre"><a href="#">' + h_(m.nombre) + "</a></span></div>";
+    var n = 0, mc = h.main.map(function (m, i) {
+      if (!m.nombre.trim()) return "";
+      return '<div class="arc-mc"' + E("home.main." + i + ".nombre") + '><span class="arc-mc-num">' + String(++n).padStart(2, "0") + '</span><span class="arc-mc-nombre"><a href="#">' + h_(m.nombre) + "</a></span></div>";
     }).join("");
-    var sc = h.side.filter(function (m) { return m.nombre.trim(); }).map(function (m) {
-      return '<div class="arc-sc"><div class="arc-sc-retrato">' + (m.imagen.trim() ? '<img src="' + h_(fileUrl(m.imagen)) + '" alt="">' : "") + "</div>" +
+    var sc = h.side.map(function (m, i) {
+      if (!m.nombre.trim()) return "";
+      return '<div class="arc-sc"' + E("home.side." + i + ".nombre") + '><div class="arc-sc-retrato">' + (m.imagen.trim() ? '<img src="' + h_(fileUrl(m.imagen)) + '" alt="">' : "") + "</div>" +
         '<div class="arc-sc-nombre"><a href="#">' + h_(m.nombre) + "</a></div>" + (m.etiqueta.trim() ? '<span class="arc-sc-etiqueta">' + h_(m.etiqueta) + "</span>" : "") + "</div>";
     }).join("");
     var body =
       '<div class="arc"><div class="arc-bloque arc-header"><div class="arc-header-logo"><div class="arc-eyebrow">Archive</div>' +
-      '<div class="arc-logo">' + (h.logo_imagen.trim() ? '<img src="' + h_(fileUrl(h.logo_imagen)) + '" width="320" alt="">' : h_(h.nombre || "The Powerful Club")) + "</div></div>" +
-      '<div class="arc-header-divisor"></div><div class="arc-header-derecha">' + (h.derecha.trim() ? '<div class="arc-header-texto">' + inline(h.derecha) + "</div>" : "") +
+      '<div class="arc-logo"' + E(h.logo_imagen.trim() ? "home.logo_imagen" : "home.nombre") + '>' + (h.logo_imagen.trim() ? '<img src="' + h_(fileUrl(h.logo_imagen)) + '" width="320" alt="">' : h_(h.nombre || "The Powerful Club")) + "</div></div>" +
+      '<div class="arc-header-divisor"></div><div class="arc-header-derecha"' + E("home.derecha") + '>' + (h.derecha.trim() ? '<div class="arc-header-texto">' + inline(h.derecha) + "</div>" : "") +
       '<div class="arc-nav"><a href="#info">Info</a> <a href="#mc">Main Character</a> <a href="#sc">Side Character</a> <a href="' + lore + '" target="_blank">Lore</a></div></div></div>' +
-      '<div class="arc-bloque arc-info" id="info"><div class="arc-titulo">Info</div>' + blocks(h.info) + "</div>" +
-      '<div class="arc-bloque"><div class="arc-titulo" id="mc">Main Character</div>' + mc + '<div class="arc-separador"></div>' +
-      '<div class="arc-titulo" id="sc">Side Character</div><div class="arc-sc-grid">' + sc + "</div></div>" +
-      '<div class="arc-final"><div class="arc-final-izq"><div class="arc-lore"><a href="' + lore + '" target="_blank">↗ Lore <span class="arc-lore-hint">Read on Wattpad</span></a></div>' +
-      '<div class="arc-bloque arc-wattpad"><a href="' + h_(h.wattpad_url) + '" target="_blank"><span class="arc-eyebrow arc-wattpad-eyebrow">Follow the author</span>' +
+      '<div class="arc-bloque arc-info" id="info"' + E("home.info") + '><div class="arc-titulo">Info</div>' + blocks(h.info) + "</div>" +
+      '<div class="arc-bloque"><div class="arc-titulo" id="mc">Main Character</div>' + mc + '<div class="pv-add"' + E("add:main") + ">" + t("addMC") + "</div>" + '<div class="arc-separador"></div>' +
+      '<div class="arc-titulo" id="sc">Side Character</div><div class="arc-sc-grid">' + sc + "</div>" + '<div class="pv-add"' + E("add:side") + ">" + t("addSC") + "</div></div>" +
+      '<div class="arc-final"><div class="arc-final-izq"><div class="arc-lore"' + E("home.lore_url") + '><a href="' + lore + '" target="_blank">↗ Lore <span class="arc-lore-hint">Read on Wattpad</span></a></div>' +
+      '<div class="arc-bloque arc-wattpad"' + E("home.wattpad_url") + '><a href="' + h_(h.wattpad_url) + '" target="_blank"><span class="arc-eyebrow arc-wattpad-eyebrow">Follow the author</span>' +
       '<span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@' + h_(wpUser(h)) + '</span><span class="arc-wattpad-cta">View profile ↗</span></a></div></div>' +
-      '<div class="arc-bloque arc-por-que"><div class="arc-por-que-titulo">Why I wanted to make this fandom</div>' + blocks(h.por_que) + "</div></div>" +
-      '<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre">' + h_(h.nombre || "The Powerful Club") + "</div>" +
+      '<div class="arc-bloque arc-por-que"' + E("home.por_que") + '><div class="arc-por-que-titulo">Why I wanted to make this fandom</div>' + blocks(h.por_que) + "</div></div>" +
+      '<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre"' + E("home.nombre") + '>' + h_(h.nombre || "The Powerful Club") + "</div>" +
       '<div class="arc-pie-linea">A magical kingdom, dreamed up since 2021.</div>' +
       '<div class="arc-pie-enlaces"><a href="' + lore + '" target="_blank">Lore ↗</a> <a href="' + h_(h.wattpad_url) + '" target="_blank">Wattpad ↗</a></div></div></div>';
     return previewDoc(body);
@@ -233,8 +237,14 @@
       ".main-container .arc{max-width:656px;margin:0}a{color:#E6C65C}" +
       // the live preview reloads while typing: skip the design's entrance animation so it doesn't flash
       ".arc::before,.arc::after{display:none!important}.arc>div,.arc-logo{animation:none!important}" +
-      ".pv-gal{display:flex;flex-wrap:wrap;gap:10px}.pv-gal img{width:120px;height:120px;object-fit:cover;border-radius:8px}</style></head>" +
-      '<body class="skin-fandomdesktop"><div class="main-container">' + body + "</div></body></html>";
+      ".pv-gal{display:flex;flex-wrap:wrap;gap:10px}.pv-gal img{width:120px;height:120px;object-fit:cover;border-radius:8px}" +
+      "[data-edit]{cursor:pointer;border-radius:8px;transition:outline-color .15s}[data-edit]:hover{outline:2px dashed #E07A2E;outline-offset:4px}" +
+      // "+ Add" buttons only exist in the preview, never on the wiki
+      ".pv-add{margin:12px 0 4px;padding:10px 14px;border:2px dashed #E07A2E;border-radius:12px;color:#E07A2E;font:700 15px Nunito,system-ui,sans-serif;text-align:center}" +
+      ".pv-add:hover{background:rgba(224,122,46,.12);outline:none!important}</style></head>" +
+      '<body class="skin-fandomdesktop"><div class="main-container">' + body + "</div>" +
+      "<script>document.addEventListener('click',function(e){var el=e.target.closest('[data-edit]');if(!el)return;e.preventDefault();" +
+      "parent.postMessage({edit:el.getAttribute('data-edit')},'*');});<\/script></body></html>";
   }
 
   // Mirrors wiki-files/Plantilla-Perfil.wiki. Keep it in sync if that template changes.
@@ -246,26 +256,26 @@
     function has(k) { return String(c[k] || "").trim(); }
     // every stat is always shown; empty ones say "Lorem ipsum" (same as the template)
     var stats = [["pronouns", "Pronouns"], ["age", "Age"], ["height", "Height"], ["birthdate", "Birthdate"], ["powers", "Powers"], ["species", "Species"], ["role", "Role"]]
-      .map(function (s) { return "<div><b>" + s[1] + ":</b> " + (has(s[0]) ? inline(c[s[0]]) : LOREM) + "</div>"; }).join("");
-    function box(cls, label, html) { return '<div class="' + cls + '"><div class="arc-perfil-campo-titulo">' + label + "</div>" + html + "</div>"; }
+      .map(function (s) { return "<div" + E("char." + s[0]) + "><b>" + s[1] + ":</b> " + (has(s[0]) ? inline(c[s[0]]) : LOREM) + "</div>"; }).join("");
+    function box(cls, label, html, p) { return '<div class="' + cls + '"' + E(p) + '><div class="arc-perfil-campo-titulo">' + label + "</div>" + html + "</div>"; }
     var rel = String(c.relationships || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
     var gal = String(c.gallery || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
     var img = has("image") ? '<img src="' + h_(fileUrl(c.image)) + '" alt="">' : "";
     var photo = has("framed")
-      ? '<div class="arc-enmarcada">' + img + "</div>"
-      : '<div class="arc-polaroid"><div class="arc-polaroid-foto">' + img + '</div><div class="arc-polaroid-nombre">' + name + "</div></div>";
+      ? '<div class="arc-enmarcada"' + E("char.image") + '>' + img + "</div>"
+      : '<div class="arc-polaroid"' + E("char.image") + '><div class="arc-polaroid-foto">' + img + '</div><div class="arc-polaroid-nombre">' + name + "</div></div>";
     var body =
       '<div class="arc"><div class="arc-volver"><a href="#">← Back to home</a></div>' +
-      '<div class="arc-bloque arc-perfil-top"><div class="arc-perfil-datos"><div class="arc-perfil-categoria">' + cat + "</div>" +
-      '<div class="arc-perfil-nombre">' + name + '</div><div class="arc-perfil-stats">' + stats + "</div></div>" + photo + "</div>" +
-      box("arc-bloque arc-perfil-caja", "Appearance", has("appearance") ? blocks(c.appearance) : LOREM_LONG) +
-      box("arc-bloque arc-perfil-caja", "Personality", has("personality") ? blocks(c.personality) : LOREM_LONG) +
+      '<div class="arc-bloque arc-perfil-top"><div class="arc-perfil-datos"><div class="arc-perfil-categoria"' + E("char.category") + '>' + cat + "</div>" +
+      '<div class="arc-perfil-nombre"' + E("char.name") + '>' + name + '</div><div class="arc-perfil-stats">' + stats + "</div></div>" + photo + "</div>" +
+      box("arc-bloque arc-perfil-caja", "Appearance", has("appearance") ? blocks(c.appearance) : LOREM_LONG, "char.appearance") +
+      box("arc-bloque arc-perfil-caja", "Personality", has("personality") ? blocks(c.personality) : LOREM_LONG, "char.personality") +
       box("arc-perfil-seccion", "Relationships", "<ul>" + (rel.length
         ? rel.map(function (l) { return "<li>" + inline(l.replace(/^\*\s*/, "")) + "</li>"; }).join("")
-        : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>") +
+        : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>", "char.relationships") +
       box("arc-perfil-seccion arc-galeria", "Gallery", gal.length
         ? '<div class="pv-gal">' + gal.map(function (g) { return '<img src="' + h_(fileUrl(g)) + '" alt="">'; }).join("") + "</div>"
-        : '<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>') +
+        : '<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>', "char.gallery") +
       "</div>";
     return previewDoc(body);
   }
@@ -351,13 +361,8 @@
     else ctl = '<input data-p="' + path + '" value="' + val + '" placeholder="' + esc(opts.ph || "") + '">';
     return '<label class="f">' + (label ? "<span>" + esc(label) + "</span>" : "") + ctl + (opts.hint ? "<small>" + esc(opts.hint) + "</small>" : "") + "</label>";
   }
+
   function card(title, body) { return '<section class="card"><div class="wc"><h2>' + esc(title) + "</h2>" + body + "</div></section>"; }
-  function more(title, body) { return '<details class="card more"><summary>' + esc(title) + '</summary><div class="wc">' + body + "</div></details>"; }
-  function inp(path, ph) { return '<input data-p="' + path + '" value="' + esc(getP(path)) + '" placeholder="' + esc(ph) + '">'; }
-  function rowBtns(list, i) {
-    return '<button class="ib" title="' + t("up") + '" data-act="up" data-l="' + list + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
-      '<button class="ib del" title="' + t("del") + '" data-act="del" data-l="' + list + '" data-i="' + i + '">✕</button>';
-  }
 
   // page header: what you're editing, whether it's on the wiki, and the one big button
   function head(key, title) {
@@ -366,21 +371,21 @@
   }
   function stateHtml(key) { var ok = isFresh(key); return '<span class="state' + (ok ? " ok" : "") + '">' + (ok ? t("status_ok") : t("status_no")) + "</span>"; }
 
-  // editor on the left, live preview on the right
-  function page(editor, doc) {
-    return '<div class="page"><div class="stack">' + editor + "</div>" +
-      '<section class="card pv"><div class="pv-lbl">' + t("preview") + '</div><iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe></section></div>';
+  // the wiki page itself is the editor: tap something and a small card opens with just that box
+  function stage(doc, foot) {
+    return '<section class="card pv stage"><div class="pv-lbl"><span class="hand">' + ICON.tap + "</span>" + t("tapHint") + "</div>" +
+      '<iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe></section>' + (foot ? '<div class="foot">' + foot + "</div>" : "");
   }
   function currentDoc() { return S.tab === "home" ? homePreview(S.home) : (curChar() ? charPreview(curChar(), S.cur) : ""); }
   var pvTimer;
-  function refreshPreview() {
+  function refreshPreview(now) {
     clearTimeout(pvTimer);
     pvTimer = setTimeout(function () {
       var f = $("pv"); if (!f) return;
       var y = 0; try { y = f.contentWindow.scrollY; } catch (e) {}
       f.onload = function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
       f.srcdoc = currentDoc();
-    }, 300);
+    }, now ? 0 : 300);
   }
   function refreshStatus() {
     var st = $("state"); if (st) st.innerHTML = stateHtml(S.tab === "home" ? "home" : "char");
@@ -390,6 +395,7 @@
   /* ---------------- look: tiger icon, menu icons, avatars ---------------- */
   var TIGER = (document.getElementById("tiger-svg") || {}).innerHTML || "";
   var ICON = {
+    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4.6 15a2 2 0 0 1 3.2-2.4L9 14"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     char: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5"/><path d="M14 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.4 4.6 4.5"/></svg>',
     setup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
@@ -399,37 +405,9 @@
   function avColor(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return AV[Math.abs(h) % AV.length]; }
   function initials(s) { var p = String(s).trim().split(/s+/); return ((p[0] || "")[0] || "?").toUpperCase() + (p[1] ? p[1][0].toUpperCase() : ""); }
 
-  function hello() {
-    var list = charList(), on = list.filter(function (c) { return S.chars[c.title] && S.pub["char:" + c.title] === hash(charText(S.chars[c.title])); }).length;
-    var stat = function (n, label) { return '<div class="stat"><b class="big-num">' + n + "</b><span>" + label + "</span></div>"; };
-    return '<div class="hello"><div class="txt"><h1>' + t("hello") + "</h1><p>" + t("helloSub") + "</p></div>" +
-      '<div class="stats">' + stat(S.home.main.filter(function (m) { return m.nombre.trim(); }).length, t("stat_mc")) +
-      stat(S.home.side.filter(function (m) { return m.nombre.trim(); }).length, t("stat_sc")) + stat(on + " / " + list.length, t("stat_prof")) + "</div></div>";
-  }
-
   /* ---------------- views ---------------- */
   function viewHome() {
-    var h = S.home;
-    var mc = h.main.map(function (m, i) {
-      return '<div class="row"><span class="n">' + String(i + 1).padStart(2, "0") + "</span>" + inp("home.main." + i + ".nombre", t("ph_name")) + rowBtns("main", i) + "</div>";
-    }).join("");
-    var sc = h.side.map(function (m, i) { return '<div class="row">' + inp("home.side." + i + ".nombre", t("ph_name")) + rowBtns("side", i) + "</div>"; }).join("");
-    var scExtra = h.side.map(function (m, i) {
-      return '<div class="row"><span class="who">' + esc(m.nombre || "—") + "</span>" + inp("home.side." + i + ".imagen", t("ph_img")) + inp("home.side." + i + ".etiqueta", t("ph_tag")) + "</div>";
-    }).join("");
-    return hello() + head("home", t("tab_home")) + page(
-      card(t("info"), field("", "home.info", { area: true, ph: t("info_ph") })) +
-      card(t("mc"), mc + '<button class="btn sm" data-act="add" data-l="main">' + t("addMC") + "</button>") +
-      card(t("sc"), sc + '<button class="btn sm" data-act="add" data-l="side">' + t("addSC") + "</button>" +
-        (h.side.length ? '<details class="inner"><summary>' + t("scExtra") + "</summary>" + scExtra + "</details>" : "")) +
-      card(t("why"), field("", "home.por_que", { area: true })) +
-      more(t("more"),
-        '<div class="two">' + field(t("f_nombre"), "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png" }) + "</div>" +
-        field(t("f_derecha"), "home.derecha") +
-        '<div class="two">' + field(t("lore"), "home.lore_url") + field(t("wattpad"), "home.wattpad_url") + "</div>" +
-        field(t("wpUser"), "home.wattpad_usuario", { ph: wpUser(h) }) +
-        '<button class="link" data-act="undo">' + t("undo") + "</button>"),
-      homePreview(h));
+    return head("home", t("tab_home")) + stage(homePreview(S.home), '<button class="link" data-act="undo">' + t("undo") + "</button>");
   }
 
   function renderPills() {
@@ -445,19 +423,7 @@
     var c = curChar();
     var pills = '<section class="card"><div class="pills" id="pills"></div></section>';
     if (!c) return pills + '<section class="card"><div class="empty">' + t("noChars") + "</div></section>";
-    var catBtn = function (v, label) { return '<button class="tog' + (c.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
-    return pills + head("char", c.name || S.cur) + page(
-      card(t("f_name"), field("", "char.name") +
-        '<div class="togs">' + catBtn("MC", t("catMC")) + catBtn("SC", t("catSC")) + "</div>" +
-        field(t("f_image"), "char.image", { ph: "Haley.png", hint: t("picHint") })) +
-      card(t("powers"), '<div class="two">' + ["pronouns", "age", "height", "birthdate", "powers", "species", "role"].map(function (k) { return field(t(k), "char." + k); }).join("") + "</div>") +
-      card(t("personality"), field(t("appearance"), "char.appearance", { area: true }) + field(t("personality"), "char.personality", { area: true })) +
-      card(t("rel"), field("", "char.relationships", { area: true, ph: t("h_rel") })) +
-      more(t("more"),
-        '<label class="check"><input type="checkbox" data-act="framed"' + (c.framed ? " checked" : "") + "> " + t("f_framed") + "</label>" +
-        field(t("gallery"), "char.gallery", { area: true, hint: t("h_gal"), ph: "Picture1.png\nPicture2.png" }) +
-        '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>"),
-      charPreview(c, S.cur));
+    return pills + head("char", c.name || S.cur) + stage(charPreview(c, S.cur), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
   }
 
   function viewSetup() {
@@ -486,10 +452,69 @@
     ["en", "es", "ms"].forEach(function (l) { $("l-" + l).className = S.lang === l ? "on" : ""; });
   }
   function render() {
+    closeSheet();
     document.documentElement.lang = S.lang;
     $("view").innerHTML = S.tab === "home" ? viewHome() : S.tab === "char" ? viewChar() : viewSetup();
     renderTabs(); renderPills();
     if (S.tab !== "setup") refreshStatus();
+  }
+
+  /* ---------------- small edit card (opens when you tap the page) ---------------- */
+  var STATS = ["pronouns", "age", "height", "birthdate", "powers", "species", "role"];
+  var sheetPath = null;
+  function sheetFor(p) {
+    var m = p.match(/^home\.(main|side)\.(\d+)\./);
+    if (m) {
+      var l = m[1], i = +m[2], base = "home." + l + "." + i + ".";
+      var body = field("", base + "nombre", { ph: t("ph_name") });
+      if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint") }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
+      body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ " + t("up") + "</button>" +
+        '<button class="btn sm del" data-act="del" data-l="' + l + '" data-i="' + i + '">✕ ' + t("del") + "</button></div>";
+      return [t(l === "main" ? "mc" : "sc"), body];
+    }
+    var k = p.split(".")[1];
+    switch (p) {
+      case "home.nombre": case "home.logo_imagen":
+        return [t("f_nombre"), field("", "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png", hint: t("picHint") })];
+      case "home.derecha": return [t("f_derecha"), field("", "home.derecha", { area: true })];
+      case "home.info": return [t("info"), field("", "home.info", { area: true, ph: t("info_ph") })];
+      case "home.por_que": return [t("why"), field("", "home.por_que", { area: true })];
+      case "home.lore_url": return [t("lore"), field("", "home.lore_url", { ph: "https://www.wattpad.com/story/…" })];
+      case "home.wattpad_url": return ["Wattpad", field(t("wattpad"), "home.wattpad_url") + field(t("wpUser"), "home.wattpad_usuario", { ph: wpUser(S.home) })];
+      case "char.name": return [t("f_name"), field("", "char.name")];
+      case "char.category":
+        var c = curChar(), tog = function (v, label) { return '<button class="tog' + (c.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
+        return [t("type"), '<div class="togs">' + tog("MC", t("catMC")) + tog("SC", t("catSC")) + "</div>"];
+      case "char.image":
+        return [t("f_image"), field("", "char.image", { ph: "Haley.png", hint: t("picHint") }) +
+          '<label class="check"><input type="checkbox" data-act="framed"' + (curChar().framed ? " checked" : "") + "> " + t("f_framed") + "</label>"];
+      case "char.appearance": case "char.personality": return [t(k), field("", p, { area: true })];
+      case "char.relationships": return [t("rel"), field("", p, { area: true, ph: t("h_rel") })];
+      case "char.gallery": return [t("gallery"), field("", p, { area: true, hint: t("h_gal"), ph: "Picture1.png\nPicture2.png" })];
+    }
+    if (STATS.indexOf(k) >= 0) return [t(k), field("", p)];
+    return null;
+  }
+  function openSheet(p) {
+    var it = sheetFor(p); if (!it) return;
+    sheetPath = p;
+    var sh = $("sheet");
+    if (!sh) { sh = document.createElement("div"); sh.id = "sheet"; document.body.appendChild(sh); }
+    sh.innerHTML = '<div class="sh-head"><b>' + esc(it[0]) + '</b><button class="ib" data-act="shclose" title="' + t("ok") + '">✕</button></div>' + it[1] +
+      '<button class="btn pri wide" data-act="shclose">' + t("ok") + " ✓</button>";
+    sh.className = "sheet show";
+    var el = sh.querySelector("input:not([type=checkbox]),textarea");
+    if (el) {
+      el.focus({ preventScroll: true });
+      if (el.setSelectionRange) try { el.setSelectionRange(el.value.length, el.value.length); } catch (x) {}
+    }
+  }
+  function closeSheet() { var sh = $("sheet"); if (sh) sh.className = "sheet"; sheetPath = null; }
+  // something changed that the card doesn't type itself (add, move, type…): redraw page and card
+  function changed(reopen) { save(); refreshPreview(true); refreshStatus(); if (reopen) openSheet(reopen); else closeSheet(); }
+  function addItem(l) {
+    S.home[l].push(l === "main" ? { nombre: "", pagina: "" } : { nombre: "", imagen: "", etiqueta: "", pagina: "" });
+    changed("home." + l + "." + (S.home[l].length - 1) + ".nombre");
   }
 
   /* ---------------- "put it on the wiki" window ---------------- */
@@ -518,16 +543,19 @@
   var A = {
     tab: function (el) { S.tab = el.getAttribute("data-tab"); save(); render(); },
     lang: function (el) { S.lang = el.getAttribute("data-v") || "en"; save(); render(); },
-    add: function (el) { var l = el.getAttribute("data-l"); S.home[l].push(l === "main" ? { nombre: "", pagina: "" } : { nombre: "", imagen: "", etiqueta: "", pagina: "" }); save(); render(); },
-    del: function (el) { S.home[el.getAttribute("data-l")].splice(+el.getAttribute("data-i"), 1); save(); render(); },
-    up: function (el) { var a = S.home[el.getAttribute("data-l")], i = +el.getAttribute("data-i"); var x = a[i]; a[i] = a[i - 1]; a[i - 1] = x; save(); render(); },
+    del: function (el) { S.home[el.getAttribute("data-l")].splice(+el.getAttribute("data-i"), 1); changed(); },
+    up: function (el) {
+      var l = el.getAttribute("data-l"), a = S.home[l], i = +el.getAttribute("data-i"); var x = a[i]; a[i] = a[i - 1]; a[i - 1] = x;
+      changed("home." + l + "." + (i - 1) + ".nombre");
+    },
+    shclose: closeSheet,
     publish: function (el) { var k = el.getAttribute("data-k"); copyOpen(k); showModal(k); },
     again: function () { if (modalKey) { copyOpen(modalKey); toast(t("copied")); } },
     done: function () { var k = modalKey; S.pub[pubKey(k)] = hash(target(k).text); save(); hideModal(); refreshStatus(); toast(t("saved")); },
     close: hideModal,
     undo: function () { if (!confirm(t("confirmUndo"))) return; S.home = parseHome(D.homeText); save(); render(); },
     sel: function (el) { S.cur = el.getAttribute("data-c"); save(); render(); },
-    cat: function (el) { curChar().category = el.getAttribute("data-v"); save(); render(); },
+    cat: function (el) { curChar().category = el.getAttribute("data-v"); changed("char.category"); },
     framed: function (el) { curChar().framed = el.checked ? "yes" : ""; save(); refreshPreview(); refreshStatus(); },
     newchar: function () { var n = (prompt(t("askName")) || "").trim(); if (!n) return; if (!S.chars[n]) S.chars[n] = blankChar(n, "MC"); S.cur = n; save(); render(); },
     rmchar: function () { if (!confirm(t("confirmRemove"))) return; delete S.chars[S.cur]; delete S.pub["char:" + S.cur]; S.cur = null; save(); render(); },
@@ -540,10 +568,17 @@
     var el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
     A[el.getAttribute("data-act")](el);
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hideModal(); closeSheet(); } });
   document.addEventListener("input", function (e) {
     var p = e.target.getAttribute && e.target.getAttribute("data-p"); if (!p) return;
     var r = resolve(p); r.obj[r.k] = e.target.value; save(); refreshStatus(); refreshPreview();
+  });
+
+  // tapped something on the page: open the small card for it ("add:main" / "add:side" add a new character first)
+  window.addEventListener("message", function (e) {
+    var f = $("pv"), p = e.data && e.data.edit;
+    if (!f || e.source !== f.contentWindow || typeof p !== "string") return;
+    if (p === "add:main" || p === "add:side") addItem(p.slice(4)); else openSheet(p);
   });
 
   render();

@@ -1,4 +1,4 @@
-/* Harimau — cozy dashboard look, themed on the Malayan tiger:
+/* Panthera tigris — cozy dashboard look, themed on the Malayan tiger:
    tiger orange + dark stripes, jungle green, warm cream paper. */
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap");
 
@@ -52,28 +52,31 @@ h2::before{content:"";width:18px;height:14px;flex:0 0 18px;border-radius:4px;
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .stack{display:flex;flex-direction:column;gap:var(--gap)}
 
-/* welcome card */
-.hello{display:flex;align-items:center;gap:18px;padding:18px 24px;border-radius:var(--rad);
-  background:linear-gradient(100deg,var(--tiger-soft),#FFF3E0 55%,var(--mint) 100%);border:1px solid var(--line)}
-.hello h1{font-size:26px;margin:0;line-height:1.2}
-.hello p{margin:2px 0 0;color:var(--dim)}
-.hello .txt{flex:1;min-width:0}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{background:var(--paper);border-radius:16px;padding:8px 16px;text-align:center;min-width:92px;border:1px solid var(--line)}
-.stat .big-num{display:block;font-size:22px;color:var(--tiger2);line-height:1.1}
-.stat span{font-size:12px;color:var(--dim)}
-
 /* page header with the big button */
 .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px}
 .head h1{font-size:22px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .state{font-size:13px;font-weight:700;color:var(--tiger2);padding:5px 14px;border-radius:99px;background:var(--tiger-soft)}
 .state.ok{color:var(--jungle);background:var(--mint)}
 
-/* editor left, preview right */
-.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:start}
-.pv{position:sticky;top:28px;padding:10px;background:var(--mint);border-color:var(--mint2)}
-.pv-lbl{font-family:var(--head);font-size:15px;color:var(--jungle);padding:4px 8px 10px}
-.pv iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:420px;border:0;border-radius:16px;background:#121212}
+/* the wiki page itself: tap something to change it */
+.pv{padding:10px;background:var(--mint);border-color:var(--mint2)}
+.pv-lbl{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:18px;color:var(--jungle);padding:6px 8px 12px}
+.hand{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--tiger);color:#fff;animation:nudge 2.4s ease-in-out infinite}
+.hand svg{width:20px;height:20px}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+.pv iframe{display:block;width:100%;height:calc(100vh - 230px);min-height:460px;border:0;border-radius:16px;background:#121212}
+.foot{text-align:center}
+
+/* small card that opens when you tap the page */
+.sheet{position:fixed;right:28px;bottom:28px;z-index:15;width:400px;max-width:calc(100vw - 32px);max-height:calc(100vh - 56px);overflow:auto;
+  padding:18px 20px 20px;border-radius:var(--rad);background:var(--paper);border:2px solid var(--tiger);box-shadow:0 18px 50px rgba(30,50,35,.3);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .18s,transform .18s}
+.sheet.show{opacity:1;transform:none;pointer-events:auto}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh-head b{font-family:var(--head);font-size:20px;font-weight:600}
+.sh-head .ib{flex:0 0 38px;height:38px}
+.sh-row{display:flex;gap:8px;margin:2px 0 14px}
+.btn.del:hover:not(:disabled){border-color:var(--red);color:var(--red)}
 
 /* ---------- fields ---------- */
 .f{display:block;margin-bottom:12px}
@@ -86,20 +89,8 @@ textarea{min-height:110px;resize:vertical;line-height:1.5}
 .check{display:flex;gap:10px;align-items:center;margin-bottom:14px;cursor:pointer;font-weight:600}
 .check input{width:20px;height:20px;accent-color:var(--tiger)}
 
-/* list rows */
-.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.row .n{flex:0 0 34px;font-family:var(--head);color:var(--tiger);font-size:17px;text-align:center}
-.row .who{flex:0 0 90px;font-size:13px;font-weight:700;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row input{flex:1;min-width:0}
-.ib{flex:0 0 38px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--dim);cursor:pointer;font:inherit;font-weight:700}
-.ib:hover:not(:disabled){color:var(--ink);border-color:var(--tiger)} .ib.del:hover{border-color:var(--red);color:var(--red)} .ib:disabled{opacity:.35}
-
-/* collapsible "more" */
-details.more summary,details.inner summary{cursor:pointer;color:var(--dim);font-weight:700;list-style:none}
-details.more summary{padding:15px 22px}
-details.more summary::before,details.inner summary::before{content:"▸ ";color:var(--tiger)} details[open]>summary::before{content:"▾ "}
-details.more .wc{padding-top:0}
-details.inner{margin-top:14px} details.inner summary{font-size:14px;margin-bottom:10px}
+.ib{width:38px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--dim);cursor:pointer;font:inherit;font-weight:700}
+.ib:hover{color:var(--ink);border-color:var(--tiger)}
 
 /* ---------- buttons ---------- */
 .btn{font:inherit;font-weight:800;padding:11px 18px;border-radius:99px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.15s}
@@ -159,7 +150,6 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 .toast{position:fixed;left:50%;bottom:26px;border-radius:99px;padding:12px 22px;background:var(--stripe);color:#fff;font-weight:700;transform:translate(-50%,20px);opacity:0;transition:.25s;pointer-events:none;z-index:30}
 .toast.show{opacity:1;transform:translate(-50%,0)} .toast.bad{background:var(--red)}
 
-@media(max-width:1000px){.page{grid-template-columns:1fr}.pv{position:static}.pv iframe{height:70vh}}
 @media(max-width:760px){
   body{padding:8px}.app{grid-template-columns:1fr;padding:10px;gap:12px;border-radius:22px}
   .side{position:static;min-height:0;gap:10px;padding:12px}
@@ -169,10 +159,9 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   .lang{flex:0 0 150px}
   .wc{padding:14px 16px}
   .two{grid-template-columns:1fr}
-  .hello{flex-direction:column;align-items:flex-start;padding:16px}.hello h1{font-size:22px}
-  .stats{width:100%}.stat{flex:1;min-width:0;padding:8px}
   .head{padding:14px 16px}.head .btn.big{width:100%}
-  .row{flex-wrap:wrap}.row .who{flex-basis:100%}
+  .pv-lbl{font-size:16px}.pv iframe{height:72vh;min-height:0}
+  .sheet{left:0;right:0;bottom:0;width:auto;max-width:none;max-height:75vh;border-radius:22px 22px 0 0;border-width:2px 0 0}
   .pills{gap:10px;padding:14px}.cpill{width:66px}.cpill .av{width:52px;height:52px;font-size:19px}
   .modal{padding:10px}.modal .box{padding:20px}
   .srow{flex-wrap:wrap}.srow .t{flex-basis:100%}

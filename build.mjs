@@ -1,4 +1,4 @@
-// Harimau — genera "Harimau.html" (un solo archivo) a partir de:
+// Panthera tigris — genera "Panthera-tigris.html" (un solo archivo) a partir de:
 //   wiki-files/  → plantillas y portada del wiki
 //   ui/          → aspecto (app.css) y lógica (app.js) de la herramienta
 // Uso: node build.mjs   (vuelve a ejecutarlo tras cambiar algo en wiki-files/ o ui/)
@@ -40,16 +40,16 @@ const json = JSON.stringify(DATA).replace(/</g, "\\u003c");
 const tiger = read("ui", "tiger.svg").trim();
 const favicon = "data:image/svg+xml," + encodeURIComponent(tiger);
 
-writeFileSync(join(DIR, "Harimau.html"), `<!doctype html>
+writeFileSync(join(DIR, "Panthera-tigris.html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Harimau</title>
+<title>Panthera tigris</title>
 <link rel="icon" href="${favicon}">
 <style>
 ${read("ui", "app.css")}
 </style></head><body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><b>Harimau</b><small>The Powerful Club</small></div>
+    <div class="brand"><b>Panthera tigris</b><small>The Powerful Club</small></div>
     <nav id="tabs"></nav>
     <div class="side-foot">
       <div class="lang" title="Language / Idioma / Bahasa"><button data-act="lang" data-v="en" id="l-en">EN</button><button data-act="lang" data-v="es" id="l-es">ES</button><button data-act="lang" data-v="ms" id="l-ms">MS</button></div>
@@ -65,4 +65,4 @@ ${read("ui", "app.css")}
 ${read("ui", "app.js")}
 </script>
 </body></html>`);
-console.log("Harimau.html generado");
+console.log("Panthera-tigris.html generado");

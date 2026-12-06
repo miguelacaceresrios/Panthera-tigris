@@ -2,28 +2,55 @@
 
 Para cambiar **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) sin saber nada de código. [Read in English](README.md) · [Bahasa Melayu](README.ms.md)
 
-## Cómo se usa
+## Paso a paso
 
-1. Abre **Harimau.html** y entra a tu cuenta del wiki.
-2. Escribe en la izquierda. A la derecha ves cómo va a quedar.
-3. Pulsa el botón grande **Ponerlo en el wiki**.
-4. Se abre el wiki. Haz clic en el cuadro de texto, pulsa `Ctrl+A` y luego `Ctrl+V`, y pulsa **Guardar**.
-5. Vuelve y pulsa **¡Listo! Ya lo guardé**.
+### La primera vez
 
-Arriba dice si la página está **en el wiki** o si **aún no está**.
+1. Abre el **enlace de Harimau** (la página de Vercel que te pasaron). También puedes descargar `Harimau.html` de este repo y abrirlo.
+2. En otra pestaña, **entra a tu cuenta** del wiki en Fandom.
+3. Elige tu idioma abajo en el menú lateral: **EN · ES · MS**.
 
-Hay dos pestañas:
+### Cambiar la portada
 
-- **Portada**: Info, personajes principales y secundarios, y "Por qué hice este fandom".
-- **Personajes**: elige un personaje (o pulsa **+ Nuevo**) y rellena su perfil.
+1. Entra en **Portada** en el menú lateral.
+2. Escribe a la izquierda. A la derecha ves cómo va a quedar.
+3. Pulsa el botón naranja grande **Ponerlo en el wiki**. El texto se copia y el wiki se abre en una pestaña nueva.
+4. En esa pestaña, haz clic dentro del cuadro grande de texto. Pulsa `Ctrl+A` y luego `Ctrl+V`.
+5. Pulsa **Guardar**.
+6. Vuelve a Harimau y pulsa **¡Listo! Ya lo guardé**.
 
-Lo que casi nunca se cambia (nombre del wiki, enlaces, galería…) está plegado en **Más opciones**.
+### Cambiar un personaje
 
-**Fotos:** primero se suben al wiki y luego se escribe su nombre (por ejemplo `Haley.png`).
+1. Entra en **Personajes** en el menú lateral.
+2. Haz clic en la foto redonda del personaje, o en **Nuevo** para crear uno.
+3. Rellena lo que quieras. Las casillas vacías salen como "Lorem ipsum" en el wiki.
+4. Después, sigue los pasos 3 a 6 de arriba.
+
+### Bueno saber
+
+- Arriba dice **En el wiki** o **Aún no está en el wiki**. Un punto naranja significa que hay algo pendiente.
+- Lo que escribes se guarda en tu navegador, aunque lo cierres.
+- **Fotos:** súbelas primero al wiki y luego escribe su nombre (por ejemplo `Haley.png`).
+- Lo que casi nunca cambia (nombre del wiki, enlaces, galería…) está en **Más opciones**.
 
 ## Para quien ayuda
 
-La primera vez, el diseño del wiki se instala desde **Instalación (para quien ayuda)**, el enlace al pie del menú lateral. Se hace una vez. Si después cambias una plantilla, ahí aparece como *Actualizado* y solo hay que repetir esa.
+### Instalar el diseño del wiki (una vez)
+
+1. En Harimau, abre **Instalación (para quien ayuda)**, abajo en el menú lateral.
+2. En cada pieza: **Copiar y abrir**, pega en la página del wiki que se abre (`Ctrl+A`, `Ctrl+V`, **Guardar**) y pulsa **Marcar hecho**.
+3. Para editar `MediaWiki:Common.css` hacen falta permisos de administrador del wiki.
+
+### Cambiar la herramienta o el diseño
+
+1. Edita los archivos de `ui/` (la herramienta) o de `wiki-files/` (plantillas y diseño del wiki).
+2. Ejecuta `node build.mjs`. Vuelve a generar `Harimau.html`.
+3. Haz commit y push a GitHub. **Vercel publica la nueva versión solo** en uno o dos minutos.
+4. Si cambiaste algo en `wiki-files/`, Instalación lo marca como *Actualizado*: repite solo esa pieza.
+
+Las vistas previas copian a mano `Plantilla-Portada.wiki` y `Plantilla-Perfil.wiki` (`homePreview` y `charPreview` en `ui/app.js`). Si cambias esas plantillas, actualízalas también.
+
+### Archivos
 
 | Archivo | Qué es |
 |---|---|
@@ -31,5 +58,4 @@ La primera vez, el diseño del wiki se instala desde **Instalación (para quien 
 | `ui/app.css`, `ui/app.js`, `ui/tiger.svg` | Aspecto, lógica e icono del tigre malayo |
 | `wiki-files/` | Plantillas del wiki, CSS del diseño y portada inicial |
 | `build.mjs` | Lo junta todo en el HTML: `node build.mjs` |
-
-Si cambias algo en `wiki-files/` o `ui/`, ejecuta `node build.mjs` y envía el HTML nuevo. Las vistas previas copian a mano `Plantilla-Portada.wiki` y `Plantilla-Perfil.wiki` (funciones `homePreview` y `charPreview` en `ui/app.js`): si cambias esas plantillas, actualízalas también.
+| `vercel.json` | Hace que la dirección principal de Vercel abra Harimau |

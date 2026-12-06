@@ -2,28 +2,55 @@
 
 For changing **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) without knowing any code. [Leer en español](README.es.md) · [Bahasa Melayu](README.ms.md)
 
-## How to use
+## Step by step
 
-1. Open **Harimau.html** and log in to the wiki.
+### The first time
+
+1. Open the **Harimau link** (the Vercel page you were given). You can also download `Harimau.html` from this repo and open it.
+2. In another tab, **log in** to the wiki on Fandom.
+3. Pick your language at the bottom of the side menu: **EN · ES · MS**.
+
+### Changing the home page
+
+1. Go to **Home page** in the side menu.
 2. Type on the left. On the right you see how it will look.
-3. Press the big button **Put it on the wiki**.
-4. The wiki opens. Click in the text box, press `Ctrl+A`, then `Ctrl+V`, and press **Save**.
-5. Come back and press **Done! It's saved**.
+3. Press the big orange button **Put it on the wiki**. The text is copied and the wiki opens in a new tab.
+4. In that tab, click inside the big text box. Press `Ctrl+A`, then `Ctrl+V`.
+5. Press **Save**.
+6. Come back to Harimau and press **Done! It's saved**.
 
-At the top it says whether the page is **on the wiki** or **not on the wiki yet**.
+### Changing a character
 
-There are two tabs:
+1. Go to **Characters** in the side menu.
+2. Click the character's round picture, or **New** to make one.
+3. Fill in what you want. Empty boxes just show "Lorem ipsum" on the wiki.
+4. Then do steps 3 to 6 from above.
 
-- **Home page**: Info, main and side characters, and "Why I made this fandom".
-- **Characters**: pick a character (or press **+ New**) and fill in their profile.
+### Good to know
 
-Things that rarely change (wiki name, links, gallery…) are folded away in **More options**.
-
-**Pictures:** upload them to the wiki first, then type their name (e.g. `Haley.png`).
+- At the top it says **On the wiki** or **Not on the wiki yet**. An orange dot means something is waiting.
+- What you type is saved in your browser, even if you close it.
+- **Pictures:** upload them to the wiki first, then type their name (e.g. `Haley.png`).
+- Things that rarely change (wiki name, links, gallery…) are in **More options**.
 
 ## For the helper
 
-The first time, the wiki design is installed from **Setup (for the helper)**, the link at the bottom of the side menu. It's done once. If you later change a template, it shows up there as *Updated* and only that one needs redoing.
+### Installing the wiki design (once)
+
+1. In Harimau, open **Setup (for the helper)** at the bottom of the side menu.
+2. For each item: **Copy & open**, paste into the wiki page that opens (`Ctrl+A`, `Ctrl+V`, **Save**), then **Mark done**.
+3. Editing `MediaWiki:Common.css` needs wiki admin rights.
+
+### Changing the tool or the design
+
+1. Edit files in `ui/` (the tool) or `wiki-files/` (the wiki templates and design).
+2. Run `node build.mjs`. It rebuilds `Harimau.html`.
+3. Commit and push to GitHub. **Vercel publishes the new version by itself** within a minute or two.
+4. If you changed something in `wiki-files/`, Setup marks it as *Updated*: redo only that item.
+
+The previews copy `Plantilla-Portada.wiki` and `Plantilla-Perfil.wiki` by hand (`homePreview` and `charPreview` in `ui/app.js`). If you change those templates, update them too.
+
+### Files
 
 | File | What it is |
 |---|---|
@@ -31,5 +58,4 @@ The first time, the wiki design is installed from **Setup (for the helper)**, th
 | `ui/app.css`, `ui/app.js`, `ui/tiger.svg` | The tool's look, logic and Malayan tiger icon |
 | `wiki-files/` | Wiki templates, design CSS and the default home page |
 | `build.mjs` | Puts everything into the HTML: `node build.mjs` |
-
-After changing anything in `wiki-files/` or `ui/`, run `node build.mjs` and send the new HTML. The previews copy `Plantilla-Portada.wiki` and `Plantilla-Perfil.wiki` by hand (`homePreview` and `charPreview` in `ui/app.js`): if you change those templates, update them too.
+| `vercel.json` | Makes the main Vercel address open Harimau |

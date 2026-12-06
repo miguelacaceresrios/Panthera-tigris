@@ -1,0 +1,5 @@
+﻿<includeonly><div class="arc-sc"><div class="arc-sc-retrato">{{#if:{{{imagen|}}}|[[File:{{{imagen}}}|84px|link={{{pagina|{{{nombre}}}}}}|{{{nombre}}}]]}}</div><div class="arc-sc-nombre">[[{{{pagina|{{{nombre}}}}}}|{{{nombre}}}]]</div>{{#if:{{{etiqueta|}}}|<span class="arc-sc-etiqueta">{{{etiqueta}}}</span>}}</div></includeonly><noinclude>
+Tarjeta de personaje secundario (va dentro de un <code>&lt;div class="arc-sc-grid"&gt;</code>). Todos los campos menos <code>nombre</code> son opcionales.
+
+<pre>{{TarjetaSC|nombre=Nombre|imagen=Retrato.png|etiqueta=Afiliación|pagina=Página del perfil}}</pre>
+</noinclude>

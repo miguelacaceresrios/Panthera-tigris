@@ -1,0 +1,43 @@
+﻿__NOTOC__ __NOEDITSECTION__
+{{Portada
+
+<!-- ===== ENCABEZADO ===== -->
+| nombre      = The Powerful Club
+| logo_imagen =
+<!-- ↑ si subes un logo, pon aquí su nombre, p. ej. Logo.png -->
+| derecha     =
+<!-- ↑ opcional: texto corto encima del menú del encabezado -->
+
+<!-- ===== INFO ===== -->
+| info =
+A magical kingdom far from where humans live, no humans know us creatures even exist- well 'used to'. us creatures are only explained in story books and tell them to kids.
+
+<!-- ===== MAIN CHARACTER (una línea por personaje) ===== -->
+| main =
+{{EntradaMC|num=01|nombre=Summer Yummez}}
+{{EntradaMC|num=02|nombre=Bea Bea Bea}}
+{{EntradaMC|num=03|nombre=Haley}}
+{{EntradaMC|num=04|nombre=Via}}
+{{EntradaMC|num=05|nombre=Theseus}}
+{{EntradaMC|num=06|nombre=Twilight}}
+
+<!-- ===== SIDE CHARACTER (3 por fila; imagen y etiqueta opcionales) ===== -->
+| side =
+{{TarjetaSC|nombre=Atiqah}}
+{{TarjetaSC|nombre=Kaseh}}
+{{TarjetaSC|nombre=Joyce}}
+
+<!-- ===== ENLACES ===== -->
+| lore_url    = https://www.wattpad.com/story/417959914-the-powerful-club-lore
+| wattpad_url = https://www.wattpad.com/user/summeryummez
+| wattpad_usuario = summeryummez
+<!-- ↑ nombre de usuario que se muestra en la tarjeta de Wattpad (sin @) -->
+
+<!-- ===== WHY I WANTED TO MAKE THIS FANDOM ===== -->
+| por_que =
+Ive always wanted to make this real since 2021, im happy for this to even happen.
+
+i know it wouldnt be popular but whatever makes me feel happy. thanks to all my friends that are helping me make this happen! i feel so grateful to have yall by my side.
+
+i was still a little kid when i wanted to make this, and now its true. im not sure about making an up coming show though.
+}}

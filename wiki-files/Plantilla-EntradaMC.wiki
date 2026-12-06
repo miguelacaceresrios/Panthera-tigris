@@ -1,0 +1,5 @@
+<includeonly><div class="arc-mc"><span class="arc-mc-num">{{{num|00}}}</span><span class="arc-mc-nombre">[[{{{pagina|{{{nombre}}}}}}|{{{nombre}}}]]</span></div></includeonly><noinclude>
+Entrada de la lista MC. El nombre aparece al tocar o al pasar el ratón; un segundo toque abre el perfil.
+
+<pre>{{EntradaMC|num=01|nombre=Nombre del personaje|pagina=Página del perfil (opcional)}}</pre>
+</noinclude>

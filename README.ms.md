@@ -1,34 +1,33 @@
-# Panthera tigris
+<p align="center"><img src="assets/banner.svg" alt="Panthera tigris" width="100%"></p>
 
-Untuk tukar **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) tanpa perlu tahu kod. [English](README.md) · [Español](README.es.md)
+<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <b>Bahasa Melayu</b></p>
 
-## Langkah demi langkah
+Dengan Panthera tigris kamu boleh tukar **The Powerful Club Wiki** tanpa perlu tahu kod. Kamu nampak halaman kamu, sentuh apa yang kamu mahu ubah, dan satu butang menyimpannya.
 
-### Kali pertama
+## Cara guna
 
-1. Buka **pautan Panthera tigris** (halaman Vercel yang diberi kepada kamu). Kamu juga boleh muat turun `Panthera-tigris.html` dari repo ini dan bukanya.
-2. Dalam tab lain, **log masuk** ke wiki di Fandom.
-3. Pilih bahasa di bawah menu kiri: **EN · ES · MS**.
+1. **Buka pautan kamu** (yang diberi kepada kamu). Boleh guna di komputer dan telefon.
+2. **Pilih apa yang mahu diubah.** Sentuh salah satu kad di atas (Info, Watak utama…) atau sentuh terus benda yang kamu mahu ubah di halaman.
+3. **Tulis** dalam kad kecil yang terbuka dan tekan **Siap**. Halaman berubah semasa kamu menulis.
+4. Tekan butang oren besar **Letak di wiki**. Kalau keluar **Tersimpan!**, sudah siap.
 
-### Tukar halaman utama
+> Kalau keluar tetingkap dengan langkah-langkah: tekan butang untuk buka wiki, klik di dalam kotak teks besar, tekan `Ctrl+A` kemudian `Ctrl+V`, kemudian **Simpan**. Kembali dan tekan **Siap! Sudah disimpan**.
 
-1. Pergi ke **Halaman utama** di menu kiri.
-2. Di atas ada kad besar (Info, Watak utama…): sentuh satu untuk terus ke bahagian itu. Kamu juga boleh **sentuh apa yang kamu mahu ubah** di halaman. Kad kecil akan dibuka, tulis, kemudian tekan **Siap**. Untuk tambah watak, sentuh **+ Tambah** di halaman itu.
-3. Tekan butang oren besar **Letak di wiki**. Teks akan disalin dan wiki dibuka dalam tab baharu.
-4. Dalam tab itu, klik di dalam kotak teks yang besar. Tekan `Ctrl+A`, kemudian `Ctrl+V`.
-5. Tekan **Simpan** (atau **Save**).
-6. Kembali ke Panthera tigris dan tekan **Siap! Sudah disimpan**.
+## Watak
 
-### Tukar watak
+- Pergi ke **Watak** dan sentuh bulatan watak untuk buka halamannya.
+- **+ Baru** untuk buat watak baharu: tulis namanya dan tekan **Cipta**.
+- Untuk letak di halaman utama, pergi ke **Halaman utama**, sentuh kad **Watak utama** (atau **Watak sampingan**) dan tekan **+ Tambah**.
+- Untuk buang atau alih watak, sentuh watak itu: butang **Buang** dan **Naik** ada dalam kad kecilnya.
 
-1. Pergi ke **Watak** di menu kiri.
-2. Klik gambar bulat watak itu, atau **Baru** untuk buat yang baharu.
-3. Sentuh apa yang kamu mahu ubah di halamannya. Yang kosong akan tertulis "Lorem ipsum" di wiki.
-4. Kemudian, ikut langkah 3 hingga 6 di atas.
+## Gambar
 
-### Perlu tahu
+- Sentuh gambar dan tekan **Pilih gambar**. Ia dimuat naik ke wiki sendiri.
+- Kalau tiada butang itu, muat naik gambar ke wiki dulu dan tulis namanya (contohnya `Haley.png`).
 
-- Di atas tertulis **Sudah ada di wiki** atau **Belum ada di wiki**. Titik oren bermaksud ada yang belum dihantar.
+## Perlu tahu
+
+- Titik **oren**: belum ada di wiki. Titik **hijau**: sudah ada.
+- Kalau kamu ubah beberapa halaman, butang **Simpan semua** di menu menyimpan semuanya sekali gus.
 - Apa yang kamu tulis disimpan dalam pelayar kamu, walaupun kamu tutup.
-- **Gambar:** muat naik ke wiki dulu, kemudian tulis namanya (contohnya `Haley.png`).
-- Untuk buang atau naikkan watak di halaman utama, sentuh watak itu: butangnya ada dalam kad kecil.
+- Tukar bahasa di bawah menu: **EN · ES · MS**.

@@ -1,17 +1,18 @@
 <includeonly><templatestyles src="Archivo/styles.css" /><div class="arc">
-<div class="arc-volver">[[{{MediaWiki:Mainpage}}|← Back to home]]</div>
+<div class="arc-volver">[[{{MediaWiki:Mainpage}}|{{Textos|back}}]]</div>
 <div class="arc-bloque arc-perfil-top">
 <div class="arc-perfil-datos">
-<div class="arc-perfil-categoria">{{#switch:{{{category|}}}|MC=Main Character|SC=Side Character|#default=Character}}</div>
+<div class="arc-perfil-categoria">{{#switch:{{{category|}}}|MC={{Textos|mc}}|SC={{Textos|sc}}|#default={{Textos|character}}}}</div>
 <div class="arc-perfil-nombre">{{{name|{{PAGENAME}}}}}</div>
 <div class="arc-perfil-stats">
-<div><b>Pronouns:</b> {{#if:{{{pronouns|}}}|{{{pronouns}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Age:</b> {{#if:{{{age|}}}|{{{age}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Height:</b> {{#if:{{{height|}}}|{{{height}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Birthdate:</b> {{#if:{{{birthdate|}}}|{{{birthdate}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Powers:</b> {{#if:{{{powers|}}}|{{{powers}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Species:</b> {{#if:{{{species|}}}|{{{species}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
-<div><b>Role:</b> {{#if:{{{role|}}}|{{{role}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|pronouns}}:</b> {{#if:{{{pronouns|}}}|{{{pronouns}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|age}}:</b> {{#if:{{{age|}}}|{{{age}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|height}}:</b> {{#if:{{{height|}}}|{{{height}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|birthdate}}:</b> {{#if:{{{birthdate|}}}|{{{birthdate}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|powers}}:</b> {{#if:{{{powers|}}}|{{{powers}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|species}}:</b> {{#if:{{{species|}}}|{{{species}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+<div><b>{{Textos|role}}:</b> {{#if:{{{role|}}}|{{{role}}}|<span class="arc-lorem">Lorem ipsum</span>}}</div>
+{{{extra|}}}
 </div>
 </div>
 {{#if:{{{framed|}}}|<div class="arc-enmarcada">[[File:{{{image}}}|240px|{{{name|{{PAGENAME}}}}}]]</div>|<div class="arc-polaroid">
@@ -19,16 +20,16 @@
 <div class="arc-polaroid-nombre">{{{name|{{PAGENAME}}}}}</div>
 </div>}}
 </div>
-<div class="arc-bloque arc-perfil-caja"><div class="arc-perfil-campo-titulo">Appearance</div>
+<div class="arc-bloque arc-perfil-caja"><div class="arc-perfil-campo-titulo">{{Textos|appearance}}</div>
 {{#if:{{{appearance|}}}|{{{appearance}}}|<span class="arc-lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>}}</div>
-<div class="arc-bloque arc-perfil-caja"><div class="arc-perfil-campo-titulo">Personality</div>
+<div class="arc-bloque arc-perfil-caja"><div class="arc-perfil-campo-titulo">{{Textos|personality}}</div>
 {{#if:{{{personality|}}}|{{{personality}}}|<span class="arc-lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>}}</div>
-<div class="arc-perfil-seccion"><div class="arc-perfil-campo-titulo">Relationships</div>
+<div class="arc-perfil-seccion"><div class="arc-perfil-campo-titulo">{{Textos|relationships}}</div>
 {{#if:{{{relationships|}}}|{{{relationships}}}|
 * <span class="arc-lorem">Lorem ipsum</span> — dolor sit
 * <span class="arc-lorem">Lorem ipsum</span> — dolor sit
 * <span class="arc-lorem">Lorem ipsum</span> — dolor sit}}</div>
-<div class="arc-perfil-seccion arc-galeria"><div class="arc-perfil-campo-titulo">Gallery</div>
+<div class="arc-perfil-seccion arc-galeria"><div class="arc-perfil-campo-titulo">{{Textos|gallery}}</div>
 {{#if:{{{gallery|}}}|{{{gallery}}}|<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>}}</div>
 </div>{{#switch:{{{category|}}}|MC=[[Category:Main Characters]]|SC=[[Category:Side Characters]]}}</includeonly><noinclude>
 Character profile. Empty fields show lorem ipsum until filled in. Click a gallery picture to see it big.
@@ -45,6 +46,8 @@ Character profile. Empty fields show lorem ipsum until filled in. Click a galler
 | powers        = She can fly really fast and can see into the future
 | species       = A black demon angel
 | role          = Princess
+| extra         =
+<div><b>Favorite food:</b> pizza</div>
 | appearance    = Write here.
 | personality   = Write here.
 | relationships =

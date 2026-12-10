@@ -1,61 +1,33 @@
-# Panthera tigris
+<p align="center"><img src="assets/banner.svg" alt="Panthera tigris" width="100%"></p>
 
-For changing **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) without knowing any code. [Leer en español](README.es.md) · [Bahasa Melayu](README.ms.md)
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a> · <a href="README.ms.md">Bahasa Melayu</a></p>
 
-## Step by step
+With Panthera tigris you change **The Powerful Club Wiki** without knowing any code. You see your page as it is, tap what you want to change, and one button saves it.
 
-### The first time
+## How to use it
 
-1. Open the **Panthera tigris link** (the Vercel page you were given). You can also download `Panthera-tigris.html` from this repo and open it.
-2. In another tab, **log in** to the wiki on Fandom.
-3. Pick your language at the bottom of the side menu: **EN · ES · MS**.
+1. **Open your link** (the one you were given). It works on a computer and on a phone.
+2. **Pick what to change.** Tap one of the tiles at the top (Info, Main characters…) or tap the thing you want to change right on the page.
+3. **Type** in the small card that opens and press **Done**. The page changes while you type.
+4. Press the big orange button **Put it on the wiki**. If it says **Saved!**, you're done.
 
-### Changing the home page
+> If a window with steps shows up instead: press the button to open the wiki, click inside the big text box, press `Ctrl+A` then `Ctrl+V`, then **Save**. Come back and press **Done! It's saved**.
 
-1. Go to **Home page** in the side menu.
-2. At the top there are big tiles (Info, Main characters…): tap one to go straight to that part. You can also **tap whatever you want to change** on the page. A small card opens, type, then press **Done**. To add a character, tap **+ Add** on the page.
-3. Press the big orange button **Put it on the wiki**. The text is copied and the wiki opens in a new tab.
-4. In that tab, click inside the big text box. Press `Ctrl+A`, then `Ctrl+V`.
-5. Press **Save**.
-6. Come back to Panthera tigris and press **Done! It's saved**.
+## Characters
 
-### Changing a character
+- Go to **Characters** and tap a character's circle to open their page.
+- **+ New** makes one: type their name and press **Create**.
+- To put them on the home page, go to **Home page**, tap the **Main characters** (or **Side characters**) tile and press **+ Add**.
+- To remove or move one, tap it: the **Remove** and **Move up** buttons are in its small card.
 
-1. Go to **Characters** in the side menu.
-2. Click the character's round picture, or **New** to make one.
-3. Tap whatever you want to change on their page. Empty things just show "Lorem ipsum" on the wiki.
-4. Then do steps 3 to 6 from above.
+## Pictures
 
-### Good to know
+- Tap the picture and press **Choose a picture**. It uploads to the wiki by itself.
+- If you don't see that button, upload the picture to the wiki first and type its name (e.g. `Haley.png`).
 
-- At the top it says **On the wiki** or **Not on the wiki yet**. An orange dot means something is waiting.
-- What you type is saved in your browser, even if you close it.
-- **Pictures:** upload them to the wiki first, then type their name (e.g. `Haley.png`).
-- To remove a character from the home page or move it up, tap it: the buttons are in its small card.
+## Good to know
 
-## For the helper
-
-### Installing the wiki design (once)
-
-1. In Panthera tigris, open **Setup (for the helper)** at the bottom of the side menu.
-2. For each item: **Copy & open**, paste into the wiki page that opens (`Ctrl+A`, `Ctrl+V`, **Save**), then **Mark done**.
-3. Editing `MediaWiki:Common.css` needs wiki admin rights.
-
-### Changing the tool or the design
-
-1. Edit files in `ui/` (the tool) or `wiki-files/` (the wiki templates and design).
-2. Run `node build.mjs`. It rebuilds `Panthera-tigris.html`.
-3. Commit and push to GitHub. **Vercel publishes the new version by itself** within a minute or two.
-4. If you changed something in `wiki-files/`, Setup marks it as *Updated*: redo only that item.
-
-The previews copy `Plantilla-Portada.wiki` and `Plantilla-Perfil.wiki` by hand (`homePreview` and `charPreview` in `ui/app.js`). If you change those templates, update them too.
-
-### Files
-
-| File | What it is |
-|---|---|
-| `Panthera-tigris.html` | The tool, a single file. Don't edit it by hand |
-| `ui/app.css`, `ui/app.js`, `ui/tiger.svg` | The tool's look, logic and Malayan tiger icon |
-| `wiki-files/` | Wiki templates, design CSS and the default home page |
-| `build.mjs` | Puts everything into the HTML: `node build.mjs` |
-| `vercel.json` | Makes the main Vercel address open Panthera tigris |
+- **Orange** dot: not on the wiki yet. **Green** dot: it's there.
+- If you changed several pages, the **Save everything** button in the menu saves them all at once.
+- What you type stays saved in your browser, even if you close it.
+- Change the language at the bottom of the menu: **EN · ES · MS**.

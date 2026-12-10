@@ -1,6 +1,7 @@
 // Panthera tigris — app logic. Inlined into "Panthera-tigris.html" by build.mjs.
 // window.DATA comes from build.mjs: { wiki, homePage, homeText, designCss, commonCss, steps[] }
 // Made for someone young with no tech background: you see your wiki page, tap what you want to change, one big button to publish.
+// If the helper set up /api/wiki on Vercel, that button saves straight to the wiki; otherwise it copies and opens the edit page.
 (function () {
   "use strict";
   var D = window.DATA;
@@ -12,7 +13,8 @@
       tab_home: "Home page", tab_char: "Characters", tab_setup: "Setup",
       status_ok: "On the wiki", status_no: "Not on the wiki yet", publish: "Put it on the wiki",
       preview: "This is how it will look", tapHint: "Tap whatever you want to change", ok: "Done", tag: "Label", type: "Type",
-      board: "Pick what you want to edit", s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
+      board: "Pick what you want to edit", tab_text: "Page texts", textHint: "Pick which texts to change", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles and labels show on every page. Empty = the original text.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "Couldn't save by itself. Let's do it by hand.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a long key you make up). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
+      s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
       addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", del: "Remove",
@@ -43,7 +45,8 @@
       tab_home: "Portada", tab_char: "Personajes", tab_setup: "Instalación",
       status_ok: "En el wiki", status_no: "Aún no está en el wiki", publish: "Ponerlo en el wiki",
       preview: "Así se va a ver", tapHint: "Toca lo que quieras cambiar", ok: "Listo", tag: "Etiqueta", type: "Tipo",
-      board: "Elige qué quieres editar", s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
+      board: "Elige qué quieres editar", tab_text: "Textos", textHint: "Elige qué textos cambiar", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos y etiquetas salen en todas las páginas. Vacío = el texto original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Hagámoslo a mano.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave larga que inventes). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
+      s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
       addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", del: "Quitar",
@@ -74,7 +77,8 @@
       tab_home: "Halaman utama", tab_char: "Watak", tab_setup: "Pemasangan",
       status_ok: "Sudah ada di wiki", status_no: "Belum ada di wiki", publish: "Letak di wiki",
       preview: "Beginilah rupanya nanti", tapHint: "Sentuh apa yang kamu mahu ubah", ok: "Siap", tag: "Label", type: "Jenis",
-      board: "Pilih apa yang kamu mahu ubah", s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
+      board: "Pilih apa yang kamu mahu ubah", tab_text: "Teks", textHint: "Pilih teks yang mahu diubah", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk dan label ini keluar di setiap halaman. Kosong = teks asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci panjang yang kamu reka). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
+      s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
       addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", del: "Buang",
@@ -203,8 +207,31 @@
     var m = String(h.wattpad_url || "").match(/wattpad\.com\/user\/([^\/?#]+)/);
     return m ? m[1] : "summeryummez";
   }
+  /* ---------------- page texts (Template:Textos on the wiki) ---------------- */
+  // every fixed title/label on the pages; the templates ask {{Textos|key}}. Empty = the original text.
+  var LBL = [
+    ["archive", "Archive", "home"], ["info", "Info", "home"], ["mc", "Main Character", "home"], ["sc", "Side Character", "home"],
+    ["lore", "Lore", "home"], ["lore_hint", "Read on Wattpad", "home"], ["follow", "Follow the author", "home"], ["view", "View profile", "home"],
+    ["why", "Why I wanted to make this fandom", "home"], ["footer", "A magical kingdom, dreamed up since 2021.", "home"],
+    ["back", "← Back to home", "char"], ["character", "Character", "char"], ["pronouns", "Pronouns", "char"], ["age", "Age", "char"],
+    ["height", "Height", "char"], ["birthdate", "Birthdate", "char"], ["powers", "Powers", "char"], ["species", "Species", "char"],
+    ["role", "Role", "char"], ["appearance", "Appearance", "char"], ["personality", "Personality", "char"],
+    ["relationships", "Relationships", "char"], ["gallery", "Gallery", "char"]
+  ];
+  var LDEF = {}; LBL.forEach(function (x) { LDEF[x[0]] = x[1]; });
+  function L(k) { var v = S.lbl && String(S.lbl[k] || "").trim(); return h_(v || LDEF[k]); }
+  function labelsText() {
+    return "<includeonly>{{#switch:{{{1|}}}\n" + LBL.map(function (x) {
+      var val = String((S.lbl && S.lbl[x[0]]) || "").replace(/\s*\n\s*/g, " ").trim() || x[1];
+      return "| " + x[0] + " = " + v(val);
+    }).join("\n") + "\n| #default = {{{2|}}}\n}}</includeonly><noinclude>Fixed titles and labels of the pages. Changed with Panthera tigris (Page texts).</noinclude>";
+  }
+  // in the "Page texts" tab the page highlights the texts instead of the content
+  var LM = false;
+  function EL(k) { return LM ? ' data-edit="lbl.' + k + '"' : ""; }
+
   // data-edit="path" marks what you can tap in the preview to jump to its box
-  function E(p) { return ' data-edit="' + p + '"'; }
+  function E(p) { return LM ? "" : ' data-edit="' + p + '"'; }
   function homePreview(h) {
     var lore = h_(h.lore_url);
     var n = 0, mc = h.main.map(function (m, i) {
@@ -217,20 +244,21 @@
         '<div class="arc-sc-nombre"><a href="#">' + h_(m.nombre) + "</a></div>" + (m.etiqueta.trim() ? '<span class="arc-sc-etiqueta">' + h_(m.etiqueta) + "</span>" : "") + "</div>";
     }).join("");
     var body =
-      '<div class="arc"><div class="arc-bloque arc-header" data-sec="head"><div class="arc-header-logo"><div class="arc-eyebrow">Archive</div>' +
+      '<div class="arc"><div class="arc-bloque arc-header" data-sec="head"><div class="arc-header-logo"><div class="arc-eyebrow"' + EL("archive") + '>' + L("archive") + '</div>' +
       '<div class="arc-logo"' + E(h.logo_imagen.trim() ? "home.logo_imagen" : "home.nombre") + '>' + (h.logo_imagen.trim() ? '<img src="' + h_(fileUrl(h.logo_imagen)) + '" width="320" alt="">' : h_(h.nombre || "The Powerful Club")) + "</div></div>" +
       '<div class="arc-header-divisor"></div><div class="arc-header-derecha"' + E("home.derecha") + '>' + (h.derecha.trim() ? '<div class="arc-header-texto">' + inline(h.derecha) + "</div>" : "") +
-      '<div class="arc-nav"><a href="#info">Info</a> <a href="#mc">Main Character</a> <a href="#sc">Side Character</a> <a href="' + lore + '" target="_blank">Lore</a></div></div></div>' +
-      '<div class="arc-bloque arc-info" id="info" data-sec="info"' + E("home.info") + '><div class="arc-titulo">Info</div>' + blocks(h.info) + "</div>" +
-      '<div class="arc-bloque"><div class="arc-titulo" id="mc" data-sec="main">Main Character</div>' + mc + '<div class="pv-add"' + E("add:main") + ">" + t("addMC") + "</div>" + '<div class="arc-separador"></div>' +
-      '<div class="arc-titulo" id="sc" data-sec="side">Side Character</div><div class="arc-sc-grid">' + sc + "</div>" + '<div class="pv-add"' + E("add:side") + ">" + t("addSC") + "</div></div>" +
-      '<div class="arc-final"><div class="arc-final-izq" data-sec="links"><div class="arc-lore"' + E("home.lore_url") + '><a href="' + lore + '" target="_blank">↗ Lore <span class="arc-lore-hint">Read on Wattpad</span></a></div>' +
-      '<div class="arc-bloque arc-wattpad"' + E("home.wattpad_url") + '><a href="' + h_(h.wattpad_url) + '" target="_blank"><span class="arc-eyebrow arc-wattpad-eyebrow">Follow the author</span>' +
-      '<span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@' + h_(wpUser(h)) + '</span><span class="arc-wattpad-cta">View profile ↗</span></a></div></div>' +
-      '<div class="arc-bloque arc-por-que" data-sec="why"' + E("home.por_que") + '><div class="arc-por-que-titulo">Why I wanted to make this fandom</div>' + blocks(h.por_que) + "</div></div>" +
+      '<div class="arc-nav"><a href="#info"' + EL("info") + '>' + L("info") + '</a> <a href="#mc"' + EL("mc") + '>' + L("mc") + '</a> <a href="#sc"' + EL("sc") + '>' + L("sc") +
+      '</a> <a href="' + lore + '" target="_blank"' + EL("lore") + '>' + L("lore") + "</a></div></div></div>" +
+      '<div class="arc-bloque arc-info" id="info" data-sec="info"' + E("home.info") + '><div class="arc-titulo"' + EL("info") + '>' + L("info") + '</div>' + blocks(h.info) + "</div>" +
+      '<div class="arc-bloque"><div class="arc-titulo" id="mc" data-sec="main"' + EL("mc") + '>' + L("mc") + "</div>" + mc + (LM ? "" : '<div class="pv-add"' + E("add:main") + ">" + t("addMC") + "</div>") + '<div class="arc-separador"></div>' +
+      '<div class="arc-titulo" id="sc" data-sec="side"' + EL("sc") + '>' + L("sc") + '</div><div class="arc-sc-grid">' + sc + "</div>" + (LM ? "" : '<div class="pv-add"' + E("add:side") + ">" + t("addSC") + "</div>") + "</div>" +
+      '<div class="arc-final"><div class="arc-final-izq" data-sec="links"><div class="arc-lore"' + E("home.lore_url") + '><a href="' + lore + '" target="_blank"' + EL("lore") + '>↗ ' + L("lore") + ' <span class="arc-lore-hint"' + EL("lore_hint") + '>' + L("lore_hint") + "</span></a></div>" +
+      '<div class="arc-bloque arc-wattpad"' + E("home.wattpad_url") + '><a href="' + h_(h.wattpad_url) + '" target="_blank"><span class="arc-eyebrow arc-wattpad-eyebrow"' + EL("follow") + '>' + L("follow") + "</span>" +
+      '<span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@' + h_(wpUser(h)) + '</span><span class="arc-wattpad-cta"' + EL("view") + '>' + L("view") + " ↗</span></a></div></div>" +
+      '<div class="arc-bloque arc-por-que" data-sec="why"' + E("home.por_que") + '><div class="arc-por-que-titulo"' + EL("why") + '>' + L("why") + "</div>" + blocks(h.por_que) + "</div></div>" +
       '<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre"' + E("home.nombre") + '>' + h_(h.nombre || "The Powerful Club") + "</div>" +
-      '<div class="arc-pie-linea">A magical kingdom, dreamed up since 2021.</div>' +
-      '<div class="arc-pie-enlaces"><a href="' + lore + '" target="_blank">Lore ↗</a> <a href="' + h_(h.wattpad_url) + '" target="_blank">Wattpad ↗</a></div></div></div>';
+      '<div class="arc-pie-linea"' + EL("footer") + '>' + L("footer") + "</div>" +
+      '<div class="arc-pie-enlaces"><a href="' + lore + '" target="_blank">' + L("lore") + ' ↗</a> <a href="' + h_(h.wattpad_url) + '" target="_blank">Wattpad ↗</a></div></div></div>';
     return previewDoc(body);
   }
   function previewDoc(body) {
@@ -256,14 +284,15 @@
   // Mirrors wiki-files/Plantilla-Perfil.wiki. Keep it in sync if that template changes.
   function charPreview(c, title) {
     var name = h_(c.name.trim() || title);
-    var cat = c.category === "MC" ? "Main Character" : c.category === "SC" ? "Side Character" : "Character";
+    var catK = c.category === "MC" ? "mc" : c.category === "SC" ? "sc" : "character", cat = L(catK);
     var LOREM = '<span class="arc-lorem">Lorem ipsum</span>';
     var LOREM_LONG = '<span class="arc-lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>';
     function has(k) { return String(c[k] || "").trim(); }
     // every stat is always shown; empty ones say "Lorem ipsum" (same as the template)
-    var stats = [["pronouns", "Pronouns"], ["age", "Age"], ["height", "Height"], ["birthdate", "Birthdate"], ["powers", "Powers"], ["species", "Species"], ["role", "Role"]]
-      .map(function (s) { return "<div" + E("char." + s[0]) + "><b>" + s[1] + ":</b> " + (has(s[0]) ? inline(c[s[0]]) : LOREM) + "</div>"; }).join("");
-    function box(cls, label, html, p) { return '<div class="' + cls + '"' + E(p) + ' data-sec="' + p.split(".")[1] + '"><div class="arc-perfil-campo-titulo">' + label + "</div>" + html + "</div>"; }
+    var stats = ["pronouns", "age", "height", "birthdate", "powers", "species", "role"]
+      .map(function (k) { return "<div" + E("char." + k) + "><b" + EL(k) + ">" + L(k) + ":</b> " + (has(k) ? inline(c[k]) : LOREM) + "</div>"; }).join("") +
+      extraRows(c.extra).map(function (r) { return "<div" + E("char.extra") + ">" + (r[0] ? "<b>" + inline(r[0]) + ":</b> " : "") + inline(r[1]) + "</div>"; }).join("");
+    function box(cls, k, html, p) { return '<div class="' + cls + '"' + E(p) + ' data-sec="' + p.split(".")[1] + '"><div class="arc-perfil-campo-titulo"' + EL(k) + ">" + L(k) + "</div>" + html + "</div>"; }
     var rel = String(c.relationships || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
     var gal = String(c.gallery || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
     var img = has("image") ? '<img src="' + h_(fileUrl(c.image)) + '" alt="">' : "";
@@ -271,28 +300,36 @@
       ? '<div class="arc-enmarcada" data-sec="photo"' + E("char.image") + '>' + img + "</div>"
       : '<div class="arc-polaroid" data-sec="photo"' + E("char.image") + '><div class="arc-polaroid-foto">' + img + '</div><div class="arc-polaroid-nombre">' + name + "</div></div>";
     var body =
-      '<div class="arc"><div class="arc-volver"><a href="#">← Back to home</a></div>' +
-      '<div class="arc-bloque arc-perfil-top" data-sec="cdata"><div class="arc-perfil-datos"><div class="arc-perfil-categoria"' + E("char.category") + '>' + cat + "</div>" +
+      '<div class="arc"><div class="arc-volver"><a href="#"' + EL("back") + ">" + L("back") + "</a></div>" +
+      '<div class="arc-bloque arc-perfil-top" data-sec="cdata"><div class="arc-perfil-datos"><div class="arc-perfil-categoria"' + (LM ? EL(catK) : E("char.category")) + '>' + cat + "</div>" +
       '<div class="arc-perfil-nombre"' + E("char.name") + '>' + name + '</div><div class="arc-perfil-stats">' + stats + "</div></div>" + photo + "</div>" +
-      box("arc-bloque arc-perfil-caja", "Appearance", has("appearance") ? blocks(c.appearance) : LOREM_LONG, "char.appearance") +
-      box("arc-bloque arc-perfil-caja", "Personality", has("personality") ? blocks(c.personality) : LOREM_LONG, "char.personality") +
-      box("arc-perfil-seccion", "Relationships", "<ul>" + (rel.length
+      box("arc-bloque arc-perfil-caja", "appearance", has("appearance") ? blocks(c.appearance) : LOREM_LONG, "char.appearance") +
+      box("arc-bloque arc-perfil-caja", "personality", has("personality") ? blocks(c.personality) : LOREM_LONG, "char.personality") +
+      box("arc-perfil-seccion", "relationships", "<ul>" + (rel.length
         ? rel.map(function (l) { return "<li>" + inline(l.replace(/^\*\s*/, "")) + "</li>"; }).join("")
         : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>", "char.relationships") +
-      box("arc-perfil-seccion arc-galeria", "Gallery", gal.length
+      box("arc-perfil-seccion arc-galeria", "gallery", gal.length
         ? '<div class="pv-gal">' + gal.map(function (g) { return '<img src="' + h_(fileUrl(g)) + '" alt="">'; }).join("") + "</div>"
         : '<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>', "char.gallery") +
       "</div>";
     return previewDoc(body);
   }
   /* ---------------- character profile ---------------- */
-  var CF = ["name", "category", "image", "framed", "pronouns", "age", "height", "birthdate", "powers", "species", "role", "appearance", "personality", "relationships", "gallery"];
+  function extraRows(x) {
+    return String(x || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
+      var i = l.indexOf(":"); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : ["", l];
+    });
+  }
+  var CF = ["name", "category", "image", "framed", "pronouns", "age", "height", "birthdate", "powers", "species", "role", "extra", "appearance", "personality", "relationships", "gallery"];
   function blankChar(name, cat) { var c = {}; CF.forEach(function (k) { c[k] = ""; }); c.name = name || ""; c.category = cat || ""; return c; }
   function parseChar(text) {
     var p = params(findTpl(strip(text), "Perfil") || ""), c = blankChar();
     CF.forEach(function (k) { if (p[k] != null) c[k] = p[k]; });
     c.relationships = c.relationships.split("\n").map(function (l) { return l.replace(/^\*\s*/, "").trim(); }).filter(Boolean).join("\n");
     c.gallery = c.gallery.replace(/<\/?gallery[^>]*>/g, "").trim();
+    c.extra = c.extra.split("\n").map(function (l) {
+      return l.replace(/<div><b>(.*?):<\/b>\s*(.*?)<\/div>/, "$1: $2").replace(/<\/?div>/g, "").trim();
+    }).filter(Boolean).join("\n");
     return c;
   }
   function charText(c) {
@@ -300,6 +337,7 @@
     CF.forEach(function (k) {
       var val = String(c[k] || "").trim(); if (!val) return;
       if (k === "relationships") val = "\n" + val.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return "* " + v(l); }).join("\n");
+      else if (k === "extra") val = "\n" + extraRows(val).map(function (r) { return "<div>" + (r[0] ? "<b>" + v(r[0]) + ":</b> " : "") + v(r[1]) + "</div>"; }).join("\n");
       else if (k === "gallery") val = "<gallery>\n" + val.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).join("\n") + "\n</gallery>";
       else val = v(val);
       L.push("| " + (k + "              ").slice(0, 13) + " = " + val);
@@ -311,12 +349,29 @@
   /* ---------------- state ---------------- */
   var S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   S.home = S.home || parseHome(D.homeText);
-  S.chars = S.chars || {}; S.pub = S.pub || {}; S.setup = S.setup || {};
+  S.chars = S.chars || {}; S.pub = S.pub || {}; S.setup = S.setup || {}; S.lbl = S.lbl || {}; S.lblView = S.lblView || "home";
   S.tab = S.tab || "home";
   // first visit: pick the browser language if we have it (Malay, Spanish), else English
   var nav = (navigator.language || "").slice(0, 2);
   S.lang = T[S.lang] ? S.lang : (nav === "ms" || nav === "es" ? nav : "en");
   var opened = {};
+
+  /* ---------------- automatic saving (only when /api/wiki is set up on Vercel) ---------------- */
+  // the helper sends the link once with ?pin=…; the browser keeps it
+  var LOC = window.location || {}, PIN_KEY = KEY + "-pin", pin = "", AUTO = false;
+  try { pin = localStorage.getItem(PIN_KEY) || ""; } catch (e) {}
+  var pm = /[?&]pin=([^&]+)/.exec(LOC.search || "");
+  if (pm) { pin = decodeURIComponent(pm[1]); try { localStorage.setItem(PIN_KEY, pin); history.replaceState(null, "", LOC.pathname); } catch (e) {} }
+  function api(body) {
+    body.pin = pin;
+    return fetch("/api/wiki", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || "http " + r.status); return j; });
+    });
+  }
+  function checkAuto() {
+    if (!pin || !/^https?:$/.test(LOC.protocol || "") || !window.fetch) return;
+    api({ action: "ping" }).then(function () { AUTO = true; render(); }, function () {});
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function t(k) { return T[S.lang][k]; }
   function $(id) { return document.getElementById(id); }
@@ -344,11 +399,39 @@
   // what each publish key points to
   function target(key) {
     if (key === "home") return { title: D.homePage, text: homeText(S.home) };
+    if (key === "labels") return { title: "Template:Textos", text: labelsText() };
     var c = curChar(); return { title: S.cur, text: charText(c) };
   }
-  function pubKey(key) { return key === "home" ? "home" : "char:" + S.cur; }
+  function pubKey(key) { return key === "home" || key === "labels" ? key : "char:" + S.cur; }
+  function hasLabels() { return Object.keys(S.lbl).some(function (k) { return String(S.lbl[k] || "").trim(); }); }
+  // the texts page is also a setup piece: both stay in step
+  var LBL_STEP = D.steps.map(function (x) { return x.title; }).indexOf("Template:Textos");
+  function stepText(i) { return i === LBL_STEP ? labelsText() : D.steps[i].text; }
+  function markLabels() { var h = hash(labelsText()); S.pub.labels = h; if (LBL_STEP >= 0) S.setup[LBL_STEP] = h; }
   function isFresh(key) { return S.pub[pubKey(key)] === hash(target(key).text); }
-  function setupState(i) { var h = hash(D.steps[i].text); return S.setup[i] === h ? "ok" : (S.setup[i] ? "upd" : "todo"); }
+  function hasContent(c) { return CF.some(function (k) { return k !== "name" && k !== "category" && String(c[k] || "").trim(); }); }
+  function pending() {
+    var out = [];
+    if (!isFresh("home")) out.push({ pk: "home", title: D.homePage, text: homeText(S.home) });
+    if (hasLabels() && !isFresh("labels")) out.push({ pk: "labels", title: "Template:Textos", text: labelsText() });
+    Object.keys(S.chars).forEach(function (k) {
+      var c = S.chars[k], tx = charText(c);
+      if (S.pub["char:" + k] !== hash(tx) && hasContent(c)) out.push({ pk: "char:" + k, title: k, text: tx });
+    });
+    return out;
+  }
+  // send a list of pages one after another
+  function saveAll(list, onEach) {
+    var i = 0;
+    return new Promise(function (ok, bad) {
+      (function next() {
+        if (i >= list.length) return ok();
+        var it = list[i++];
+        api({ action: "edit", title: it.title, text: it.text }).then(function () { onEach(it); next(); }, bad);
+      })();
+    });
+  }
+  function setupState(i) { var h = hash(stepText(i)); return S.setup[i] === h ? "ok" : (S.setup[i] ? "upd" : "todo"); }
   function setupPending() { return D.steps.some(function (_, i) { return setupState(i) !== "ok"; }); }
 
   /* ---------------- path binding (data-p="home.main.0.nombre" / "char.age") ---------------- */
@@ -365,7 +448,10 @@
     var val = esc(getP(path)), ctl;
     if (opts.area) ctl = '<textarea data-p="' + path + '" placeholder="' + esc(opts.ph || "") + '">' + val + "</textarea>";
     else ctl = '<input data-p="' + path + '" value="' + val + '" placeholder="' + esc(opts.ph || "") + '">';
-    return '<label class="f">' + (label ? "<span>" + esc(label) + "</span>" : "") + ctl + (opts.hint ? "<small>" + esc(opts.hint) + "</small>" : "") + "</label>";
+    var hint = opts.pic && AUTO ? t("picHintAuto") : opts.hint;
+    return '<label class="f">' + (label ? "<span>" + esc(label) + "</span>" : "") + ctl + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</label>" +
+      (opts.pic && AUTO ? '<label class="btn sm pick">' + ICON.photo + t(opts.multi ? "pickPics" : "pickPic") +
+        '<input type="file" accept="image/*" data-up="' + path + '"' + (opts.multi ? " multiple" : "") + " hidden></label>" : "");
   }
 
   function card(title, body) { return '<section class="card"><div class="wc"><h2>' + esc(title) + "</h2>" + body + "</div></section>"; }
@@ -382,7 +468,14 @@
     return '<section class="card pv stage"><div class="pv-lbl"><span class="hand">' + ICON.tap + "</span>" + t("tapHint") + "</div>" +
       '<iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe></section>' + (foot ? '<div class="foot">' + foot + "</div>" : "");
   }
-  function currentDoc() { return S.tab === "home" ? homePreview(S.home) : (curChar() ? charPreview(curChar(), S.cur) : ""); }
+  function sampleChar() { var c = curChar(); if (c) return [c, S.cur]; var f = charList()[0]; return [S.chars[f && f.title] || blankChar(f ? f.title : "Haley", "MC"), f ? f.title : "Haley"]; }
+  function currentDoc() {
+    LM = S.tab === "text";
+    var doc = S.tab === "home" || (LM && S.lblView === "home") ? homePreview(S.home)
+      : LM ? charPreview.apply(null, sampleChar()) : (curChar() ? charPreview(curChar(), S.cur) : "");
+    LM = false;
+    return doc;
+  }
   var pvTimer;
   function refreshPreview(now) {
     clearTimeout(pvTimer);
@@ -395,13 +488,15 @@
   }
   function refreshStatus() {
     renderBoard();
-    var st = $("state"); if (st) st.innerHTML = stateHtml(S.tab === "home" ? "home" : "char");
+    var st = $("state"); if (st) st.innerHTML = stateHtml(S.tab === "home" ? "home" : S.tab === "text" ? "labels" : "char");
     renderTabs(); renderPills();
   }
 
   /* ---------------- look: tiger icon, menu icons, avatars ---------------- */
   var TIGER = (document.getElementById("tiger-svg") || {}).innerHTML || "";
   var ICON = {
+    text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6V4h16v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>',
+    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-7 7"/></svg>',
     tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4.6 15a2 2 0 0 1 3.2-2.4L9 14"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     char: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5"/><path d="M14 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.4 4.6 4.5"/></svg>',
@@ -410,7 +505,7 @@
   // each character gets a steady soft color for their round avatar
   var AV = ["#E07A2E", "#5BAE7A", "#D8708F", "#6C9BD2", "#B68A4E", "#9A7BC4", "#3F8A5C", "#E3A63A"];
   function avColor(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return AV[Math.abs(h) % AV.length]; }
-  function initials(s) { var p = String(s).trim().split(/s+/); return ((p[0] || "")[0] || "?").toUpperCase() + (p[1] ? p[1][0].toUpperCase() : ""); }
+  function initials(s) { var p = String(s).trim().split(/\s+/); return ((p[0] || "")[0] || "?").toUpperCase() + (p[1] ? p[1][0].toUpperCase() : ""); }
 
   /* ---------------- views ---------------- */
   // board: one big tile per part of the page, with a peek at what's written there
@@ -422,6 +517,10 @@
       var h = S.home;
       return [["head", t("s_head"), h.nombre], ["info", t("info"), h.info], ["main", t("mc"), names(h.main)],
         ["side", t("sc"), names(h.side)], ["links", t("s_links"), h.wattpad_url || h.lore_url ? "@" + wpUser(h) : ""], ["why", t("why"), h.por_que]];
+    }
+    if (S.tab === "text") {
+      var vals = function (g) { return LBL.filter(function (x) { return x[2] === g; }).map(function (x) { return String(S.lbl[x[0]] || "").trim() || x[1]; }).join(", "); };
+      return [["lbl_home", t("lblHome"), vals("home")], ["lbl_char", t("lblChar"), vals("char")]];
     }
     var c = curChar();
     return [["cdata", t("s_data"), c.name], ["photo", t("f_image"), c.image], ["appearance", t("appearance"), c.appearance],
@@ -436,10 +535,15 @@
     }).join("");
   }
   function board() { return '<section class="card board-card"><div class="pv-lbl">' + t("board") + '</div><div class="board" id="board">' + boardHtml() + "</div></section>"; }
-  function renderBoard() { var b = $("board"); if (b && (S.tab === "home" || (S.tab === "char" && curChar()))) b.innerHTML = boardHtml(); }
+  function renderBoard() { var b = $("board"); if (b && (S.tab === "home" || S.tab === "text" || (S.tab === "char" && curChar()))) b.innerHTML = boardHtml(); }
+
+  function viewText() {
+    return head("labels", t("tab_text")) + '<section class="card board-card"><div class="pv-lbl">' + t("textHint") + '</div><p class="intro sm">' + t("textsIntro") + "</p>" +
+      '<div class="board two-tiles" id="board">' + boardHtml() + "</div></section>" + stage(currentDoc(), "");
+  }
 
   function viewHome() {
-    return head("home", t("tab_home")) + board() + stage(homePreview(S.home), '<button class="link" data-act="undo">' + t("undo") + "</button>");
+    return head("home", t("tab_home")) + board() + stage(currentDoc(), '<button class="link" data-act="undo">' + t("undo") + "</button>");
   }
 
   function renderPills() {
@@ -455,7 +559,7 @@
     var c = curChar();
     var pills = '<section class="card"><div class="pills" id="pills"></div></section>';
     if (!c) return pills + '<section class="card"><div class="empty">' + t("noChars") + "</div></section>";
-    return pills + head("char", c.name || S.cur) + board() + stage(charPreview(c, S.cur), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
+    return pills + head("char", c.name || S.cur) + board() + stage(currentDoc(), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
   }
 
   function viewSetup() {
@@ -467,7 +571,10 @@
         '<button class="btn sm' + (st === "ok" ? "" : " pri") + '" data-act="scopy" data-i="' + i + '">' + t("open") + " ↗</button>" +
         '<button class="btn sm go" data-act="sdone" data-i="' + i + '"' + (st === "ok" ? " disabled" : "") + ">" + t("markDone") + "</button></div>";
     }).join("");
-    return '<div class="setup">' + card(t("setupTitle"),
+    var auto = card(t("autoTitle"), AUTO ? '<p class="intro">✓ ' + t("autoOn") + "</p>" :
+      '<p class="intro">' + t("autoOff") + '</p><ol class="how"><li>' + t("a1") + "</li><li>" + t("a2") + "</li><li>" + t("a3") + "</li></ol>");
+    return '<div class="setup">' + auto + card(t("setupTitle"),
+      (AUTO && n < D.steps.length ? '<button class="btn pri" data-act="sall">' + t("installAll") + "</button>" : "") +
       '<p class="intro">' + t("setupIntro") + "</p>" +
       '<ol class="how"><li>' + t("h1") + "</li><li>" + t("h2") + "</li></ol>" +
       '<div class="lbl">' + n + " / " + D.steps.length + (n === D.steps.length ? " · " + t("allDone") : "") + "</div>" +
@@ -475,18 +582,20 @@
   }
 
   function renderTabs() {
-    var tabs = ["home", "char"]; if (S.tab === "setup") tabs.push("setup");
-    var dirty = { home: !isFresh("home"), char: false, setup: setupPending() };
+    var tabs = ["home", "char", "text"]; if (S.tab === "setup") tabs.push("setup");
+    var dirty = { home: !isFresh("home"), char: false, text: hasLabels() && !isFresh("labels"), setup: setupPending() };
     $("tabs").innerHTML = tabs.map(function (k) {
       return '<button class="' + (S.tab === k ? "on" : "") + '" data-act="tab" data-tab="' + k + '">' + ICON[k] + t("tab_" + k) + (dirty[k] ? '<span class="dot"></span>' : "") + "</button>";
     }).join("");
     $("helper").textContent = t("helper");
+    var pa = $("puball"), n = AUTO ? pending().length : 0;
+    if (pa) pa.innerHTML = n >= 2 ? '<button class="btn pri wide" data-act="puball">' + t("pubAll") + " (" + n + ")</button>" : "";
     ["en", "es", "ms"].forEach(function (l) { $("l-" + l).className = S.lang === l ? "on" : ""; });
   }
   function render() {
     closeSheet();
     document.documentElement.lang = S.lang;
-    $("view").innerHTML = S.tab === "home" ? viewHome() : S.tab === "char" ? viewChar() : viewSetup();
+    $("view").innerHTML = S.tab === "home" ? viewHome() : S.tab === "char" ? viewChar() : S.tab === "text" ? viewText() : viewSetup();
     renderTabs(); renderPills();
     if (S.tab !== "setup") refreshStatus();
   }
@@ -506,23 +615,32 @@
     }).join("");
     return [t(l === "main" ? "mc" : "sc"), rows + '<button class="btn sm add" data-act="add" data-l="' + l + '">' + t(l === "main" ? "addMC" : "addSC") + "</button>"];
   }
+  function lblField(x) { return field(x[1], "lbl." + x[0], { ph: x[1] }); }
   function sheetFor(p) {
+    if (p === "sec:lbl_home" || p === "sec:lbl_char") {
+      var g = p.slice(8);
+      return [t(g === "home" ? "lblHome" : "lblChar"), LBL.filter(function (x) { return x[2] === g; }).map(lblField).join("")];
+    }
+    if (p.indexOf("lbl.") === 0) { var lx = LBL.filter(function (x) { return "lbl." + x[0] === p; })[0]; return lx ? [lx[1], lblField(lx)] : null; }
+    if (p === "new") return [t("newTitle"), '<input id="newname" placeholder="' + esc(t("askName")) + '">' +
+      '<button class="btn pri wide" data-act="create">' + t("create") + "</button>", true];
     if (ALIAS[p]) { var a = sheetFor(ALIAS[p]); return a; }
     if (p === "sec:main" || p === "sec:side") return listSheet(p.slice(4));
-    if (p === "sec:head") return [t("s_head"), field(t("f_nombre"), "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png", hint: t("picHint") }) +
+    if (p === "sec:head") return [t("s_head"), field(t("f_nombre"), "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png", hint: t("picHint"), pic: 1 }) +
       field(t("f_derecha"), "home.derecha", { area: true })];
     if (p === "sec:links") return [t("s_links"), field(t("lore"), "home.lore_url") + field(t("wattpad"), "home.wattpad_url") +
       field(t("wpUser"), "home.wattpad_usuario", { ph: wpUser(S.home) })];
     if (p === "sec:cdata") {
       var cc = curChar(), tg = function (v, label) { return '<button class="tog' + (cc.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
       return [t("s_data"), field(t("f_name"), "char.name") + '<div class="togs">' + tg("MC", t("catMC")) + tg("SC", t("catSC")) + "</div>" +
-        '<div class="two">' + STATS.map(function (k) { return field(t(k), "char." + k); }).join("") + "</div>"];
+        '<div class="two">' + STATS.map(function (k) { return field(t(k), "char." + k); }).join("") + "</div>" +
+        field(t("extra"), "char.extra", { area: true, ph: t("extra_ph") })];
     }
     var m = p.match(/^home\.(main|side)\.(\d+)\./);
     if (m) {
       var l = m[1], i = +m[2], base = "home." + l + "." + i + ".";
       var body = field("", base + "nombre", { ph: t("ph_name") });
-      if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint") }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
+      if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint"), pic: 1 }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
       body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ " + t("up") + "</button>" +
         '<button class="btn sm del" data-act="del" data-l="' + l + '" data-i="' + i + '">✕ ' + t("del") + "</button></div>";
       return [t(l === "main" ? "mc" : "sc"), body];
@@ -530,7 +648,7 @@
     var k = p.split(".")[1];
     switch (p) {
       case "home.nombre": case "home.logo_imagen":
-        return [t("f_nombre"), field("", "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png", hint: t("picHint") })];
+        return [t("f_nombre"), field("", "home.nombre") + field(t("f_logo"), "home.logo_imagen", { ph: "Logo.png", hint: t("picHint"), pic: 1 })];
       case "home.derecha": return [t("f_derecha"), field("", "home.derecha", { area: true })];
       case "home.info": return [t("info"), field("", "home.info", { area: true, ph: t("info_ph") })];
       case "home.por_que": return [t("why"), field("", "home.por_que", { area: true })];
@@ -541,13 +659,14 @@
         var c = curChar(), tog = function (v, label) { return '<button class="tog' + (c.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
         return [t("type"), '<div class="togs">' + tog("MC", t("catMC")) + tog("SC", t("catSC")) + "</div>"];
       case "char.image":
-        return [t("f_image"), field("", "char.image", { ph: "Haley.png", hint: t("picHint") }) +
+        return [t("f_image"), field("", "char.image", { ph: "Haley.png", hint: t("picHint"), pic: 1 }) +
           '<label class="check"><input type="checkbox" data-act="framed"' + (curChar().framed ? " checked" : "") + "> " + t("f_framed") + "</label>"];
       case "char.appearance": case "char.personality": return [t(k), field("", p, { area: true })];
       case "char.relationships": return [t("rel"), field("", p, { area: true, ph: t("h_rel") })];
-      case "char.gallery": return [t("gallery"), field("", p, { area: true, hint: t("h_gal"), ph: "Picture1.png\nPicture2.png" })];
+      case "char.gallery": return [t("gallery"), field("", p, { area: true, hint: t("h_gal"), ph: "Picture1.png\nPicture2.png", pic: 1, multi: 1 })];
     }
     if (STATS.indexOf(k) >= 0) return [t(k), field("", p)];
+    if (p === "char.extra") return [t("extra"), field("", p, { area: true, ph: t("extra_ph") })];
     return null;
   }
   function openSheet(p) {
@@ -556,7 +675,7 @@
     var sh = $("sheet");
     if (!sh) { sh = document.createElement("div"); sh.id = "sheet"; document.body.appendChild(sh); }
     sh.innerHTML = '<div class="sh-head"><b>' + esc(it[0]) + '</b><button class="ib" data-act="shclose" title="' + t("ok") + '">✕</button></div>' + it[1] +
-      '<button class="btn pri wide" data-act="shclose">' + t("ok") + " ✓</button>";
+      (it[2] ? "" : '<button class="btn pri wide" data-act="shclose">' + t("ok") + " ✓</button>");
     sh.className = "sheet show" + (p.indexOf("sec:") === 0 ? " wide-sh" : "");
     renderBoard();
     var el = sh.querySelector("[data-focus]") || sh.querySelector("input:not([type=checkbox]),textarea");
@@ -568,6 +687,7 @@
   function closeSheet() { var sh = $("sheet"); if (sh) sh.className = "sheet"; sheetPath = null; renderBoard(); }
   // open a whole section from the board, and bring the page to it
   function goSec(id) {
+    if (id === "lbl_home" || id === "lbl_char") { S.lblView = id.slice(4); save(); refreshPreview(true); }
     openSheet("sec:" + id);
     var f = $("pv"); try { f.contentWindow.postMessage({ go: id }, "*"); } catch (e) {}
   }
@@ -581,13 +701,14 @@
 
   /* ---------------- "put it on the wiki" window ---------------- */
   var modalKey = null;
-  function showModal(key) {
+  function showModal(key, needOpen) {
     modalKey = key;
     var m = $("modal");
     if (!m) { m = document.createElement("div"); m.id = "modal"; document.body.appendChild(m); }
     m.className = "modal show";
     m.innerHTML = '<div class="box"><span class="logo">' + TIGER + '</span><h2>' + t("m_title") + "</h2>" +
-      '<ol class="steps"><li class="ok">' + t("m1") + "</li><li>" + t("m2") + "</li><li>" + t("m3") + "</li></ol>" +
+      '<ol class="steps">' + (needOpen ? '<li><button class="btn sm pri" data-act="again">' + t("m_open") + " ↗</button></li>" : '<li class="ok">' + t("m1") + "</li>") +
+      "<li>" + t("m2") + "</li><li>" + t("m3") + "</li></ol>" +
       '<button class="btn go big wide" data-act="done">' + t("m_done") + " ✓</button>" +
       '<div class="mrow"><button class="link" data-act="again">' + t("m_again") + ' ↗</button><button class="link" data-act="close">' + t("m_cancel") + "</button></div></div>";
   }
@@ -614,18 +735,42 @@
       changed("home." + l + "." + (i - 1) + ".nombre");
     },
     shclose: closeSheet,
-    publish: function (el) { var k = el.getAttribute("data-k"); copyOpen(k); showModal(k); },
+    publish: function (el) {
+      var k = el.getAttribute("data-k");
+      if (!AUTO) { copyOpen(k); showModal(k); return; }
+      var tg = target(k), pk = pubKey(k), label = el.textContent;
+      el.disabled = true; el.textContent = t("sending");
+      api({ action: "edit", title: tg.title, text: tg.text }).then(function () {
+        S.pub[pk] = hash(tg.text); if (k === "labels") markLabels(); save(); el.disabled = false; el.textContent = label; refreshStatus(); toast(t("saved"));
+      }, function () { el.disabled = false; el.textContent = label; toast(t("autoFail"), true); showModal(k, true); });
+    },
+    puball: function (el) {
+      el.disabled = true; el.textContent = t("sending");
+      saveAll(pending(), function (it) { S.pub[it.pk] = hash(it.text); if (it.pk === "labels") markLabels(); save(); })
+        .then(function () { refreshStatus(); toast(t("allSaved")); }, function () { refreshStatus(); toast(t("autoFail2"), true); });
+    },
+    sall: function (el) {
+      el.disabled = true; el.textContent = t("sending");
+      var list = D.steps.map(function (st, i) { return { i: i, title: st.title, text: stepText(i) }; }).filter(function (x) { return setupState(x.i) !== "ok"; });
+      saveAll(list, function (x) { S.setup[x.i] = hash(x.text); if (x.i === LBL_STEP) markLabels(); save(); })
+        .then(function () { render(); toast(t("allDone")); }, function () { render(); toast(t("autoFail2"), true); });
+    },
     again: function () { if (modalKey) { copyOpen(modalKey); toast(t("copied")); } },
-    done: function () { var k = modalKey; S.pub[pubKey(k)] = hash(target(k).text); save(); hideModal(); refreshStatus(); toast(t("saved")); },
+    done: function () { var k = modalKey; S.pub[pubKey(k)] = hash(target(k).text); if (k === "labels") markLabels(); save(); hideModal(); refreshStatus(); toast(t("saved")); },
     close: hideModal,
     undo: function () { if (!confirm(t("confirmUndo"))) return; S.home = parseHome(D.homeText); save(); render(); },
     sel: function (el) { S.cur = el.getAttribute("data-c"); save(); render(); },
     cat: function (el) { curChar().category = el.getAttribute("data-v"); changed(sheetPath || "char.category"); },
     framed: function (el) { curChar().framed = el.checked ? "yes" : ""; save(); refreshPreview(); refreshStatus(); },
-    newchar: function () { var n = (prompt(t("askName")) || "").trim(); if (!n) return; if (!S.chars[n]) S.chars[n] = blankChar(n, "MC"); S.cur = n; save(); render(); },
+    newchar: function () { openSheet("new"); },
+    create: function () {
+      // page names can't have these characters
+      var n = ($("newname").value || "").replace(/[:#<>\[\]{}|]/g, "").trim(); if (!n) return;
+      if (!S.chars[n]) S.chars[n] = blankChar(n, "MC"); S.cur = n; save(); render(); goSec("cdata");
+    },
     rmchar: function () { if (!confirm(t("confirmRemove"))) return; delete S.chars[S.cur]; delete S.pub["char:" + S.cur]; S.cur = null; save(); render(); },
-    scopy: function (el) { var s = D.steps[+el.getAttribute("data-i")]; copyText(s.text); window.open(s.url, "_blank", "noopener"); toast(t("copied")); },
-    sdone: function (el) { var i = +el.getAttribute("data-i"); S.setup[i] = hash(D.steps[i].text); save(); render(); }
+    scopy: function (el) { var i = +el.getAttribute("data-i"), s = D.steps[i]; copyText(stepText(i)); window.open(s.url, "_blank", "noopener"); toast(t("copied")); },
+    sdone: function (el) { var i = +el.getAttribute("data-i"); S.setup[i] = hash(stepText(i)); if (i === LBL_STEP) markLabels(); save(); render(); }
   };
 
   document.addEventListener("click", function (e) {
@@ -633,7 +778,46 @@
     var el = e.target.closest("[data-act]"); if (!el || el.disabled) return;
     A[el.getAttribute("data-act")](el);
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hideModal(); closeSheet(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { hideModal(); closeSheet(); }
+    if (e.key === "Enter" && e.target && e.target.id === "newname") A.create();
+  });
+
+  // pictures: big ones are made smaller first so they fit; then they go to the wiki and the name is filled in
+  function prepImage(file) {
+    return new Promise(function (ok, bad) {
+      var rd = new FileReader();
+      rd.onerror = bad;
+      rd.onload = function () {
+        var url = rd.result;
+        if (file.size <= 2800000) return ok({ name: file.name, data: url.split(",")[1] });
+        var im = new Image(); im.onerror = bad;
+        im.onload = function () {
+          var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          ok({ name: file.name.replace(/\.[^.]+$/, "") + ".jpg", data: c.toDataURL("image/jpeg", 0.88).split(",")[1] });
+        };
+        im.src = url;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+  document.addEventListener("change", function (e) {
+    var p = e.target.getAttribute && e.target.getAttribute("data-up"); if (!p) return;
+    var files = [].slice.call(e.target.files || []), multi = e.target.multiple, names = [];
+    if (!files.length) return;
+    toast(t("uploading"));
+    (function next(i) {
+      if (i >= files.length) {
+        var r = resolve(p);
+        r.obj[r.k] = multi ? [String(r.obj[r.k] || "").trim()].concat(names).filter(Boolean).join("\n") : names[0];
+        changed(sheetPath); toast(t("upOk")); return;
+      }
+      prepImage(files[i]).then(function (img) { return api({ action: "upload", name: img.name, data: img.data }); })
+        .then(function (j) { names.push(j.name); next(i + 1); }, function () { toast(t("upFail"), true); });
+    })(0);
+  });
   document.addEventListener("input", function (e) {
     var p = e.target.getAttribute && e.target.getAttribute("data-p"); if (!p) return;
     var r = resolve(p); r.obj[r.k] = e.target.value; save(); refreshStatus(); refreshPreview();
@@ -647,4 +831,5 @@
   });
 
   render();
+  checkAuto();
 })();

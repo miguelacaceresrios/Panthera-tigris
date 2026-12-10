@@ -1,41 +1,41 @@
 <includeonly><templatestyles src="Archivo/styles.css" /><div class="arc">
 <div class="arc-bloque arc-header">
 <div class="arc-header-logo">
-<div class="arc-eyebrow">Archive</div>
+<div class="arc-eyebrow">{{Textos|archive}}</div>
 <div class="arc-logo">{{#if:{{{logo_imagen|}}}|[[File:{{{logo_imagen}}}|320px|link=]]|{{{nombre|The Powerful Club}}}}}</div>
 </div>
 <div class="arc-header-divisor"></div>
 <div class="arc-header-derecha">
 {{#if:{{{derecha|}}}|<div class="arc-header-texto">{{{derecha}}}</div>}}
-<div class="arc-nav">[[#info|Info]] [[#mc|Main Character]] [[#sc|Side Character]] [{{{lore_url}}} Lore]</div>
+<div class="arc-nav">[[#info|{{Textos|info}}]] [[#mc|{{Textos|mc}}]] [[#sc|{{Textos|sc}}]] [{{{lore_url}}} {{Textos|lore}}]</div>
 </div>
 </div>
 <div class="arc-bloque arc-info" id="info">
-<div class="arc-titulo">Info</div>
+<div class="arc-titulo">{{Textos|info}}</div>
 {{{info|}}}
 </div>
 <div class="arc-bloque">
-<div class="arc-titulo" id="mc">Main Character</div>
+<div class="arc-titulo" id="mc">{{Textos|mc}}</div>
 {{{main|}}}
 <div class="arc-separador"></div>
-<div class="arc-titulo" id="sc">Side Character</div>
+<div class="arc-titulo" id="sc">{{Textos|sc}}</div>
 <div class="arc-sc-grid">
 {{{side|}}}
 </div>
 </div>
 <div class="arc-final">
 <div class="arc-final-izq">
-<div class="arc-lore">[{{{lore_url}}} ↗ Lore <span class="arc-lore-hint">Read on Wattpad</span>]</div>
+<div class="arc-lore">[{{{lore_url}}} ↗ {{Textos|lore}} <span class="arc-lore-hint">{{Textos|lore_hint}}</span>]</div>
 <div class="arc-bloque arc-wattpad">
-[{{{wattpad_url}}} <span class="arc-eyebrow arc-wattpad-eyebrow">Follow the author</span><span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@{{{wattpad_usuario|summeryummez}}}</span><span class="arc-wattpad-cta">View profile ↗</span>]
+[{{{wattpad_url}}} <span class="arc-eyebrow arc-wattpad-eyebrow">{{Textos|follow}}</span><span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@{{{wattpad_usuario|summeryummez}}}</span><span class="arc-wattpad-cta">{{Textos|view}} ↗</span>]
 </div>
 </div>
 <div class="arc-bloque arc-por-que">
-<div class="arc-por-que-titulo">Why I wanted to make this fandom</div>
+<div class="arc-por-que-titulo">{{Textos|why}}</div>
 {{{por_que|}}}
 </div>
 </div>
-<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre">{{{nombre|The Powerful Club}}}</div><div class="arc-pie-linea">A magical kingdom, dreamed up since 2021.</div><div class="arc-pie-enlaces">[{{{lore_url}}} Lore ↗] [{{{wattpad_url}}} Wattpad ↗]</div></div>
+<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre">{{{nombre|The Powerful Club}}}</div><div class="arc-pie-linea">{{Textos|footer}}</div><div class="arc-pie-enlaces">[{{{lore_url}}} {{Textos|lore}} ↗] [{{{wattpad_url}}} Wattpad ↗]</div></div>
 </div></includeonly><noinclude>
 Distribución de la portada. No hace falta editar esta plantilla: el contenido se cambia en la portada.
 </noinclude>

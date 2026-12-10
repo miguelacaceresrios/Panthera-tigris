@@ -27,18 +27,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build the tool
-        run: node build.mjs
-      - name: Prepare the site
+      - name: Build the tool (makes public/)
         run: |
-          mkdir _site
-          cp Panthera-tigris.html _site/index.html
-          cp manifest.webmanifest _site/
-          cp -r icons _site/
-          touch _site/.nojekyll
+          node build.mjs
+          touch public/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: public
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -3,7 +3,7 @@
 //   wiki-files/  → plantillas y portada del wiki
 //   ui/          → aspecto (app.css) y lógica (app.js) de la herramienta
 // Uso: node build.mjs   (vuelve a ejecutarlo tras cambiar algo en wiki-files/ o ui/)
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,7 +54,7 @@ writeFileSync(join(DIR, "api", "_wiki.mjs"), [
   "",
 ].join("\n"));
 
-writeFileSync(join(DIR, "Panthera-tigris.html"), `<!doctype html>
+const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panthera tigris</title>
 <link rel="icon" href="${favicon}">
@@ -84,5 +84,14 @@ ${read("ui", "app.css")}
 <script>
 ${read("ui", "app.js")}
 </script>
-</body></html>`);
-console.log("Panthera-tigris.html generado");
+</body></html>`;
+writeFileSync(join(DIR, "Panthera-tigris.html"), html);
+
+// public/ = the website Vercel and GitHub Pages publish (the tool at "/", plus what installing on the phone needs)
+const PUB = join(DIR, "public");
+rmSync(PUB, { recursive: true, force: true });
+mkdirSync(PUB, { recursive: true });
+writeFileSync(join(PUB, "index.html"), html);
+copyFileSync(join(DIR, "manifest.webmanifest"), join(PUB, "manifest.webmanifest"));
+cpSync(join(DIR, "icons"), join(PUB, "icons"), { recursive: true });
+console.log("Panthera-tigris.html y public/ generados");

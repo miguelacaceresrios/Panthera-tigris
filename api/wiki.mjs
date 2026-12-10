@@ -5,12 +5,16 @@
 // Vercel → Settings → Environment Variables:
 //   BOT_USER  bot password user, like "Name@PantheraTigris" (from Special:BotPasswords on the wiki)
 //   BOT_PASS  bot password
-//   EDIT_PIN  a long key you make up; the tool sends it with every request (link: ?pin=…)
+//   EDIT_PIN  a long key you make up, at least 10 characters; the tool sends it with every request (link: ?pin=…)
 import { timingSafeEqual } from "node:crypto";
 import { SITE, DESIGN_PAGES } from "./_wiki.mjs";
 
 const UA = "PantheraTigris/1.0 (simple wiki editor)";
 const SUMMARY = "Panthera tigris";
+// a short PIN could be guessed: shorter ones are refused, and every wrong try waits a moment
+export const MIN_PIN = 10;
+const WRONG_PIN_WAIT = 1000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PIC_TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" };
 
 function same(a, b) {
@@ -111,10 +115,11 @@ async function upload(w, name, buf) {
   return j.upload.filename.replace(/_/g, " ");
 }
 
-export async function handle(body, env, fetchImpl = fetch) {
+export async function handle(body, env, fetchImpl = fetch, wait = sleep) {
   const { BOT_USER, BOT_PASS, EDIT_PIN } = env;
   if (!BOT_USER || !BOT_PASS || !EDIT_PIN) return [503, { error: "not-configured" }];
-  if (!same(body.pin || "", EDIT_PIN)) return [401, { error: "pin" }];
+  if (String(EDIT_PIN).length < MIN_PIN) return [503, { error: "weak-pin" }];
+  if (!same(body.pin || "", EDIT_PIN)) { await wait(WRONG_PIN_WAIT); return [401, { error: "pin" }]; }
   if (body.action === "ping") return [200, { ok: true }];
   // logs in without changing anything: the helper's "Test connection" button
   if (body.action === "check") {
@@ -156,7 +161,7 @@ export default async function handler(req, res) {
   // opening /api/wiki in a browser shows whether the keys are set (never the keys themselves)
   if (req.method === "GET") {
     const e = process.env;
-    return res.status(200).json({ ok: true, service: "panthera-tigris", configured: Boolean(e.BOT_USER && e.BOT_PASS && e.EDIT_PIN) });
+    return res.status(200).json({ ok: true, service: "panthera-tigris", configured: Boolean(e.BOT_USER && e.BOT_PASS && e.EDIT_PIN), pinLongEnough: String(e.EDIT_PIN || "").length >= MIN_PIN });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   let body = req.body || {};

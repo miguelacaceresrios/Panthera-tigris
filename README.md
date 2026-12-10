@@ -13,7 +13,7 @@ For changing **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) w
 ### Changing the home page
 
 1. Go to **Home page** in the side menu.
-2. You see your home page as it is. **Tap whatever you want to change** (a text, a character…): a small card opens, type, then press **Done**. To add a character, tap **+ Add** on the page.
+2. At the top there are big tiles (Info, Main characters…): tap one to go straight to that part. You can also **tap whatever you want to change** on the page. A small card opens, type, then press **Done**. To add a character, tap **+ Add** on the page.
 3. Press the big orange button **Put it on the wiki**. The text is copied and the wiki opens in a new tab.
 4. In that tab, click inside the big text box. Press `Ctrl+A`, then `Ctrl+V`.
 5. Press **Save**.

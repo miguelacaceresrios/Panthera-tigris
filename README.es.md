@@ -13,7 +13,7 @@ Para cambiar **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) s
 ### Cambiar la portada
 
 1. Entra en **Portada** en el menú lateral.
-2. Ves tu portada tal cual. **Toca lo que quieras cambiar** (un texto, un personaje…): se abre una tarjetita, escribe y pulsa **Listo**. Para añadir un personaje, toca **+ Añadir** en la página.
+2. Arriba hay fichas grandes (Info, Personajes principales…): toca una para ir directo a esa parte. También puedes **tocar lo que quieras cambiar** en la página. Se abre una tarjetita, escribe y pulsa **Listo**. Para añadir un personaje, toca **+ Añadir** en la página.
 3. Pulsa el botón naranja grande **Ponerlo en el wiki**. El texto se copia y el wiki se abre en una pestaña nueva.
 4. En esa pestaña, haz clic dentro del cuadro grande de texto. Pulsa `Ctrl+A` y luego `Ctrl+V`.
 5. Pulsa **Guardar**.

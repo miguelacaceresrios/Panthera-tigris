@@ -13,7 +13,7 @@ Untuk tukar **The Powerful Club Wiki** (https://the-powerful-club.fandom.com) ta
 ### Tukar halaman utama
 
 1. Pergi ke **Halaman utama** di menu kiri.
-2. Kamu nampak halaman utama kamu. **Sentuh apa yang kamu mahu ubah** (teks, watak…): kad kecil akan dibuka, tulis, kemudian tekan **Siap**. Untuk tambah watak, sentuh **+ Tambah** di halaman itu.
+2. Di atas ada kad besar (Info, Watak utama…): sentuh satu untuk terus ke bahagian itu. Kamu juga boleh **sentuh apa yang kamu mahu ubah** di halaman. Kad kecil akan dibuka, tulis, kemudian tekan **Siap**. Untuk tambah watak, sentuh **+ Tambah** di halaman itu.
 3. Tekan butang oren besar **Letak di wiki**. Teks akan disalin dan wiki dibuka dalam tab baharu.
 4. Dalam tab itu, klik di dalam kotak teks yang besar. Tekan `Ctrl+A`, kemudian `Ctrl+V`.
 5. Tekan **Simpan** (atau **Save**).

@@ -58,6 +58,11 @@ writeFileSync(join(DIR, "Panthera-tigris.html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panthera tigris</title>
 <link rel="icon" href="${favicon}">
+<!-- install on the phone: works when served from Vercel or GitHub Pages -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#4E9A6A">
+<meta name="apple-mobile-web-app-title" content="Panthera tigris">
 <style>
 ${read("ui", "app.css")}
 </style></head><body>

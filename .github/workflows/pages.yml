@@ -33,6 +33,8 @@ jobs:
         run: |
           mkdir _site
           cp Panthera-tigris.html _site/index.html
+          cp manifest.webmanifest _site/
+          cp -r icons _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

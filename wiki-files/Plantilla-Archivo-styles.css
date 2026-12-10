@@ -221,12 +221,11 @@
 .arc-separador::after { animation: arc-girar 8s linear infinite; }
 
 @keyframes arc-chispas { 0% { opacity: 0.3; } 100% { opacity: 1; } }
-@keyframes arc-brillo { 0% { text-shadow: 0 0 6px rgba(255,228,148,0.2); } 100% { text-shadow: 0 0 22px rgba(255,228,148,0.75); } }
 @keyframes arc-flotar { 0% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
 @keyframes arc-girar { 0% { transform: translateX(-50%) rotate(45deg); } 100% { transform: translateX(-50%) rotate(405deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .arc-header::before, .arc-logo, .arc-wattpad, .arc-separador::after { animation: none; }
+  .arc-header::before, .arc-wattpad, .arc-separador::after { animation: none; }
 }
 
 
@@ -255,8 +254,8 @@
 .arc-pie-enlaces a, .arc-pie-enlaces a:visited { margin: 0 10px; font-family: "Fraunces", Georgia, serif; font-weight: 600; color: #E6C65C; text-decoration: none; }
 
 /* ===== Entrada suave (solo CSS, ~0.9 s) =====
-   Sin velo ni destello: sobre el fondo negro de Fandom se veían como un fogonazo amarillo.
-   Los bloques solo aparecen uno tras otro. */
+   Solo movimiento, sin brillos: sobre el fondo negro de Fandom cualquier luz amarilla
+   se veía como un fogonazo. Los bloques aparecen uno tras otro. */
 .arc { position: relative; }
 .arc > div { animation: arc-aparecer 0.6s ease both; }
 .arc > div:nth-child(1) { animation-delay: 0.05s; }
@@ -264,21 +263,14 @@
 .arc > div:nth-child(3) { animation-delay: 0.25s; }
 .arc > div:nth-child(4) { animation-delay: 0.35s; }
 .arc > div:nth-child(n+5) { animation-delay: 0.45s; }
-/* El nombre termina con un pulso de luz */
-.arc-logo { animation: arc-pulso 1.6s ease 0.4s both, arc-brillo 4s ease-in-out 2s infinite alternate; }
 
 @keyframes arc-aparecer {
   0% { opacity: 0; transform: translateY(10px); }
   100% { opacity: 1; transform: translateY(0); }
 }
-@keyframes arc-pulso {
-  0% { text-shadow: 0 0 0 rgba(255,228,148,0); }
-  40% { text-shadow: 0 0 28px rgba(255,228,148,0.95); }
-  100% { text-shadow: 0 0 6px rgba(255,228,148,0.2); }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .arc > div, .arc-logo { animation: none; }
+  .arc > div { animation: none; }
 }
 
 /* ===== Página oscura de Fandom =====

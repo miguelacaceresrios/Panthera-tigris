@@ -33,9 +33,9 @@ export function cleanName(name) {
 }
 
 // a tiny MediaWiki API client that keeps the login cookies
-async function login(user, pass, fetchImpl) {
+function client(fetchImpl) {
   const jar = new Map();
-  async function call(params, body) {
+  return async function call(params, body) {
     const headers = { "User-Agent": UA, Cookie: [...jar].map(([k, v]) => k + "=" + v).join("; ") };
     const url = SITE + "/api.php" + (body ? "" : "?" + new URLSearchParams({ ...params, format: "json" }));
     const opt = body
@@ -52,12 +52,36 @@ async function login(user, pass, fetchImpl) {
     try { j = JSON.parse(text); } catch { throw new Error("wiki answered " + r.status + " (not JSON)"); }
     if (j.error) throw new Error(j.error.code + ": " + j.error.info);
     return j;
-  }
+  };
+}
+
+async function login(user, pass, fetchImpl) {
+  const call = client(fetchImpl);
   const lt = await call({ action: "query", meta: "tokens", type: "login" });
   const l = await call(null, { action: "login", lgname: user, lgpassword: pass, lgtoken: lt.query.tokens.logintoken });
   if (!l.login || l.login.result !== "Success") throw new Error("login: " + ((l.login && (l.login.reason || l.login.result)) || "failed"));
   const ct = await call({ action: "query", meta: "tokens" });
   return { call, csrf: ct.query.tokens.csrftoken, user: l.login.lgusername };
+}
+
+// reading needs no login: the page text and which revision it is (so saving can spot someone else's edit)
+async function readPage(title, fetchImpl) {
+  const j = await client(fetchImpl)({ action: "query", prop: "revisions", rvprop: "content|timestamp|ids", rvslots: "main", formatversion: "2", titles: title });
+  const p = j.query && j.query.pages && j.query.pages[0];
+  if (!p || p.missing || p.invalid || !p.revisions || !p.revisions.length) return { missing: true };
+  const r = p.revisions[0];
+  return { text: r.slots ? r.slots.main.content : r.content, timestamp: r.timestamp, revid: r.revid };
+}
+
+// the categories Template:Perfil puts each character in
+const CATS = { main: "Main Characters", side: "Side Characters" };
+async function characters(fetchImpl) {
+  const call = client(fetchImpl), out = {};
+  for (const [k, cat] of Object.entries(CATS)) {
+    const j = await call({ action: "query", list: "categorymembers", cmtitle: "Category:" + cat, cmnamespace: "0", cmlimit: "500" });
+    out[k] = ((j.query && j.query.categorymembers) || []).map((m) => m.title);
+  }
+  return out;
 }
 
 async function upload(w, name, buf) {
@@ -102,10 +126,21 @@ export async function handle(body, env, fetchImpl = fetch) {
     if (!allowedTitle(title)) return [400, { error: "title" }];
     if (!text.trim() || text.length > 500000) return [400, { error: "text" }];
     const w = await login(BOT_USER, BOT_PASS, fetchImpl);
-    const j = await w.call(null, { action: "edit", title, text, summary: SUMMARY, token: w.csrf });
+    const params = { action: "edit", title, text, summary: SUMMARY, token: w.csrf };
+    // the revision the tool started from: if someone saved after it, the wiki says "editconflict"
+    if (body.basetimestamp) { params.basetimestamp = String(body.basetimestamp); params.starttimestamp = String(body.basetimestamp); }
+    let j;
+    try { j = await w.call(null, params); }
+    catch (e) { if (/^editconflict/.test(e.message)) return [409, { error: "conflict" }]; throw e; }
     if (!j.edit || j.edit.result !== "Success") return [502, { error: "edit", detail: JSON.stringify(j).slice(0, 200) }];
-    return [200, { ok: true }];
+    return [200, { ok: true, timestamp: j.edit.newtimestamp, revid: j.edit.newrevid }];
   }
+  if (body.action === "read") {
+    const title = String(body.title || "").trim();
+    if (!allowedTitle(title)) return [400, { error: "title" }];
+    return [200, { ok: true, ...(await readPage(title, fetchImpl)) }];
+  }
+  if (body.action === "chars") return [200, { ok: true, ...(await characters(fetchImpl)) }];
   if (body.action === "upload") {
     const name = cleanName(body.name);
     if (!name) return [400, { error: "name" }];

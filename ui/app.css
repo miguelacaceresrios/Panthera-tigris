@@ -200,3 +200,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 .whyoff{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--tiger-soft);color:var(--tiger2);font-weight:700;font-size:14px}
 .pinrow{display:flex;gap:8px;margin-bottom:12px}.pinrow input{flex:1;min-width:0}
 .acheck{font-size:13px;font-weight:700;color:var(--dim)}.acheck.ok{color:var(--jungle)}.acheck.bad{color:var(--red)}
+/* the wiki has a newer version: choose */
+.notice:empty{display:none}
+.notice{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--tiger-soft);border:2px solid var(--tiger)}
+.notice p{flex-basis:100%;margin:0 0 2px;font-weight:700;color:var(--tiger2)}

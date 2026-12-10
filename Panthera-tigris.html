@@ -205,6 +205,10 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 .whyoff{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--tiger-soft);color:var(--tiger2);font-weight:700;font-size:14px}
 .pinrow{display:flex;gap:8px;margin-bottom:12px}.pinrow input{flex:1;min-width:0}
 .acheck{font-size:13px;font-weight:700;color:var(--dim)}.acheck.ok{color:var(--jungle)}.acheck.bad{color:var(--red)}
+/* the wiki has a newer version: choose */
+.notice:empty{display:none}
+.notice{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--tiger-soft);border:2px solid var(--tiger)}
+.notice p{flex-basis:100%;margin:0 0 2px;font-weight:700;color:var(--tiger2)}
 
 </style></head><body>
 <div class="app">
@@ -260,7 +264,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       tab_home: "Home page", tab_char: "Characters", tab_setup: "Setup",
       status_ok: "On the wiki", status_no: "Not on the wiki yet", publish: "Put it on the wiki",
       preview: "This is how it will look", tapHint: "Tap whatever you want to change", ok: "Done", tag: "Label", type: "Type",
-      board: "Pick what you want to edit", tab_text: "Page texts", textHint: "Pick which texts to change", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles and labels show on every page. Empty = the original text.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "Couldn't save by itself. Let's do it by hand.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a long key you make up). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
+      board: "Pick what you want to edit", tab_text: "Page texts", textHint: "Pick which texts to change", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles and labels show on every page. Empty = the original text.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "Couldn't save by itself. Let's do it by hand.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", n_newer: "The wiki has newer changes than what you have here. Which one do you keep?", takeWiki: "Use the wiki's", keepMine: "Keep mine", n_foreign: "This page on the wiki was made another way. If you save, it gets replaced.", gotIt: "Got it", n_conflict: "Someone just changed this page on the wiki. Choose which version to keep.", n_first: "First choose: the wiki's version or yours.", tookWiki: "Done: now you have the wiki's version.", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a long key you make up). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
@@ -292,7 +296,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       tab_home: "Portada", tab_char: "Personajes", tab_setup: "Instalación",
       status_ok: "En el wiki", status_no: "Aún no está en el wiki", publish: "Ponerlo en el wiki",
       preview: "Así se va a ver", tapHint: "Toca lo que quieras cambiar", ok: "Listo", tag: "Etiqueta", type: "Tipo",
-      board: "Elige qué quieres editar", tab_text: "Textos", textHint: "Elige qué textos cambiar", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos y etiquetas salen en todas las páginas. Vacío = el texto original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Hagámoslo a mano.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave larga que inventes). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
+      board: "Elige qué quieres editar", tab_text: "Textos", textHint: "Elige qué textos cambiar", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos y etiquetas salen en todas las páginas. Vacío = el texto original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Hagámoslo a mano.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", n_newer: "El wiki tiene cambios más nuevos que lo que tienes aquí. ¿Con cuál te quedas?", takeWiki: "Usar la del wiki", keepMine: "Quedarme con la mía", n_foreign: "Esta página del wiki está hecha de otra forma. Si guardas, se reemplaza.", gotIt: "Entendido", n_conflict: "Alguien acaba de cambiar esta página en el wiki. Elige con qué versión te quedas.", n_first: "Primero elige: la versión del wiki o la tuya.", tookWiki: "Listo: ahora tienes la versión del wiki.", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave larga que inventes). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
@@ -324,7 +328,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       tab_home: "Halaman utama", tab_char: "Watak", tab_setup: "Pemasangan",
       status_ok: "Sudah ada di wiki", status_no: "Belum ada di wiki", publish: "Letak di wiki",
       preview: "Beginilah rupanya nanti", tapHint: "Sentuh apa yang kamu mahu ubah", ok: "Siap", tag: "Label", type: "Jenis",
-      board: "Pilih apa yang kamu mahu ubah", tab_text: "Teks", textHint: "Pilih teks yang mahu diubah", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk dan label ini keluar di setiap halaman. Kosong = teks asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci panjang yang kamu reka). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
+      board: "Pilih apa yang kamu mahu ubah", tab_text: "Teks", textHint: "Pilih teks yang mahu diubah", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk dan label ini keluar di setiap halaman. Kosong = teks asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", n_newer: "Wiki ada perubahan lebih baharu daripada yang ada di sini. Mana satu kamu mahu simpan?", takeWiki: "Guna versi wiki", keepMine: "Kekalkan saya punya", n_foreign: "Halaman wiki ini dibuat dengan cara lain. Kalau kamu simpan, ia akan diganti.", gotIt: "Faham", n_conflict: "Seseorang baru ubah halaman ini di wiki. Pilih versi yang mahu disimpan.", n_first: "Pilih dulu: versi wiki atau versi kamu.", tookWiki: "Siap: sekarang kamu ada versi wiki.", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci panjang yang kamu reka). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
@@ -597,6 +601,8 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   var S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   S.home = S.home || parseHome(D.homeText);
   S.chars = S.chars || {}; S.pub = S.pub || {}; S.setup = S.setup || {}; S.lbl = S.lbl || {}; S.lblView = S.lblView || "home";
+  // in step with the wiki: revision each page is based on, the wiki's version when both changed, characters in the wiki's categories
+  S.base = S.base || {}; S.remote = S.remote || {}; S.wikiChars = S.wikiChars || { main: [], side: [] };
   S.tab = S.tab || "home";
   // first visit: pick the browser language if we have it (Malay, Spanish), else English
   var nav = (navigator.language || "").slice(0, 2);
@@ -623,7 +629,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   function checkAuto() {
     if (!/^https?:$/.test(LOC.protocol || "") || !window.fetch) { autoWhy = "file"; return; }
     if (!pin) { autoWhy = "nopin"; return; }
-    api({ action: "ping" }).then(function () { AUTO = true; autoWhy = ""; render(); }, function (e) {
+    api({ action: "ping" }).then(function () { AUTO = true; autoWhy = ""; render(); syncAll(); }, function (e) {
       AUTO = false; autoWhy = e.code === "pin" ? "pin" : e.code === "not-configured" ? "cfg" : "net";
       if (S.tab === "setup") render();
     });
@@ -640,6 +646,8 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
     function add(title, cat) { title = title.trim(); if (!title || seen[title]) return; seen[title] = 1; out.push({ title: title, cat: cat }); }
     S.home.main.forEach(function (m) { add(m.pagina || m.nombre, "MC"); });
     S.home.side.forEach(function (m) { add(m.pagina || m.nombre, "SC"); });
+    (S.wikiChars.main || []).forEach(function (n) { add(n, "MC"); });
+    (S.wikiChars.side || []).forEach(function (n) { add(n, "SC"); });
     Object.keys(S.chars).forEach(function (k) { add(k, S.chars[k].category); });
     return out;
   }
@@ -668,13 +676,84 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   function hasContent(c) { return CF.some(function (k) { return k !== "name" && k !== "category" && String(c[k] || "").trim(); }); }
   function pending() {
     var out = [];
-    if (!isFresh("home")) out.push({ pk: "home", title: D.homePage, text: homeText(S.home) });
+    if (!isFresh("home") && !S.remote.home) out.push({ pk: "home", title: D.homePage, text: homeText(S.home) });
     if (hasLabels() && !isFresh("labels")) out.push({ pk: "labels", title: "Template:Textos", text: labelsText() });
     Object.keys(S.chars).forEach(function (k) {
       var c = S.chars[k], tx = charText(c);
-      if (S.pub["char:" + k] !== hash(tx) && hasContent(c)) out.push({ pk: "char:" + k, title: k, text: tx });
+      if (S.pub["char:" + k] !== hash(tx) && hasContent(c) && !S.remote["char:" + k]) out.push({ pk: "char:" + k, title: k, text: tx });
     });
     return out;
+  }
+  /* ---------------- in step with the wiki ---------------- */
+  // how each page key reads, writes and checks itself
+  function pageOf(pk) {
+    if (pk === "home") return {
+      title: D.homePage, local: function () { return homeText(S.home); },
+      untouched: function () { var l = homeText(S.home); return S.pub.home === hash(l) || l === homeText(parseHome(D.homeText)); },
+      ours: function (tx) { return /\{\{\s*Portada/.test(tx); }, apply: function (tx) { S.home = parseHome(tx); }
+    };
+    if (pk === "labels") return {
+      title: "Template:Textos", local: labelsText,
+      untouched: function () { return S.pub.labels === hash(labelsText()) || !hasLabels(); },
+      ours: function (tx) { return /#switch/.test(tx); }, apply: function (tx) { S.lbl = parseLabels(tx); }
+    };
+    var name = pk.slice(5);
+    return {
+      title: name, local: function () { return charText(S.chars[name] || blankChar(name)); },
+      untouched: function () { var c = S.chars[name]; return !c || !hasContent(c) || S.pub[pk] === hash(charText(c)); },
+      ours: function (tx) { return /\{\{\s*Perfil/.test(tx); },
+      apply: function (tx) { var old = S.chars[name] || {}, c = parseChar(tx); c.name = c.name || name; c.category = c.category || old.category || ""; S.chars[name] = c; }
+    };
+  }
+  function parseLabels(tx) {
+    var o = {};
+    String(tx).split("\n").forEach(function (l) {
+      var m = /^\|\s*([a-z_]+)\s*=\s*(.*)$/.exec(l.trim());
+      if (m && LDEF[m[1]] != null) { var val = m[2].replace(/\{\{!\}\}/g, "|").trim(); if (val && val !== LDEF[m[1]]) o[m[1]] = val; }
+    });
+    return o;
+  }
+  // take the wiki's version of a page
+  function adopt(pk, r) {
+    var pg = pageOf(pk); pg.apply(r.text);
+    S.base[pk] = { ts: r.timestamp, rev: r.revid }; S.pub[pk] = hash(pg.local());
+    if (pk === "labels") markLabels();
+    delete S.remote[pk];
+  }
+  // read a page from the wiki: no edits of her own → take it; both changed → let her choose
+  function syncPage(pk) {
+    if (!AUTO) return Promise.resolve();
+    var pg = pageOf(pk);
+    return api({ action: "read", title: pg.title }).then(function (r) {
+      if (r.missing || typeof r.text !== "string") return;
+      if (S.base[pk] && S.base[pk].rev === r.revid) return;
+      if (!pg.ours(r.text)) S.remote[pk] = { foreign: true, ts: r.timestamp, rev: r.revid };
+      else if (pg.untouched()) adopt(pk, r);
+      else S.remote[pk] = { text: r.text, ts: r.timestamp, rev: r.revid };
+      save(); redraw();
+    }, function () {});
+  }
+  function syncChars() {
+    if (!AUTO) return;
+    api({ action: "chars" }).then(function (j) { S.wikiChars = { main: j.main || [], side: j.side || [] }; save(); renderPills(); }, function () {});
+  }
+  function syncAll() { syncPage("home"); syncPage("labels"); syncChars(); if (S.cur) syncPage("char:" + S.cur); }
+  // the page key of what's on screen
+  function curKey() { return S.tab === "home" ? "home" : S.tab === "text" ? "labels" : "char:" + S.cur; }
+  // redraw after the wiki's version came in, without closing what she's doing
+  function redraw() { if (S.tab === "setup") return; refreshPreview(true); refreshStatus(); if (sheetPath) openSheet(sheetPath); }
+  function noticeHtml(pk) {
+    var r = S.remote[pk]; if (!r) return "";
+    return "<p>" + t(r.foreign ? "n_foreign" : "n_newer") + "</p>" + (r.foreign ? "" : '<button class="btn sm" data-act="takewiki" data-pk="' + esc(pk) + '">' + t("takeWiki") + "</button>") +
+      '<button class="btn sm" data-act="keepmine" data-pk="' + esc(pk) + '">' + t(r.foreign ? "gotIt" : "keepMine") + "</button>";
+  }
+  // save one page, telling the wiki which revision it's based on
+  function editPage(pk, title, text) {
+    var b = pk && S.base[pk];
+    return api({ action: "edit", title: title, text: text, basetimestamp: b ? b.ts : "" }).then(function (j) {
+      if (pk && j.timestamp) S.base[pk] = { ts: j.timestamp, rev: j.revid };
+      return j;
+    }, function (e) { if (e.code === "conflict" && pk) syncPage(pk); throw e; });
   }
   // send a list of pages one after another
   function saveAll(list, onEach) {
@@ -683,7 +762,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       (function next() {
         if (i >= list.length) return ok();
         var it = list[i++];
-        api({ action: "edit", title: it.title, text: it.text }).then(function () { onEach(it); next(); }, bad);
+        editPage(it.pk, it.title, it.text).then(function () { onEach(it); next(); }, bad);
       })();
     });
   }
@@ -715,7 +794,8 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   // page header: what you're editing, whether it's on the wiki, and the one big button
   function head(key, title) {
     return '<div class="head card"><h1>' + esc(title) + '</h1><span id="state"></span>' +
-      '<button class="btn pri big" data-act="publish" data-k="' + key + '">' + t("publish") + " ↗</button></div>";
+      '<button class="btn pri big" data-act="publish" data-k="' + key + '">' + t("publish") + " ↗</button>" +
+      '<div class="notice" id="notice">' + noticeHtml(pubKey(key)) + "</div></div>";
   }
   function stateHtml(key) { var ok = isFresh(key); return '<span class="state' + (ok ? " ok" : "") + '">' + (ok ? t("status_ok") : t("status_no")) + "</span>"; }
 
@@ -744,6 +824,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
   }
   function refreshStatus() {
     renderBoard();
+    var nt = $("notice"); if (nt) nt.innerHTML = noticeHtml(curKey());
     var st = $("state"); if (st) st.innerHTML = stateHtml(S.tab === "home" ? "home" : S.tab === "text" ? "labels" : "char");
     renderTabs(); renderPills();
   }
@@ -995,14 +1076,28 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       changed("home." + l + "." + (i - 1) + ".nombre");
     },
     shclose: closeSheet,
+    takewiki: function (el) {
+      var pk = el.getAttribute("data-pk"), r = S.remote[pk]; if (!r) return;
+      adopt(pk, { text: r.text, timestamp: r.ts, revid: r.rev }); save(); redraw(); toast(t("tookWiki"));
+    },
+    keepmine: function (el) {
+      // her version wins: the next save replaces the wiki's
+      var pk = el.getAttribute("data-pk"), r = S.remote[pk]; if (!r) return;
+      S.base[pk] = { ts: r.ts, rev: r.rev }; delete S.remote[pk]; save(); redraw();
+    },
     publish: function (el) {
       var k = el.getAttribute("data-k");
       if (!AUTO) { copyOpen(k); showModal(k); return; }
       var tg = target(k), pk = pubKey(k), label = el.textContent;
+      if (S.remote[pk]) { toast(t("n_first"), true); return; }
       el.disabled = true; el.textContent = t("sending");
-      api({ action: "edit", title: tg.title, text: tg.text }).then(function () {
+      editPage(pk, tg.title, tg.text).then(function () {
         S.pub[pk] = hash(tg.text); if (k === "labels") markLabels(); save(); el.disabled = false; el.textContent = label; refreshStatus(); toast(t("saved"));
-      }, function () { el.disabled = false; el.textContent = label; toast(t("autoFail"), true); showModal(k, true); });
+      }, function (e) {
+        el.disabled = false; el.textContent = label;
+        if (e.code === "conflict") { toast(t("n_conflict"), true); return; }
+        toast(t("autoFail"), true); showModal(k, true);
+      });
     },
     puball: function (el) {
       el.disabled = true; el.textContent = t("sending");
@@ -1025,7 +1120,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
     },
     sall: function (el) {
       el.disabled = true; el.textContent = t("sending");
-      var list = D.steps.map(function (st, i) { return { i: i, title: st.title, text: stepText(i) }; }).filter(function (x) { return setupState(x.i) !== "ok"; });
+      var list = D.steps.map(function (st, i) { return { i: i, pk: i === LBL_STEP ? "labels" : "", title: st.title, text: stepText(i) }; }).filter(function (x) { return setupState(x.i) !== "ok"; });
       saveAll(list, function (x) { S.setup[x.i] = hash(x.text); if (x.i === LBL_STEP) markLabels(); save(); })
         .then(function () { render(); toast(t("allDone")); }, function () { render(); toast(t("autoFail2"), true); });
     },
@@ -1033,7 +1128,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
     done: function () { var k = modalKey; S.pub[pubKey(k)] = hash(target(k).text); if (k === "labels") markLabels(); save(); hideModal(); refreshStatus(); toast(t("saved")); },
     close: hideModal,
     undo: function () { if (!confirm(t("confirmUndo"))) return; S.home = parseHome(D.homeText); save(); render(); },
-    sel: function (el) { S.cur = el.getAttribute("data-c"); save(); render(); },
+    sel: function (el) { S.cur = el.getAttribute("data-c"); save(); render(); syncPage("char:" + S.cur); },
     cat: function (el) { curChar().category = el.getAttribute("data-v"); changed(sheetPath || "char.category"); },
     framed: function (el) { curChar().framed = el.checked ? "yes" : ""; save(); refreshPreview(); refreshStatus(); },
     newchar: function () { openSheet("new"); },

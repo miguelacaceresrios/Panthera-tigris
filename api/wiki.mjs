@@ -57,7 +57,7 @@ async function login(user, pass, fetchImpl) {
   const l = await call(null, { action: "login", lgname: user, lgpassword: pass, lgtoken: lt.query.tokens.logintoken });
   if (!l.login || l.login.result !== "Success") throw new Error("login: " + ((l.login && (l.login.reason || l.login.result)) || "failed"));
   const ct = await call({ action: "query", meta: "tokens" });
-  return { call, csrf: ct.query.tokens.csrftoken };
+  return { call, csrf: ct.query.tokens.csrftoken, user: l.login.lgusername };
 }
 
 async function upload(w, name, buf) {
@@ -92,6 +92,11 @@ export async function handle(body, env, fetchImpl = fetch) {
   if (!BOT_USER || !BOT_PASS || !EDIT_PIN) return [503, { error: "not-configured" }];
   if (!same(body.pin || "", EDIT_PIN)) return [401, { error: "pin" }];
   if (body.action === "ping") return [200, { ok: true }];
+  // logs in without changing anything: the helper's "Test connection" button
+  if (body.action === "check") {
+    const w = await login(BOT_USER, BOT_PASS, fetchImpl);
+    return [200, { ok: true, user: w.user || BOT_USER.split("@")[0] }];
+  }
   if (body.action === "edit") {
     const title = String(body.title || "").trim(), text = String(body.text || "");
     if (!allowedTitle(title)) return [400, { error: "title" }];
@@ -113,6 +118,11 @@ export async function handle(body, env, fetchImpl = fetch) {
 }
 
 export default async function handler(req, res) {
+  // opening /api/wiki in a browser shows whether the keys are set (never the keys themselves)
+  if (req.method === "GET") {
+    const e = process.env;
+    return res.status(200).json({ ok: true, service: "panthera-tigris", configured: Boolean(e.BOT_USER && e.BOT_PASS && e.EDIT_PIN) });
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "method" });
   let body = req.body || {};
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }

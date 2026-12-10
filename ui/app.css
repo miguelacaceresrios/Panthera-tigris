@@ -196,3 +196,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 /* page texts tab */
 .board.two-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .intro.sm{font-size:13px;margin:-4px 8px 12px}
+/* setup: why automatic saving is off, PIN box, connection test */
+.whyoff{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--tiger-soft);color:var(--tiger2);font-weight:700;font-size:14px}
+.pinrow{display:flex;gap:8px;margin-bottom:12px}.pinrow input{flex:1;min-width:0}
+.acheck{font-size:13px;font-weight:700;color:var(--dim)}.acheck.ok{color:var(--jungle)}.acheck.bad{color:var(--red)}

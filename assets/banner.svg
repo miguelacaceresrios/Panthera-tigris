@@ -14,31 +14,9 @@
   <rect width="1200" height="340" rx="28" fill="url(#leaves)"/>
   <rect x="40" y="40" width="1120" height="260" rx="30" fill="#FFF8E8"/>
   <rect x="40" y="276" width="1120" height="24" fill="url(#stripes)" clip-path="url(#card)"/>
-  <g transform="translate(92 70) scale(2.95)">
-    <g stroke="#4A2E1E" stroke-width="3" stroke-linejoin="round">
-      <path d="M9 22c-1-8 3-13 9-12 3 .5 5 3 5.5 5z" fill="#F0913A"/>
-      <path d="M55 22c1-8-3-13-9-12-3 .5-5 3-5.5 5z" fill="#F0913A"/>
-      <ellipse cx="32" cy="36" rx="26" ry="22" fill="#F0913A"/>
-    </g>
-    <path d="M12 19c0-4 2-6 5-5.5" stroke="#FFD9B8" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M52 19c0-4-2-6-5-5.5" stroke="#FFD9B8" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <ellipse cx="32" cy="46" rx="13" ry="9" fill="#FFF6E9"/>
-    <g stroke="#4A2E1E" stroke-width="2.6" stroke-linecap="round" fill="none">
-      <path d="M27 18h10M28 22h8M27 26h10M32 18v8"/>
-      <path d="M7.5 33l6 1.5M8 39.5l5.5-.5M56.5 33l-6 1.5M56 39.5l-5.5-.5"/>
-    </g>
-    <ellipse cx="22.5" cy="36" rx="3.6" ry="4.4" fill="#4A2E1E"/>
-    <ellipse cx="41.5" cy="36" rx="3.6" ry="4.4" fill="#4A2E1E"/>
-    <circle cx="23.8" cy="34.4" r="1.4" fill="#fff"/>
-    <circle cx="42.8" cy="34.4" r="1.4" fill="#fff"/>
-    <ellipse cx="14.5" cy="43" rx="4.2" ry="2.6" fill="#F59C9C" opacity=".85"/>
-    <ellipse cx="49.5" cy="43" rx="4.2" ry="2.6" fill="#F59C9C" opacity=".85"/>
-    <path d="M29.5 41.5h5c.6 0 .9.7.5 1.1l-2.5 2.4-2.5-2.4c-.4-.4-.1-1.1.5-1.1z" fill="#4A2E1E"/>
-    <path d="M27.5 47q2.2 2.2 4.5 0q2.3 2.2 4.5 0" stroke="#4A2E1E" stroke-width="2" stroke-linecap="round" fill="none"/>
-  </g>
-  <g font-family="'Trebuchet MS','Segoe UI',Verdana,sans-serif">
-    <text x="330" y="150" font-size="76" font-weight="700" fill="#C9661D" font-style="italic">Panthera tigris</text>
-    <text x="334" y="200" font-size="27" font-weight="700" fill="#3B2F22">The easy editor for The Powerful Club Wiki</text>
-    <text x="334" y="240" font-size="22" fill="#8C7B63">Tap what you want to change · one button to save · EN · ES · MS</text>
+  <g font-family="'Trebuchet MS','Segoe UI',Verdana,sans-serif" text-anchor="middle">
+    <text x="600" y="150" font-size="76" font-weight="700" fill="#C9661D" font-style="italic">Panthera tigris</text>
+    <text x="600" y="200" font-size="27" font-weight="700" fill="#3B2F22">The easy editor for The Powerful Club Wiki</text>
+    <text x="600" y="240" font-size="22" fill="#8C7B63">Tap what you want to change · one button to save · EN · ES · MS</text>
   </g>
 </svg>

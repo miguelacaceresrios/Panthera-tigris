@@ -17,7 +17,7 @@
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
-      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", del: "Remove",
+      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
       scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Joyce.png", ph_tag: "Label, e.g. Friend",
       why: "Why I made this fandom",
       more: "More options", f_nombre: "Wiki name", f_logo: "Logo picture", f_derecha: "Short text above the menu",
@@ -49,7 +49,7 @@
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
-      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", del: "Quitar",
+      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
       scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Joyce.png", ph_tag: "Etiqueta, p. ej. Amiga",
       why: "Por qué hice este fandom",
       more: "Más opciones", f_nombre: "Nombre del wiki", f_logo: "Foto del logo", f_derecha: "Texto corto encima del menú",
@@ -81,7 +81,7 @@
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
-      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", del: "Buang",
+      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
       scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Joyce.png", ph_tag: "Label, cth. Kawan",
       why: "Kenapa saya buat fandom ini",
       more: "Pilihan lain", f_nombre: "Nama wiki", f_logo: "Gambar logo", f_derecha: "Teks pendek di atas menu",
@@ -309,7 +309,7 @@
         ? rel.map(function (l) { return "<li>" + inline(l.replace(/^\*\s*/, "")) + "</li>"; }).join("")
         : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>", "char.relationships") +
       box("arc-perfil-seccion arc-galeria", "gallery", gal.length
-        ? '<div class="pv-gal">' + gal.map(function (g) { return '<img src="' + h_(fileUrl(g)) + '" alt="">'; }).join("") + "</div>"
+        ? '<div class="pv-gal">' + gal.map(function (g) { var x = g.split("|"); return '<img src="' + h_(fileUrl(x[0])) + '" alt="" title="' + h_(x[1] || "") + '">'; }).join("") + "</div>"
         : '<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>', "char.gallery") +
       "</div>";
     return previewDoc(body);
@@ -531,7 +531,7 @@
     opts = opts || {};
     var val = esc(getP(path)), ctl;
     if (opts.area) ctl = '<textarea data-p="' + path + '" placeholder="' + esc(opts.ph || "") + '">' + val + "</textarea>";
-    else ctl = '<input data-p="' + path + '" value="' + val + '" placeholder="' + esc(opts.ph || "") + '">';
+    else ctl = '<input data-p="' + path + '" value="' + val + '" placeholder="' + esc(opts.ph || "") + '"' + (opts.list ? ' list="' + opts.list + '"' : "") + ">";
     var hint = opts.pic && AUTO ? t("picHintAuto") : opts.hint;
     // text boxes get B / I / link buttons (the wiki's '''bold''', ''italic'', [[link]]); they sit outside the label
     var tools = opts.area && !opts.multi ? '<div class="fmt">' +
@@ -546,6 +546,50 @@
       (opts.pic && AUTO ? '<label class="btn sm pick">' + ICON.photo + t(opts.multi ? "pickPics" : "pickPic") +
         '<input type="file" accept="image/*" data-up="' + path + '"' + (opts.multi ? " multiple" : "") + " hidden></label>" : "");
   }
+
+  /* ---------------- row editors: one line of the wiki text = one row with two boxes ---------------- */
+  // Friends & family "Haley — sister", More details "Food: pizza", Gallery "Picture.png|caption"
+  var ROWK = { "char.relationships": "rel", "char.extra": "extra", "char.gallery": "gal" };
+  function splitRow(kind, l) {
+    l = String(l || "");
+    if (kind === "gal") { var i = l.indexOf("|"); return i < 0 ? [l.trim(), ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }
+    if (kind === "extra") { var j = l.indexOf(":"); return j > 0 ? [l.slice(0, j).trim(), l.slice(j + 1).trim()] : ["", l.trim()]; }
+    var m = /^(.*?)\s+[—–-]\s+(.*)$/.exec(l);
+    var r = m ? [m[1].trim(), m[2].trim()] : /^[—–-]\s+/.test(l) ? ["", l.replace(/^[—–-]\s+/, "").trim()] : [l.trim(), ""];
+    // a plain link to a character's page shows as just the name (it's linked again when saving)
+    var k = /^\[\[([^\]|]+)\]\]$/.exec(r[0]); if (k) r[0] = k[1].trim();
+    return r;
+  }
+  // names of characters the tool knows get a link to their page
+  function isChar(n) { return charList().some(function (c) { return c.title === n; }); }
+  function joinRow(kind, a, b) {
+    a = String(a || "").trim(); b = String(b || "").replace(/\s*\n\s*/g, " ").trim();
+    if (kind === "gal") return a ? (b ? a + "|" + b : a) : "";
+    if (kind === "extra") return a ? a + ": " + b : b;
+    if (a && !/\[\[/.test(a) && isChar(a)) a = "[[" + a + "]]";
+    return a ? (b ? a + " — " + b : a) : (b ? "— " + b : "");
+  }
+  function rowLines(path) { var raw = String(getP(path) || ""); return raw.trim() ? raw.split("\n") : [""]; }
+  function setRows(path, lines) { var r = resolve(path); r.obj[r.k] = lines.join("\n"); }
+  function rowsField(label, path) {
+    var kind = ROWK[path], lines = rowLines(path);
+    var ph = kind === "rel" ? [t("r_who"), t("r_what")] : kind === "extra" ? [t("x_lbl"), t("x_val")] : ["Picture.png", t("g_cap")];
+    var rows = lines.map(function (l, i) {
+      var r = splitRow(kind, l), last = i === lines.length - 1 && lines.length > 1 && !l.trim();
+      return '<div class="row' + (kind === "gal" ? " gal" : "") + '">' +
+        (kind === "gal" ? '<img class="rthumb" alt="" src="' + (r[0] ? esc(fileUrl(r[0])) : "") + '"' + (r[0] ? "" : " hidden") + ">" : "") +
+        '<input data-rj="0" value="' + esc(r[0]) + '" placeholder="' + esc(ph[0]) + '"' + (kind === "rel" ? ' list="chnames"' : "") + (last ? " data-focus" : "") + ">" +
+        '<input data-rj="1" value="' + esc(r[1]) + '" placeholder="' + esc(ph[1]) + '">' +
+        '<button class="ib" data-act="rup" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("up")) + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+        '<button class="ib" data-act="rdel" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("del")) + '">✕</button></div>';
+    }).join("");
+    return (label ? '<span class="f-lbl">' + esc(label) + "</span>" : "") + '<div class="rows" data-rows="' + path + '">' + rows + "</div>" +
+      '<div class="sh-row"><button class="btn sm add" data-act="radd" data-p="' + path + '">' + t("r_add") + "</button>" +
+      (kind === "gal" && AUTO ? '<label class="btn sm pick">' + ICON.photo + t("pickPics") + '<input type="file" accept="image/*" data-up="' + path + '" multiple hidden></label>' : "") + "</div>" +
+      (kind === "rel" ? nameList() : "");
+  }
+  // name suggestions while typing: every character the tool knows
+  function nameList() { return '<datalist id="chnames">' + charList().map(function (c) { return '<option value="' + esc(c.title) + '">'; }).join("") + "</datalist>"; }
 
   function card(title, body) { return '<section class="card"><div class="wc"><h2>' + esc(title) + "</h2>" + body + "</div></section>"; }
 
@@ -724,12 +768,12 @@
   function listSheet(l) {
     var rows = S.home[l].map(function (m, i) {
       var base = "home." + l + "." + i + ".";
-      return '<div class="sh-item">' + '<input data-p="' + base + 'nombre" value="' + esc(m.nombre) + '" placeholder="' + esc(t("ph_name")) + '"' +
+      return '<div class="sh-item">' + '<input data-p="' + base + 'nombre" value="' + esc(m.nombre) + '" placeholder="' + esc(t("ph_pick")) + '" list="chnames"' +
         (i === S.home[l].length - 1 && !m.nombre.trim() ? " data-focus" : "") + ">" +
         (l === "side" ? '<button class="ib" data-act="item" data-p="' + base + 'nombre" title="' + esc(t("f_image")) + '">✎</button>' : "") +
         '<button class="ib" data-act="del" data-l="' + l + '" data-i="' + i + '" title="' + esc(t("del")) + '">✕</button></div>';
     }).join("");
-    return [t(l === "main" ? "mc" : "sc"), rows + '<button class="btn sm add" data-act="add" data-l="' + l + '">' + t(l === "main" ? "addMC" : "addSC") + "</button>"];
+    return [t(l === "main" ? "mc" : "sc"), rows + '<button class="btn sm add" data-act="add" data-l="' + l + '">' + t(l === "main" ? "addMC" : "addSC") + "</button>" + nameList()];
   }
   function lblField(x) { return field(x[1], "lbl." + x[0], { ph: x[1] }); }
   function sheetFor(p) {
@@ -750,14 +794,15 @@
       var cc = curChar(), tg = function (v, label) { return '<button class="tog' + (cc.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
       return [t("s_data"), field(t("f_name"), "char.name") + '<div class="togs">' + tg("MC", t("catMC")) + tg("SC", t("catSC")) + "</div>" +
         '<div class="two">' + STATS.map(function (k) { return field(t(k), "char." + k); }).join("") + "</div>" +
-        field(t("extra"), "char.extra", { area: true, ph: t("extra_ph") })];
+        rowsField(t("extra"), "char.extra")];
     }
     var m = p.match(/^home\.(main|side)\.(\d+)\./);
     if (m) {
       var l = m[1], i = +m[2], base = "home." + l + "." + i + ".";
-      var body = field("", base + "nombre", { ph: t("ph_name") });
+      var body = field("", base + "nombre", { ph: t("ph_pick"), list: "chnames" }) + nameList();
       if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint"), pic: 1 }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
       body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ " + t("up") + "</button>" +
+        '<button class="btn sm" data-act="down" data-l="' + l + '" data-i="' + i + '"' + (i === S.home[l].length - 1 ? " disabled" : "") + ">↓ " + t("down") + "</button>" +
         '<button class="btn sm del" data-act="del" data-l="' + l + '" data-i="' + i + '">✕ ' + t("del") + "</button></div>";
       return [t(l === "main" ? "mc" : "sc"), body];
     }
@@ -778,11 +823,11 @@
         return [t("f_image"), field("", "char.image", { ph: "Haley.png", hint: t("picHint"), pic: 1 }) +
           '<label class="check"><input type="checkbox" data-act="framed"' + (curChar().framed ? " checked" : "") + "> " + t("f_framed") + "</label>"];
       case "char.appearance": case "char.personality": return [t(k), field("", p, { area: true })];
-      case "char.relationships": return [t("rel"), field("", p, { area: true, ph: t("h_rel") })];
-      case "char.gallery": return [t("gallery"), field("", p, { area: true, hint: t("h_gal"), ph: "Picture1.png\nPicture2.png", pic: 1, multi: 1 })];
+      case "char.relationships": return [t("rel"), rowsField("", p)];
+      case "char.gallery": return [t("gallery"), rowsField("", p)];
     }
     if (STATS.indexOf(k) >= 0) return [t(k), field("", p)];
-    if (p === "char.extra") return [t("extra"), field("", p, { area: true, ph: t("extra_ph") })];
+    if (p === "char.extra") return [t("extra"), rowsField("", p)];
     return null;
   }
   function openSheet(p) {
@@ -851,6 +896,20 @@
     up: function (el) {
       snap(); var l = el.getAttribute("data-l"), a = S.home[l], i = +el.getAttribute("data-i"); var x = a[i]; a[i] = a[i - 1]; a[i - 1] = x;
       changed("home." + l + "." + (i - 1) + ".nombre");
+    },
+    down: function (el) {
+      snap(); var l = el.getAttribute("data-l"), a = S.home[l], i = +el.getAttribute("data-i"); if (i >= a.length - 1) return;
+      var x = a[i]; a[i] = a[i + 1]; a[i + 1] = x;
+      changed("home." + l + "." + (i + 1) + ".nombre");
+    },
+    radd: function (el) { var p = el.getAttribute("data-p"); snap(); var ls = rowLines(p); ls.push(""); setRows(p, ls); changed(sheetPath); },
+    rdel: function (el) {
+      var p = el.getAttribute("data-p"), i = +el.getAttribute("data-i"); snap();
+      var ls = rowLines(p); ls.splice(i, 1); setRows(p, ls); changed(sheetPath);
+    },
+    rup: function (el) {
+      var p = el.getAttribute("data-p"), i = +el.getAttribute("data-i"); if (!i) return; snap();
+      var ls = rowLines(p), x = ls[i]; ls[i] = ls[i - 1]; ls[i - 1] = x; setRows(p, ls); changed(sheetPath);
     },
     shclose: closeSheet,
     undolast: undoLast,
@@ -977,6 +1036,17 @@
     })(0);
   });
   document.addEventListener("input", function (e) {
+    var box = e.target.closest && e.target.getAttribute("data-rj") != null && e.target.closest("[data-rows]");
+    if (box) {
+      var rp = box.getAttribute("data-rows"), kind = ROWK[rp];
+      setRows(rp, [].map.call(box.querySelectorAll(".row"), function (row) {
+        var ins = row.querySelectorAll("input"); return joinRow(kind, ins[0].value, ins[1].value);
+      }));
+      save(); refreshStatus(); refreshPreview();
+      var im = e.target.parentNode.querySelector(".rthumb");
+      if (im && e.target.getAttribute("data-rj") === "0") { var fn = e.target.value.trim(); im.hidden = !fn; im.src = fn ? fileUrl(fn) : ""; }
+      return;
+    }
     var p = e.target.getAttribute && e.target.getAttribute("data-p"); if (!p) return;
     var r = resolve(p); r.obj[r.k] = e.target.value; save(); refreshStatus(); refreshPreview();
     var th = document.querySelector && document.querySelector('[data-thumb="' + p + '"]');

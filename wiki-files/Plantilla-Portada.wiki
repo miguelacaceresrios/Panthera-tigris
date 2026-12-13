@@ -2,7 +2,7 @@
 <div class="arc-bloque arc-header">
 <div class="arc-header-logo">
 <div class="arc-eyebrow">{{Textos|archive}}</div>
-<div class="arc-logo">{{#if:{{{logo_imagen|}}}|[[File:{{{logo_imagen}}}|320px|link=]]|{{{nombre|The Powerful Club}}}}}</div>
+<div class="arc-logo">{{#if:{{{logo_imagen|}}}|[[File:{{{logo_imagen}}}|320px|link=]]|{{{nombre|{{SITENAME}}}}}}}</div>
 </div>
 <div class="arc-header-divisor"></div>
 <div class="arc-header-derecha">
@@ -27,7 +27,7 @@
 <div class="arc-final-izq">
 <div class="arc-lore">[{{{lore_url}}} ↗ {{Textos|lore}} <span class="arc-lore-hint">{{Textos|lore_hint}}</span>]</div>
 <div class="arc-bloque arc-wattpad">
-[{{{wattpad_url}}} <span class="arc-eyebrow arc-wattpad-eyebrow">{{Textos|follow}}</span><span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@{{{wattpad_usuario|summeryummez}}}</span><span class="arc-wattpad-cta">{{Textos|view}} ↗</span>]
+[{{{wattpad_url}}} <span class="arc-eyebrow arc-wattpad-eyebrow">{{Textos|follow}}</span><span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@{{{wattpad_usuario|}}}</span><span class="arc-wattpad-cta">{{Textos|view}} ↗</span>]
 </div>
 </div>
 <div class="arc-bloque arc-por-que">
@@ -35,7 +35,7 @@
 {{{por_que|}}}
 </div>
 </div>
-<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre">{{{nombre|The Powerful Club}}}</div><div class="arc-pie-linea">{{Textos|footer}}</div><div class="arc-pie-enlaces">[{{{lore_url}}} {{Textos|lore}} ↗] [{{{wattpad_url}}} Wattpad ↗]</div></div>
+<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre">{{{nombre|{{SITENAME}}}}}</div><div class="arc-pie-linea">{{Textos|footer}}</div><div class="arc-pie-enlaces">[{{{lore_url}}} {{Textos|lore}} ↗] [{{{wattpad_url}}} Wattpad ↗]</div></div>
 </div></includeonly><noinclude>
 Distribución de la portada. No hace falta editar esta plantilla: el contenido se cambia en la portada.
 </noinclude>

@@ -35,9 +35,9 @@
 Character profile. Empty fields show lorem ipsum until filled in. Click a gallery picture to see it big.
 
 <pre>{{Perfil
-| name          = Haley
+| name          = Name
 | category      = MC
-| image         = Haley.png
+| image         = Portrait.png
 | framed        = yes   (only if the picture already has its own frame and name)
 | pronouns      = she/her
 | age           = 20

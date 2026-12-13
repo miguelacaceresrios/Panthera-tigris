@@ -2,32 +2,50 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b> · <a href="README.ms.md">Bahasa Melayu</a></p>
 
-Con Panthera tigris cambias **The Powerful Club Wiki** sin saber nada de código. Ves tu página tal cual, tocas lo que quieres cambiar y un botón lo guarda.
+Con Panthera tigris cambias **tu wiki de Fandom** sin saber nada de código. Ves tu página tal cual, tocas lo que quieres cambiar y un botón lo guarda.
 
 ## Cómo se usa
 
-1. **Abre tu enlace** (el que te pasaron). Funciona en el ordenador y en el móvil.
+1. **Abre tu enlace** (el que te pasaron). Funciona en el ordenador y en el móvil, incluso sin internet.
 2. **Elige qué cambiar.** Toca una de las fichas de arriba (Info, Personajes principales…) o toca directamente en la página lo que quieras cambiar.
-3. **Escribe** en la tarjetita que se abre y pulsa **Listo**. La página cambia mientras escribes.
+3. **Escribe** en la tarjetita que se abre y pulsa **Listo**. La página cambia mientras escribes, y **Guardado aquí** te avisa que quedó en tu dispositivo.
 4. Pulsa el botón naranja **Ponerlo en el wiki**. Si sale **¡Guardado!**, ya está.
 
-> Si en vez de eso sale una ventana con pasos: pulsa el botón para abrir el wiki, haz clic en el cuadro de texto grande, pulsa `Ctrl+A` y luego `Ctrl+V`, después **Guardar**. Vuelve y pulsa **¡Listo! Ya lo guardé**.
+> Si en vez de eso sale una ventana con pasos: pulsa el botón para abrir el wiki, pon todo en el cuadro de texto grande (en el ordenador `Ctrl+A` y luego `Ctrl+V`; en el móvil mantén pulsado → **Seleccionar todo** → **Pegar**) y pulsa **Guardar**. Al volver, la herramienta revisa el wiki sola.
+
+## Directo en la página
+
+- Toca un nombre o un texto en la página y escribe. Se guarda mientras escribes.
+- Pasa el puntero por encima de un personaje (en el celular, tócalo) y sale una barrita: arrastra **⠿** para moverlo, **✎** abre todas sus casillas y **✕** lo quita (**Deshacer** lo trae de vuelta).
+- Suelta una foto de tu computadora sobre un retrato, la foto del perfil o la galería. Con el guardado automático activo, se sube sola.
+- **+ Añadir** en la página crea el nuevo ahí mismo, con el cursor en su nombre.
+- Los textos con negrita, cursiva o enlaces abren su tarjetita, para que no se pierda nada.
 
 ## Personajes
 
 - Entra en **Personajes** y toca el círculo de un personaje para abrir su página.
 - **+ Nuevo** crea uno: escribe su nombre y pulsa **Crear**.
-- Para ponerlo en la portada, ve a **Portada**, toca la ficha **Personajes principales** (o **secundarios**) y pulsa **+ Añadir**.
-- Para quitar o mover uno, tócalo: los botones **Quitar** y **Subir** están en su tarjetita.
+- Para ponerlo en la portada, ve a **Portada**, toca la ficha **Personajes principales** (o **secundarios**) y pulsa **+ Añadir**. Mientras escribes, te sugiere los personajes que ya existen.
+- Para quitar o mover uno, tócalo: **Quitar**, **Subir** y **Bajar** están en su tarjetita.
 
 ## Fotos
 
 - Toca la foto y pulsa **Elegir foto**. Se sube sola al wiki.
-- Si no ves ese botón, sube primero la foto al wiki y escribe su nombre (por ejemplo `Haley.png`).
+- Si no ves ese botón, sube primero la foto al wiki y escribe su nombre (por ejemplo `Retrato.png`).
 
 ## Bueno saber
 
 - Punto **naranja**: falta ponerlo en el wiki. Punto **verde**: ya está.
 - Si cambiaste varias páginas, el botón **Subir todo** del menú las guarda todas juntas.
-- Lo que escribes se queda guardado en tu navegador aunque lo cierres.
+- Lo que escribes se queda guardado en tu dispositivo aunque lo cierres.
+- Si ves **Hay mejoras que aún no están en el wiki**, el wiki necesita el diseño nuevo: pulsa el botón que está al lado.
 - El idioma se cambia abajo en el menú: **EN · ES · MS**.
+
+## Tu propio wiki
+
+Todo lo de un wiki vive en la carpeta `my-wiki/`, así la herramienta sirve para cualquier wiki de Fandom:
+
+- `wiki.json`: el nombre del wiki, su dirección (`site`) y el título de su portada (`homePage`). En `texts` puedes cambiar textos de fábrica, como `why` y `footer`.
+- `home.wiki`: la portada con la que arranca la herramienta. Si la borras, arranca en blanco.
+
+Después ejecuta `node build.mjs`. Crea `Panthera-tigris.html` y la carpeta `public/`, que es lo que publica Vercel. Para el guardado automático, la pestaña **Instalación** muestra lo que falta.

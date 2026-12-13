@@ -11,23 +11,23 @@
   var T = {
     en: {
       tab_home: "Home page", tab_char: "Characters", tab_setup: "Setup",
-      status_ok: "On the wiki", status_no: "Not on the wiki yet", publish: "Put it on the wiki",
-      preview: "This is how it will look", tapHint: "Tap whatever you want to change", ok: "Done", tag: "Label", type: "Type",
-      board: "Pick what you want to edit", tab_text: "Page texts", textHint: "Pick which texts to change", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles and labels show on every page. Empty = the original text.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "Couldn't save by itself. Let's do it by hand.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", fmt_b: "Bold", fmt_i: "Italic", fmt_l: "Link to a wiki page", fmt_text: "text", undoLast: "Undo", undone: "Undone!", n_newer: "The wiki has newer changes than what you have here. Which one do you keep?", takeWiki: "Use the wiki's", keepMine: "Keep mine", n_foreign: "This page on the wiki was made another way. If you save, it gets replaced.", gotIt: "Got it", n_conflict: "Someone just changed this page on the wiki. Choose which version to keep.", n_first: "First choose: the wiki's version or yours.", tookWiki: "Done: now you have the wiki's version.", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_short: "The EDIT_PIN in Vercel is too short: use at least 10 characters so nobody can guess it. Change it and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a key you make up, 10 characters or more). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
-      s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
+      status_ok: "Up to date on the wiki", status_no: "Only here for now", publish: "Put it on the wiki",
+      preview: "This is how it will look", tapHint: "Tap any text on the page to write. To reorder, drag by the little dots.", ok: "Done", tag: "Label", type: "Type",
+      board: "What would you like to change today?", tab_text: "Page texts", textHint: "Which texts would you like to change?", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles show on every page. Leave one empty and it goes back to the original.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "It couldn't save by itself. Let's do it by hand, it's quick.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", fmt_b: "Bold", fmt_i: "Italic", fmt_l: "Link to a wiki page", fmt_text: "text", undoLast: "Undo", undone: "Undone!", n_newer: "The wiki has newer changes than what you have here. Which one do you keep?", takeWiki: "Use the wiki's", keepMine: "Keep mine", n_foreign: "This page on the wiki was made another way. If you save, it gets replaced.", gotIt: "Got it", n_conflict: "Someone just changed this page on the wiki. Choose which version to keep.", n_first: "First choose: the wiki's version or yours.", tookWiki: "Done: now you have the wiki's version.", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_short: "The EDIT_PIN in Vercel is too short: use at least 10 characters so nobody can guess it. Change it and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a key you make up, 10 characters or more). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
+      s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty, tap to fill it in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
-      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", offline: "No internet right now. Everything you write stays saved here; put it on the wiki when you're back online.", online: "Back online!", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
-      scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Joyce.png", ph_tag: "Label, e.g. Friend",
+      addMC: "Add main character", addSC: "Add side character", up: "Move up", cv_move: "Drag to move", cv_more: "More options", cv_del: "Remove", cv_removed: "Removed. Was that a slip? Tap Undo.", cv_needAuto: "Dropping photos here needs automatic saving. For now, upload it to the wiki and type its name.", cv_addRel: "Add friend or family", cv_addPic: "Add pictures", cv_addInfo: "Add a detail", dn_title: "Your wiki has a new look waiting", dn_sub: "{n} of the {all} pieces still need to go in. It only takes doing once.", dn_how: "Show me", savedHere: "Saved", savedTip: "Saved on this device. Put it on the wiki whenever you're ready.", m2t: "In that tab, touch and hold inside the big text box and choose <b>Select all</b>. Then touch and hold again and choose <b>Paste</b>.", h2t: "There: touch and hold → <b>Select all</b> → <b>Paste</b>, then <b>Save</b>.", mwait: "When you come back to this tab, the wiki is checked by itself.", notYet: "The changes aren't on the wiki yet. Did you press Save?", ck_link: "The keys go in the Vercel project of this link:", ck_wait: "Checking…", ck_server: "Saving server (/api/wiki)", ck_server_no: "There's no server at this link (the GitHub Pages copy can't save by itself). Use the Vercel link.", ck_keys: "Keys BOT_USER, BOT_PASS and EDIT_PIN", ck_keys_no: "Vercel doesn't see them. Add them in this project → Settings → Environment Variables, tick Production, then Deployments → Redeploy.", ck_pinlen: "EDIT_PIN has 10 characters or more", ck_pinlen_no: "It's too short. Make it longer in Vercel, then Redeploy.", ck_pinhere: "The PIN is saved in this browser", ck_pinhere_no: "Type it below, or open the link once with ?pin=… at the end.", sampleName: "Name", offline: "No internet right now. What you write stays here, and you can put it on the wiki once you're back.", online: "Back online!", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "Add another", ph_pick: "Type or pick a character", del: "Remove",
+      scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Portrait.png", ph_tag: "Label, e.g. Friend",
       why: "Why I made this fandom",
       more: "More options", f_nombre: "Wiki name", f_logo: "Logo picture", f_derecha: "Short text above the menu",
       lore: "Lore link", wattpad: "Wattpad profile link", wpUser: "Wattpad username",
       undo: "Start over from the original", confirmUndo: "Erase your changes and start over from the original?",
-      picHint: "Upload the picture to the wiki first, then write its name here, like Haley.png",
-      newChar: "+ New", askName: "What's the character's name?", noChars: "No characters yet. Press “+ New” to make one.",
+      picHint: "Upload the picture to the wiki first, then write its name here, like Portrait.png",
+      newChar: "New", askName: "What's the character's name?", noChars: "No characters yet. Tap “New” to make the first one.",
       f_name: "Name", catMC: "Main character", catSC: "Side character", f_image: "Picture",
       pronouns: "Pronouns", age: "Age", height: "Height", birthdate: "Birthday", powers: "Powers", species: "Species", role: "Role",
-      appearance: "What they look like", personality: "Personality", rel: "Friends & family", h_rel: "One per line, like: Haley — sister",
+      appearance: "What they look like", personality: "Personality", rel: "Friends & family", h_rel: "One per line, like: Name — sister",
       f_framed: "My picture already has its own frame and name", gallery: "Gallery", h_gal: "One picture name per line",
       removeChar: "Remove this character from the list", confirmRemove: "Remove this character from the list? (The wiki page stays.)",
       m_title: "Let's put it on the wiki!",
@@ -36,30 +36,30 @@
       m3: "Press the <b>Save</b> button.",
       m_done: "Done! It's saved", m_again: "Open the wiki again", m_cancel: "Not now",
       saved: "Saved! It's on the wiki now.", copied: "Copied!", fail: "Couldn't copy. Try another browser.",
-      helper: "Setup (for the helper)", hello: "Welcome back!", helloSub: "Here is your wiki, The Powerful Club.", stat_mc: "main", stat_sc: "side", stat_prof: "profiles on the wiki",
+      helper: "Setup (for the helper)", hello: "Welcome back!", helloSub: "Here is your wiki.", stat_mc: "main", stat_sc: "side", stat_prof: "profiles on the wiki",
       setupTitle: "Wiki design", setupIntro: "This installs the look of the wiki. It's done once. Later, only redo the items marked “Updated”.",
       h1: "Copy & open: the text is copied and the wiki opens.", h2: "There: <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, then <b>Save</b>.",
       stDone: "Done", stPending: "To do", stUpd: "Updated", markDone: "Mark done", open: "Copy & open", allDone: "Everything is installed."
     },
     es: {
       tab_home: "Portada", tab_char: "Personajes", tab_setup: "Instalación",
-      status_ok: "En el wiki", status_no: "Aún no está en el wiki", publish: "Ponerlo en el wiki",
-      preview: "Así se va a ver", tapHint: "Toca lo que quieras cambiar", ok: "Listo", tag: "Etiqueta", type: "Tipo",
-      board: "Elige qué quieres editar", tab_text: "Textos", textHint: "Elige qué textos cambiar", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos y etiquetas salen en todas las páginas. Vacío = el texto original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Hagámoslo a mano.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", fmt_b: "Negrita", fmt_i: "Cursiva", fmt_l: "Enlace a una página del wiki", fmt_text: "texto", undoLast: "Deshacer", undone: "¡Deshecho!", n_newer: "El wiki tiene cambios más nuevos que lo que tienes aquí. ¿Con cuál te quedas?", takeWiki: "Usar la del wiki", keepMine: "Quedarme con la mía", n_foreign: "Esta página del wiki está hecha de otra forma. Si guardas, se reemplaza.", gotIt: "Entendido", n_conflict: "Alguien acaba de cambiar esta página en el wiki. Elige con qué versión te quedas.", n_first: "Primero elige: la versión del wiki o la tuya.", tookWiki: "Listo: ahora tienes la versión del wiki.", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_short: "El EDIT_PIN de Vercel es muy corto: usa al menos 10 caracteres para que nadie lo adivine. Cámbialo y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave que inventes, de 10 caracteres o más). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
-      s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
+      status_ok: "Al día en el wiki", status_no: "Por ahora solo está aquí", publish: "Ponerlo en el wiki",
+      preview: "Así se va a ver", tapHint: "Toca cualquier texto de la página para escribir. Para ordenar, arrastra desde los puntitos.", ok: "Listo", tag: "Etiqueta", type: "Tipo",
+      board: "¿Qué quieres cambiar hoy?", tab_text: "Textos", textHint: "¿Qué textos quieres cambiar?", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos salen en todas las páginas. Si dejas uno vacío, vuelve al original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Lo hacemos a mano, es rápido.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", fmt_b: "Negrita", fmt_i: "Cursiva", fmt_l: "Enlace a una página del wiki", fmt_text: "texto", undoLast: "Deshacer", undone: "¡Deshecho!", n_newer: "El wiki tiene cambios más nuevos que lo que tienes aquí. ¿Con cuál te quedas?", takeWiki: "Usar la del wiki", keepMine: "Quedarme con la mía", n_foreign: "Esta página del wiki está hecha de otra forma. Si guardas, se reemplaza.", gotIt: "Entendido", n_conflict: "Alguien acaba de cambiar esta página en el wiki. Elige con qué versión te quedas.", n_first: "Primero elige: la versión del wiki o la tuya.", tookWiki: "Listo: ahora tienes la versión del wiki.", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_short: "El EDIT_PIN de Vercel es muy corto: usa al menos 10 caracteres para que nadie lo adivine. Cámbialo y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave que inventes, de 10 caracteres o más). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
+      s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío, toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
-      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", offline: "Ahora no hay internet. Todo lo que escribas queda guardado aquí; ponlo en el wiki cuando vuelva la conexión.", online: "¡Volvió el internet!", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
-      scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Joyce.png", ph_tag: "Etiqueta, p. ej. Amiga",
+      addMC: "Añadir principal", addSC: "Añadir secundario", up: "Subir", cv_move: "Arrastra para mover", cv_more: "Más opciones", cv_del: "Quitar", cv_removed: "Lo quité. ¿Fue sin querer? Toca Deshacer.", cv_needAuto: "Para soltar fotos aquí hace falta el guardado automático. Mientras tanto, súbela al wiki y escribe su nombre.", cv_addRel: "Añadir amigo o familia", cv_addPic: "Añadir fotos", cv_addInfo: "Añadir un dato", dn_title: "Tu wiki tiene un diseño nuevo esperando", dn_sub: "Faltan {n} de las {all} piezas. Se instalan una sola vez.", dn_how: "Ver cómo", savedHere: "Guardado", savedTip: "Guardado en este dispositivo. Ponlo en el wiki cuando quieras.", m2t: "En esa pestaña, mantén el dedo dentro del cuadro grande de texto y elige <b>Seleccionar todo</b>. Luego mantén otra vez y elige <b>Pegar</b>.", h2t: "Allí: mantén pulsado → <b>Seleccionar todo</b> → <b>Pegar</b> y <b>Guardar</b>.", mwait: "Al volver a esta pestaña, el wiki se revisa solo.", notYet: "Todavía no se ven los cambios en el wiki. ¿Pulsaste Guardar?", ck_link: "Las claves van en el proyecto de Vercel de este enlace:", ck_wait: "Revisando…", ck_server: "Servidor de guardado (/api/wiki)", ck_server_no: "Este enlace no tiene servidor (la copia de GitHub Pages no guarda sola). Usa el enlace de Vercel.", ck_keys: "Claves BOT_USER, BOT_PASS y EDIT_PIN", ck_keys_no: "Vercel no las ve. Añádelas en este proyecto → Settings → Environment Variables, marca Production y luego Deployments → Redeploy.", ck_pinlen: "EDIT_PIN tiene 10 caracteres o más", ck_pinlen_no: "Es muy corto. Alárgalo en Vercel y haz Redeploy.", ck_pinhere: "El PIN está guardado en este navegador", ck_pinhere_no: "Escríbelo abajo, o abre una vez el enlace con ?pin=… al final.", sampleName: "Nombre", offline: "Sin internet por ahora. Lo que escribas se queda aquí, y lo subes al wiki cuando vuelva.", online: "¡Volvió el internet!", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "Añadir otro", ph_pick: "Escribe o elige un personaje", del: "Quitar",
+      scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Retrato.png", ph_tag: "Etiqueta, p. ej. Amiga",
       why: "Por qué hice este fandom",
       more: "Más opciones", f_nombre: "Nombre del wiki", f_logo: "Foto del logo", f_derecha: "Texto corto encima del menú",
       lore: "Enlace al lore", wattpad: "Enlace al perfil de Wattpad", wpUser: "Usuario de Wattpad",
       undo: "Volver a empezar desde el original", confirmUndo: "¿Borrar tus cambios y volver a empezar desde el original?",
-      picHint: "Sube primero la foto al wiki y luego escribe aquí su nombre, como Haley.png",
-      newChar: "+ Nuevo", askName: "¿Cómo se llama el personaje?", noChars: "Aún no hay personajes. Pulsa “+ Nuevo” para crear uno.",
+      picHint: "Sube primero la foto al wiki y luego escribe aquí su nombre, como Retrato.png",
+      newChar: "Nuevo", askName: "¿Cómo se llama el personaje?", noChars: "Todavía no hay personajes. Toca “Nuevo” para crear el primero.",
       f_name: "Nombre", catMC: "Principal", catSC: "Secundario", f_image: "Foto",
       pronouns: "Pronombres", age: "Edad", height: "Altura", birthdate: "Cumpleaños", powers: "Poderes", species: "Especie", role: "Rol",
-      appearance: "Cómo es por fuera", personality: "Personalidad", rel: "Amigos y familia", h_rel: "Uno por línea, como: Haley — hermana",
+      appearance: "Cómo es por fuera", personality: "Personalidad", rel: "Amigos y familia", h_rel: "Uno por línea, como: Nombre — hermana",
       f_framed: "Mi foto ya trae su propio marco y nombre", gallery: "Galería", h_gal: "Un nombre de foto por línea",
       removeChar: "Quitar este personaje de la lista", confirmRemove: "¿Quitar este personaje de la lista? (La página del wiki se queda.)",
       m_title: "¡Vamos a ponerlo en el wiki!",
@@ -68,30 +68,30 @@
       m3: "Pulsa el botón <b>Guardar</b>.",
       m_done: "¡Listo! Ya lo guardé", m_again: "Abrir el wiki otra vez", m_cancel: "Ahora no",
       saved: "¡Guardado! Ya está en el wiki.", copied: "¡Copiado!", fail: "No se pudo copiar. Prueba otro navegador.",
-      helper: "Instalación (para quien ayuda)", hello: "¡Hola de nuevo!", helloSub: "Aquí está tu wiki, The Powerful Club.", stat_mc: "principales", stat_sc: "secundarios", stat_prof: "perfiles en el wiki",
+      helper: "Instalación (para quien ayuda)", hello: "¡Hola de nuevo!", helloSub: "Aquí está tu wiki.", stat_mc: "principales", stat_sc: "secundarios", stat_prof: "perfiles en el wiki",
       setupTitle: "Diseño del wiki", setupIntro: "Esto instala el aspecto del wiki. Se hace una vez. Después, solo repite lo marcado como “Actualizado”.",
       h1: "Copiar y abrir: el texto se copia y se abre el wiki.", h2: "Allí: <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> y <b>Guardar</b>.",
       stDone: "Hecho", stPending: "Pendiente", stUpd: "Actualizado", markDone: "Marcar hecho", open: "Copiar y abrir", allDone: "Todo instalado."
     },
     ms: {
       tab_home: "Halaman utama", tab_char: "Watak", tab_setup: "Pemasangan",
-      status_ok: "Sudah ada di wiki", status_no: "Belum ada di wiki", publish: "Letak di wiki",
-      preview: "Beginilah rupanya nanti", tapHint: "Sentuh apa yang kamu mahu ubah", ok: "Siap", tag: "Label", type: "Jenis",
-      board: "Pilih apa yang kamu mahu ubah", tab_text: "Teks", textHint: "Pilih teks yang mahu diubah", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk dan label ini keluar di setiap halaman. Kosong = teks asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", fmt_b: "Tebal", fmt_i: "Condong", fmt_l: "Pautan ke halaman wiki", fmt_text: "teks", undoLast: "Buat asal", undone: "Dibatalkan!", n_newer: "Wiki ada perubahan lebih baharu daripada yang ada di sini. Mana satu kamu mahu simpan?", takeWiki: "Guna versi wiki", keepMine: "Kekalkan saya punya", n_foreign: "Halaman wiki ini dibuat dengan cara lain. Kalau kamu simpan, ia akan diganti.", gotIt: "Faham", n_conflict: "Seseorang baru ubah halaman ini di wiki. Pilih versi yang mahu disimpan.", n_first: "Pilih dulu: versi wiki atau versi kamu.", tookWiki: "Siap: sekarang kamu ada versi wiki.", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_short: "EDIT_PIN di Vercel terlalu pendek: guna sekurang-kurangnya 10 aksara supaya tiada siapa dapat meneka. Tukar dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci yang kamu reka, 10 aksara atau lebih). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
-      s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
+      status_ok: "Terkini di wiki", status_no: "Buat masa ini hanya di sini", publish: "Letak di wiki",
+      preview: "Beginilah rupanya nanti", tapHint: "Sentuh mana-mana teks di halaman untuk menulis. Untuk susun semula, seret pada titik kecil itu.", ok: "Siap", tag: "Label", type: "Jenis",
+      board: "Apa yang kamu nak ubah hari ini?", tab_text: "Teks", textHint: "Teks mana yang kamu nak ubah?", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk ini keluar di setiap halaman. Kalau dibiarkan kosong, ia kembali kepada yang asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual, cepat saja.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", fmt_b: "Tebal", fmt_i: "Condong", fmt_l: "Pautan ke halaman wiki", fmt_text: "teks", undoLast: "Buat asal", undone: "Dibatalkan!", n_newer: "Wiki ada perubahan lebih baharu daripada yang ada di sini. Mana satu kamu mahu simpan?", takeWiki: "Guna versi wiki", keepMine: "Kekalkan saya punya", n_foreign: "Halaman wiki ini dibuat dengan cara lain. Kalau kamu simpan, ia akan diganti.", gotIt: "Faham", n_conflict: "Seseorang baru ubah halaman ini di wiki. Pilih versi yang mahu disimpan.", n_first: "Pilih dulu: versi wiki atau versi kamu.", tookWiki: "Siap: sekarang kamu ada versi wiki.", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_short: "EDIT_PIN di Vercel terlalu pendek: guna sekurang-kurangnya 10 aksara supaya tiada siapa dapat meneka. Tukar dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci yang kamu reka, 10 aksara atau lebih). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
+      s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong, sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
-      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", offline: "Tiada internet sekarang. Semua yang kamu tulis tersimpan di sini; letak di wiki bila sambungan kembali.", online: "Internet sudah kembali!", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
-      scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Joyce.png", ph_tag: "Label, cth. Kawan",
+      addMC: "Tambah watak utama", addSC: "Tambah watak sampingan", up: "Naik", cv_move: "Seret untuk alih", cv_more: "Pilihan lain", cv_del: "Buang", cv_removed: "Sudah dibuang. Tersilap? Tekan Buat asal.", cv_needAuto: "Untuk lepaskan gambar di sini, perlu simpanan automatik. Buat masa ini, muat naik ke wiki dan tulis namanya.", cv_addRel: "Tambah kawan atau keluarga", cv_addPic: "Tambah gambar", cv_addInfo: "Tambah butiran", dn_title: "Wiki kamu ada rupa baharu yang sedang menunggu", dn_sub: "{n} daripada {all} bahagian belum dipasang. Cuma perlu buat sekali.", dn_how: "Tunjukkan", savedHere: "Disimpan", savedTip: "Disimpan dalam peranti ini. Letak di wiki bila-bila kamu sedia.", m2t: "Dalam tab itu, tekan lama di dalam kotak teks besar dan pilih <b>Pilih semua</b>. Kemudian tekan lama lagi dan pilih <b>Tampal</b>.", h2t: "Di sana: tekan lama → <b>Pilih semua</b> → <b>Tampal</b>, kemudian <b>Simpan</b>.", mwait: "Bila kamu kembali ke tab ini, wiki disemak secara automatik.", notYet: "Perubahan belum kelihatan di wiki. Sudah tekan Simpan?", ck_link: "Kunci diletak dalam projek Vercel untuk pautan ini:", ck_wait: "Menyemak…", ck_server: "Pelayan simpanan (/api/wiki)", ck_server_no: "Pautan ini tiada pelayan (salinan GitHub Pages tak boleh simpan sendiri). Guna pautan Vercel.", ck_keys: "Kunci BOT_USER, BOT_PASS dan EDIT_PIN", ck_keys_no: "Vercel tak nampak kunci itu. Tambah dalam projek ini → Settings → Environment Variables, tandakan Production, kemudian Deployments → Redeploy.", ck_pinlen: "EDIT_PIN ada 10 aksara atau lebih", ck_pinlen_no: "Terlalu pendek. Panjangkan di Vercel, kemudian Redeploy.", ck_pinhere: "PIN disimpan dalam pelayar ini", ck_pinhere_no: "Tulis di bawah, atau buka pautan sekali dengan ?pin=… di hujung.", sampleName: "Nama", offline: "Tiada internet buat masa ini. Apa yang kamu tulis kekal di sini, dan boleh diletak di wiki bila sambungan kembali.", online: "Internet sudah kembali!", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "Tambah lagi", ph_pick: "Tulis atau pilih watak", del: "Buang",
+      scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Potret.png", ph_tag: "Label, cth. Kawan",
       why: "Kenapa saya buat fandom ini",
       more: "Pilihan lain", f_nombre: "Nama wiki", f_logo: "Gambar logo", f_derecha: "Teks pendek di atas menu",
       lore: "Pautan lore", wattpad: "Pautan profil Wattpad", wpUser: "Nama pengguna Wattpad",
       undo: "Mula semula dari asal", confirmUndo: "Padam perubahan kamu dan mula semula dari asal?",
-      picHint: "Muat naik gambar ke wiki dulu, kemudian tulis namanya di sini, contohnya Haley.png",
-      newChar: "+ Baru", askName: "Apa nama watak ini?", noChars: "Belum ada watak. Tekan “+ Baru” untuk buat satu.",
+      picHint: "Muat naik gambar ke wiki dulu, kemudian tulis namanya di sini, contohnya Potret.png",
+      newChar: "Baru", askName: "Apa nama watak ini?", noChars: "Belum ada watak. Tekan “Baru” untuk buat yang pertama.",
       f_name: "Nama", catMC: "Utama", catSC: "Sampingan", f_image: "Gambar",
       pronouns: "Kata ganti diri", age: "Umur", height: "Tinggi", birthdate: "Hari jadi", powers: "Kuasa", species: "Spesies", role: "Peranan",
-      appearance: "Rupa paras", personality: "Personaliti", rel: "Kawan & keluarga", h_rel: "Satu setiap baris, contohnya: Haley — adik",
+      appearance: "Rupa paras", personality: "Personaliti", rel: "Kawan & keluarga", h_rel: "Satu setiap baris, contohnya: Nama — adik",
       f_framed: "Gambar saya sudah ada bingkai dan nama sendiri", gallery: "Galeri", h_gal: "Satu nama gambar setiap baris",
       removeChar: "Buang watak ini dari senarai", confirmRemove: "Buang watak ini dari senarai? (Halaman wiki tetap ada.)",
       m_title: "Jom letak di wiki!",
@@ -100,7 +100,7 @@
       m3: "Tekan butang <b>Simpan</b> (atau <b>Save</b>).",
       m_done: "Siap! Sudah disimpan", m_again: "Buka wiki sekali lagi", m_cancel: "Nanti dulu",
       saved: "Tersimpan! Sudah ada di wiki.", copied: "Sudah disalin!", fail: "Tak dapat salin. Cuba pelayar lain.",
-      helper: "Pemasangan (untuk pembantu)", hello: "Selamat kembali!", helloSub: "Ini wiki kamu, The Powerful Club.", stat_mc: "utama", stat_sc: "sampingan", stat_prof: "profil di wiki",
+      helper: "Pemasangan (untuk pembantu)", hello: "Selamat kembali!", helloSub: "Ini wiki kamu.", stat_mc: "utama", stat_sc: "sampingan", stat_prof: "profil di wiki",
       setupTitle: "Reka bentuk wiki", setupIntro: "Ini memasang rupa wiki. Buat sekali sahaja. Selepas itu, ulang hanya yang bertanda “Dikemas kini”.",
       h1: "Salin & buka: teks disalin dan wiki dibuka.", h2: "Di sana: <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>, kemudian <b>Simpan</b>.",
       stDone: "Siap", stPending: "Belum", stUpd: "Dikemas kini", markDone: "Tanda siap", open: "Salin & buka", allDone: "Semua sudah dipasang."
@@ -118,10 +118,21 @@
     }
     return null;
   }
+  // <gallery>, <nowiki>…: one block, like on the wiki. A "|" inside them (a picture's caption) doesn't split the template
+  var EXT = /^<(gallery|nowiki|pre|ref|poem|tabber|syntaxhighlight|source|math|templatestyles)\b[^>]*>/i;
+  function extEnd(s, i) {
+    var m = EXT.exec(s.slice(i, i + 300)); if (!m) return -1;
+    if (/\/\s*>$/.test(m[0])) return i + m[0].length;
+    var close = s.toLowerCase().indexOf("</" + m[1].toLowerCase(), i + m[0].length);
+    if (close < 0) return s.length;
+    var gt = s.indexOf(">", close);
+    return gt < 0 ? s.length : gt + 1;
+  }
   function splitTop(s) {
     var out = [], cur = "", d = 0;
     for (var i = 0; i < s.length; i++) {
       var c = s[i], n = s[i + 1];
+      if (c === "<") { var e = extEnd(s, i); if (e > 0) { cur += s.slice(i, e); i = e - 1; continue; } }
       if ((c === "{" && n === "{") || (c === "[" && n === "[")) { d++; cur += c + n; i++; continue; }
       if ((c === "}" && n === "}") || (c === "]" && n === "]")) { d--; cur += c + n; i++; continue; }
       if (c === "|" && d === 0) { out.push(cur); cur = ""; continue; }
@@ -206,19 +217,21 @@
     var u = String(h.wattpad_usuario || "").trim().replace(/^@/, "");
     if (u) return u;
     var m = String(h.wattpad_url || "").match(/wattpad\.com\/user\/([^\/?#]+)/);
-    return m ? m[1] : "summeryummez";
+    return m ? m[1] : "";
   }
   /* ---------------- page texts (Template:Textos on the wiki) ---------------- */
   // every fixed title/label on the pages; the templates ask {{Textos|key}}. Empty = the original text.
   var LBL = [
     ["archive", "Archive", "home"], ["info", "Info", "home"], ["mc", "Main Character", "home"], ["sc", "Side Character", "home"],
     ["lore", "Lore", "home"], ["lore_hint", "Read on Wattpad", "home"], ["follow", "Follow the author", "home"], ["view", "View profile", "home"],
-    ["why", "Why I wanted to make this fandom", "home"], ["footer", "A magical kingdom, dreamed up since 2021.", "home"],
+    ["why", "Why I made this wiki", "home"], ["footer", "A wiki made by its fans.", "home"],
     ["back", "← Back to home", "char"], ["character", "Character", "char"], ["pronouns", "Pronouns", "char"], ["age", "Age", "char"],
     ["height", "Height", "char"], ["birthdate", "Birthdate", "char"], ["powers", "Powers", "char"], ["species", "Species", "char"],
     ["role", "Role", "char"], ["appearance", "Appearance", "char"], ["personality", "Personality", "char"],
     ["relationships", "Relationships", "char"], ["gallery", "Gallery", "char"]
   ];
+  // each wiki can bring its own original texts (my-wiki/wiki.json → "texts")
+  LBL.forEach(function (x) { if (D.texts && typeof D.texts[x[0]] === "string") x[1] = D.texts[x[0]]; });
   var LDEF = {}; LBL.forEach(function (x) { LDEF[x[0]] = x[1]; });
   function L(k) { var v = S.lbl && String(S.lbl[k] || "").trim(); return h_(v || LDEF[k]); }
   function labelsText() {
@@ -229,40 +242,55 @@
   }
   // in the "Page texts" tab the page highlights the texts instead of the content
   var LM = false;
-  function EL(k) { return LM ? ' data-edit="lbl.' + k + '"' : ""; }
+  // in the texts tab every fixed text is typed right where it is
+  function EL(k) { return LM ? ' data-edit="lbl.' + k + '" data-ink="lbl.' + k + '" data-ph="' + h_(LDEF[k]) + '"' : ""; }
+  // canvas marks: data-ink = typed right on the page (plain text only), data-item = can be dragged, data-drop = photos can be dropped
+  function plain(x) { return !/'''|''|\[\[|\]\]|\{\{|\}\}|<|\[https?:|^\s*\*/m.test(String(x || "")); }
+  function INK(p, ph, multi) { return LM ? "" : ' data-ink="' + p + '"' + (ph ? ' data-ph="' + h_(ph) + '"' : "") + (multi ? ' data-multi="1"' : ""); }
+  function ITEM(list, i, card) { return LM ? "" : ' data-item="' + list + '" data-i="' + i + '" data-card="' + card + '"'; }
+  function DROP(p, many) { return LM ? "" : ' data-drop="' + p + '"' + (many ? ' data-many="1"' : ""); }
+  function ADD(what, label) { return LM ? "" : '<div class="pv-add" data-edit="add:' + what + '">' + ICON.plus + label + "</div>"; }
+  // a long text: typed on the page when it's plain, otherwise the card opens
+  function inkBlock(p, raw, ph) { return !LM && plain(raw) ? "<div" + INK(p, ph, 1) + ">" + (String(raw || "").trim() ? blocks(raw) : "") + "</div>" : blocks(raw); }
+  function inkLine(p, raw, ph) { return !LM && plain(raw) ? "<span" + INK(p, ph) + ">" + h_(raw) + "</span>" : inline(raw); }
 
   // data-edit="path" marks what you can tap in the preview to jump to its box
   function E(p) { return LM ? "" : ' data-edit="' + p + '"'; }
   function homePreview(h) {
     var lore = h_(h.lore_url);
+    // new (still empty) characters show on the canvas so their name can be typed in place
     var n = 0, mc = h.main.map(function (m, i) {
-      if (!m.nombre.trim()) return "";
-      return '<div class="arc-mc"' + E("home.main." + i + ".nombre") + '><span class="arc-mc-num">' + String(++n).padStart(2, "0") + '</span><span class="arc-mc-nombre"><a href="#">' + h_(m.nombre) + "</a></span></div>";
+      if (!m.nombre.trim() && LM) return "";
+      var b = "home.main." + i + ".";
+      return '<div class="arc-mc"' + E(b + "nombre") + ITEM("home.main", i, b + "nombre") + '><span class="arc-mc-num">' + String(++n).padStart(2, "0") + '</span><span class="arc-mc-nombre"><a href="#"' + INK(b + "nombre", t("ph_pick")) + ">" + h_(m.nombre) + "</a></span></div>";
     }).join("");
     var sc = h.side.map(function (m, i) {
-      if (!m.nombre.trim()) return "";
-      return '<div class="arc-sc"' + E("home.side." + i + ".nombre") + '><div class="arc-sc-retrato">' + (m.imagen.trim() ? '<img src="' + h_(fileUrl(m.imagen)) + '" alt="">' : "") + "</div>" +
-        '<div class="arc-sc-nombre"><a href="#">' + h_(m.nombre) + "</a></div>" + (m.etiqueta.trim() ? '<span class="arc-sc-etiqueta">' + h_(m.etiqueta) + "</span>" : "") + "</div>";
+      if (!m.nombre.trim() && LM) return "";
+      var b = "home.side." + i + ".";
+      return '<div class="arc-sc"' + E(b + "nombre") + ITEM("home.side", i, b + "nombre") + '><div class="arc-sc-retrato"' + DROP(b + "imagen") + ">" + (m.imagen.trim() ? '<img src="' + h_(fileUrl(m.imagen)) + '" alt="">' : "") + "</div>" +
+        '<div class="arc-sc-nombre"><a href="#"' + INK(b + "nombre", t("ph_pick")) + ">" + h_(m.nombre) + "</a></div>" + (m.etiqueta.trim() ? '<span class="arc-sc-etiqueta"' + INK(b + "etiqueta") + ">" + h_(m.etiqueta) + "</span>" : "") + "</div>";
     }).join("");
     var body =
       '<div class="arc"><div class="arc-bloque arc-header" data-sec="head"><div class="arc-header-logo"><div class="arc-eyebrow"' + EL("archive") + '>' + L("archive") + '</div>' +
-      '<div class="arc-logo"' + E(h.logo_imagen.trim() ? "home.logo_imagen" : "home.nombre") + '>' + (h.logo_imagen.trim() ? '<img src="' + h_(fileUrl(h.logo_imagen)) + '" width="320" alt="">' : h_(h.nombre || "The Powerful Club")) + "</div></div>" +
-      '<div class="arc-header-divisor"></div><div class="arc-header-derecha"' + E("home.derecha") + '>' + (h.derecha.trim() ? '<div class="arc-header-texto">' + inline(h.derecha) + "</div>" : "") +
+      '<div class="arc-logo"' + E(h.logo_imagen.trim() ? "home.logo_imagen" : "home.nombre") + DROP("home.logo_imagen") + '>' + (h.logo_imagen.trim() ? '<img src="' + h_(fileUrl(h.logo_imagen)) + '" width="320" alt="">' : LM ? h_(h.nombre || D.name) : "<span" + INK("home.nombre", D.name) + ">" + h_(h.nombre) + "</span>") + "</div></div>" +
+      '<div class="arc-header-divisor"></div><div class="arc-header-derecha"' + E("home.derecha") + '>' + (h.derecha.trim() ? '<div class="arc-header-texto">' + inkLine("home.derecha", h.derecha) + "</div>" : "") +
       '<div class="arc-nav"><a href="#info"' + EL("info") + '>' + L("info") + '</a> <a href="#mc"' + EL("mc") + '>' + L("mc") + '</a> <a href="#sc"' + EL("sc") + '>' + L("sc") +
       '</a> <a href="' + lore + '" target="_blank"' + EL("lore") + '>' + L("lore") + "</a></div></div></div>" +
-      '<div class="arc-bloque arc-info" id="info" data-sec="info"' + E("home.info") + '><div class="arc-titulo"' + EL("info") + '>' + L("info") + '</div>' + blocks(h.info) + "</div>" +
-      '<div class="arc-bloque"><div class="arc-titulo" id="mc" data-sec="main"' + EL("mc") + '>' + L("mc") + "</div>" + mc + (LM ? "" : '<div class="pv-add"' + E("add:main") + ">" + t("addMC") + "</div>") + '<div class="arc-separador"></div>' +
-      '<div class="arc-titulo" id="sc" data-sec="side"' + EL("sc") + '>' + L("sc") + '</div><div class="arc-sc-grid">' + sc + "</div>" + (LM ? "" : '<div class="pv-add"' + E("add:side") + ">" + t("addSC") + "</div>") + "</div>" +
+      '<div class="arc-bloque arc-info" id="info" data-sec="info"' + E("home.info") + '><div class="arc-titulo"' + EL("info") + '>' + L("info") + '</div>' + inkBlock("home.info", h.info, t("info_ph")) + "</div>" +
+      '<div class="arc-bloque"><div class="arc-titulo" id="mc" data-sec="main"' + EL("mc") + '>' + L("mc") + "</div>" + mc + (LM ? "" : ADD("main", t("addMC"))) + '<div class="arc-separador"></div>' +
+      '<div class="arc-titulo" id="sc" data-sec="side"' + EL("sc") + '>' + L("sc") + '</div><div class="arc-sc-grid">' + sc + "</div>" + (LM ? "" : ADD("side", t("addSC"))) + "</div>" +
       '<div class="arc-final"><div class="arc-final-izq" data-sec="links"><div class="arc-lore"' + E("home.lore_url") + '><a href="' + lore + '" target="_blank"' + EL("lore") + '>↗ ' + L("lore") + ' <span class="arc-lore-hint"' + EL("lore_hint") + '>' + L("lore_hint") + "</span></a></div>" +
       '<div class="arc-bloque arc-wattpad"' + E("home.wattpad_url") + '><a href="' + h_(h.wattpad_url) + '" target="_blank"><span class="arc-eyebrow arc-wattpad-eyebrow"' + EL("follow") + '>' + L("follow") + "</span>" +
       '<span class="arc-wattpad-nombre">Wattpad</span><span class="arc-wattpad-handle">@' + h_(wpUser(h)) + '</span><span class="arc-wattpad-cta"' + EL("view") + '>' + L("view") + " ↗</span></a></div></div>" +
-      '<div class="arc-bloque arc-por-que" data-sec="why"' + E("home.por_que") + '><div class="arc-por-que-titulo"' + EL("why") + '>' + L("why") + "</div>" + blocks(h.por_que) + "</div></div>" +
-      '<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre"' + E("home.nombre") + '>' + h_(h.nombre || "The Powerful Club") + "</div>" +
+      '<div class="arc-bloque arc-por-que" data-sec="why"' + E("home.por_que") + '><div class="arc-por-que-titulo"' + EL("why") + '>' + L("why") + "</div>" + inkBlock("home.por_que", h.por_que) + "</div></div>" +
+      '<div class="arc-pie"><div class="arc-pie-ornamento">✦</div><div class="arc-pie-nombre"' + E("home.nombre") + '>' + (LM ? h_(h.nombre || D.name) : "<span" + INK("home.nombre", D.name) + ">" + h_(h.nombre) + "</span>") + "</div>" +
       '<div class="arc-pie-linea"' + EL("footer") + '>' + L("footer") + "</div>" +
       '<div class="arc-pie-enlaces"><a href="' + lore + '" target="_blank">' + L("lore") + ' ↗</a> <a href="' + h_(h.wattpad_url) + '" target="_blank">Wattpad ↗</a></div></div></div>';
     return previewDoc(body);
   }
+  var inkFocus = null;
   function previewDoc(body) {
+    var o = { focus: inkFocus }; inkFocus = null;
     return "<!doctype html><html><head><meta charset=\"utf-8\"><style>" + D.commonCss + "\n" + D.designCss +
       // page background as on the live wiki: Fandom's dark theme (black page, links in the theme color)
       "\nhtml{background:#121212}body{margin:0;padding:24px 34px 40px;min-height:100vh;font-family:Nunito,system-ui,sans-serif;background:#121212;color:#E6E6E6}" +
@@ -270,16 +298,142 @@
       // the live preview reloads while typing: skip the design's entrance animation so it doesn't flash
       ".arc::before,.arc::after{display:none!important}.arc>div,.arc-logo{animation:none!important}" +
       ".pv-gal{display:flex;flex-wrap:wrap;gap:10px}.pv-gal img{width:120px;height:120px;object-fit:cover;border-radius:8px}" +
-      "[data-edit]{cursor:pointer;border-radius:8px;transition:outline-color .15s}[data-edit]:hover{outline:2px dashed #E07A2E;outline-offset:4px}" +
+      "[data-edit]{cursor:pointer;border-radius:8px;transition:outline-color .15s}[data-edit]:hover{outline:2px dashed #D9667F;outline-offset:4px}" +
       // "+ Add" buttons only exist in the preview, never on the wiki
-      ".pv-add{margin:12px 0 4px;padding:10px 14px;border:2px dashed #E07A2E;border-radius:12px;color:#E07A2E;font:700 15px Nunito,system-ui,sans-serif;text-align:center}" +
-      ".pv-add:hover{background:rgba(224,122,46,.12);outline:none!important}" +
-      "[data-sec]{scroll-margin-top:18px}.pv-hi{animation:pvhi 1.6s ease}@keyframes pvhi{0%,55%{box-shadow:0 0 0 4px #E07A2E}100%{box-shadow:0 0 0 4px rgba(224,122,46,0)}}</style></head>" +
+      ".pv-add{margin:12px 0 4px;padding:10px 14px;border:2px dashed #D9667F;border-radius:12px;color:#D9667F;font:700 15px Nunito,system-ui,sans-serif;text-align:center}" +
+      ".pv-add:hover{background:rgba(217,102,127,.12);outline:none!important}" +
+      "[data-sec]{scroll-margin-top:18px}.pv-hi{animation:pvhi 1.6s ease}@keyframes pvhi{0%,55%{box-shadow:0 0 0 4px #D9667F}100%{box-shadow:0 0 0 4px rgba(217,102,127,0)}}" + CANVAS_CSS + "</style></head>" +
       '<body class="skin-fandomdesktop"><div class="main-container">' + body + "</div>" +
-      "<script>document.addEventListener('click',function(e){var el=e.target.closest('[data-edit]');if(!el)return;e.preventDefault();" +
-      "parent.postMessage({edit:el.getAttribute('data-edit')},'*');});" +
-      "window.addEventListener('message',function(e){var g=e.data&&e.data.go;if(!g)return;var el=document.querySelector('[data-sec='+g+']');if(!el)return;" +
-      "window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-18,behavior:'smooth'});el.classList.remove('pv-hi');void el.offsetWidth;el.classList.add('pv-hi');});<\/script></body></html>";
+      "<script>(" + canvasScript + ")(" + JSON.stringify({ focus: o.focus, tips: { move: t("cv_move"), more: t("cv_more"), del: t("cv_del") }, icons: { grip: ICON.grip, more: ICON.pencil, del: ICON.x } }).replace(/</g, "\\u003c") + ");<\/script></body></html>";
+  }
+  // the page as a canvas: what can be typed, dragged and dropped on
+  var CANVAS_CSS =
+    "[data-ink]{outline:none;border-radius:4px;cursor:text;transition:box-shadow .15s,background .15s;-webkit-user-select:text;user-select:text}" +
+    "[data-ink]:hover{box-shadow:0 0 0 2px rgba(217,102,127,.4)}[data-ink]:focus{box-shadow:0 0 0 2px #D9667F;background:rgba(255,255,255,.6)}" +
+    "[data-ink]:empty{display:inline-block;min-width:4em}[data-multi]:empty{display:block}[data-ink]:empty::before{content:attr(data-ph);opacity:.45;font-style:italic}" +
+    "[data-edit]:has([data-ink]:hover){outline:none!important}" +
+    ".cv-bar{position:absolute;z-index:50;display:none;gap:2px;padding:3px;background:#1F1B18;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}" +
+    ".cv-bar button{all:unset;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;font:600 14px/1 system-ui,sans-serif;cursor:pointer}" +
+    ".cv-bar button:hover{background:rgba(255,255,255,.16)}.cv-bar .cv-grip{cursor:grab;touch-action:none}" +
+    ".cv-drag{opacity:.35}.cv-line{position:absolute;z-index:49;height:4px;background:#D9667F;border-radius:3px;pointer-events:none}.cv-line.v{width:4px}" +
+    "[data-drop].cv-over{outline:3px dashed #D9667F!important;outline-offset:4px}" +
+    ".pv-add{display:flex;align-items:center;justify-content:center;gap:6px}.pv-add svg{width:18px;height:18px}.cv-bar button svg{width:17px;height:17px}";
+  // runs inside the page: typing in place, the little bar (drag, more, remove), dragging, dropping photos
+  function canvasScript(o) {
+    var doc = document, post = function (m) { parent.postMessage(m, "*"); }, dragging = false;
+    function q(sel) { return [].slice.call(doc.querySelectorAll(sel)); }
+    q("[data-ink]").forEach(function (el) {
+      el.setAttribute("contenteditable", "plaintext-only");
+      if (el.contentEditable !== "plaintext-only") el.setAttribute("contenteditable", "true");
+    });
+    function val(el) {
+      var s = (el.innerText || "").replace(/\u00a0/g, " ");
+      return el.getAttribute("data-multi") ? s.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).join("\n\n") : s.replace(/\s*\n\s*/g, " ").trim();
+    }
+    doc.addEventListener("click", function (e) {
+      if (e.target.closest("a")) e.preventDefault();
+      if (e.target.closest("[data-ink]") || e.target.closest(".cv-bar")) return;
+      var el = e.target.closest("[data-edit]"); if (!el) return;
+      e.preventDefault(); post({ edit: el.getAttribute("data-edit") });
+    });
+    doc.addEventListener("keydown", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ink]"); if (!el) return;
+      if (e.key === "Escape" || (e.key === "Enter" && !el.getAttribute("data-multi"))) { e.preventDefault(); el.blur(); }
+    });
+    doc.addEventListener("paste", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ink]"); if (!el || !e.clipboardData) return;
+      e.preventDefault(); doc.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+    });
+    doc.addEventListener("focusin", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ink]"); if (!el) return;
+      post({ ink: "focus", p: el.getAttribute("data-ink") }); showBar(el.closest("[data-item]"));
+    });
+    doc.addEventListener("input", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ink]"); if (!el) return;
+      var p = el.getAttribute("data-ink"), v = val(el);
+      // the same text shown twice (the wiki's name in the logo and the footer) follows along
+      q('[data-ink="' + p + '"]').forEach(function (o) { if (o !== el) o.textContent = v; });
+      post({ ink: "set", p: p, v: v });
+    });
+    doc.addEventListener("focusout", function (e) {
+      var el = e.target.closest && e.target.closest("[data-ink]"); if (!el) return;
+      if (!val(el)) el.innerHTML = "";
+      post({ ink: "blur", p: el.getAttribute("data-ink") });
+    });
+    // the little bar on the thing under the pointer (or being typed): drag, more options, remove
+    var bar = doc.createElement("div"); bar.className = "cv-bar";
+    bar.innerHTML = '<button class="cv-grip" title="' + o.tips.move + '">' + o.icons.grip + '</button><button data-cv="more" title="' + o.tips.more + '">' + o.icons.more + '</button><button data-cv="del" title="' + o.tips.del + '">' + o.icons.del + "</button>";
+    doc.body.appendChild(bar);
+    var cur = null;
+    function showBar(it) {
+      if (dragging) return;
+      cur = it || null; if (!cur) { bar.style.display = "none"; return; }
+      bar.style.display = "flex";
+      var r = cur.getBoundingClientRect();
+      bar.style.left = Math.max(4, r.right + scrollX - bar.offsetWidth + 8) + "px";
+      bar.style.top = Math.max(4, r.top + scrollY - 18) + "px";
+    }
+    doc.addEventListener("mouseover", function (e) { if (e.target.closest(".cv-bar")) return; showBar(e.target.closest("[data-item]")); });
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cv]"); if (!b || !cur) return;
+      if (b.getAttribute("data-cv") === "more") post({ edit: cur.getAttribute("data-card") });
+      else post({ remove: cur.getAttribute("data-item"), i: +cur.getAttribute("data-i") });
+    });
+    var grip = bar.querySelector(".cv-grip");
+    grip.addEventListener("pointerdown", function (e) {
+      if (!cur) return; e.preventDefault();
+      var it = cur, list = it.getAttribute("data-item"), items = q('[data-item="' + list + '"]'), lefts = {};
+      items.forEach(function (x) { lefts[Math.round(x.getBoundingClientRect().left)] = 1; });
+      var grid = Object.keys(lefts).length > 1, before = it, line = doc.createElement("div");
+      line.className = "cv-line" + (grid ? " v" : ""); doc.body.appendChild(line);
+      dragging = true; it.classList.add("cv-drag"); bar.style.opacity = "0";
+      try { grip.setPointerCapture(e.pointerId); } catch (x) {}
+      function move(ev) {
+        var px = ev.clientX, py = ev.clientY, k = 0;
+        for (; k < items.length; k++) {
+          var r = items[k].getBoundingClientRect();
+          var after = py > r.bottom || (py >= r.top && (grid ? px > (r.left + r.right) / 2 : py > (r.top + r.bottom) / 2));
+          if (!after) break;
+        }
+        before = items[k] || null;
+        var rr = (before || items[items.length - 1]).getBoundingClientRect();
+        if (grid) line.style.cssText = "left:" + ((before ? rr.left - 6 : rr.right + 2) + scrollX) + "px;top:" + (rr.top + scrollY) + "px;height:" + rr.height + "px";
+        else line.style.cssText = "left:" + (rr.left + scrollX) + "px;top:" + ((before ? rr.top - 5 : rr.bottom + 1) + scrollY) + "px;width:" + rr.width + "px";
+        if (py < 50) scrollBy(0, -14); else if (py > innerHeight - 50) scrollBy(0, 14);
+      }
+      var done = false;
+      function up() {
+        if (done) return; done = true;
+        doc.removeEventListener("pointermove", move); doc.removeEventListener("pointerup", up); doc.removeEventListener("pointercancel", up);
+        line.remove(); it.classList.remove("cv-drag"); bar.style.opacity = ""; dragging = false; showBar(null);
+        post({ move: list, from: +it.getAttribute("data-i"), before: before ? +before.getAttribute("data-i") : -1 });
+      }
+      // the whole page listens, so the drag ends wherever the finger or mouse lets go
+      doc.addEventListener("pointermove", move); doc.addEventListener("pointerup", up); doc.addEventListener("pointercancel", up);
+      move(e);
+    });
+    // photos dragged from the computer onto a picture spot
+    var over = null;
+    function mark(d) { if (over && over !== d) over.classList.remove("cv-over"); over = d; if (d) d.classList.add("cv-over"); }
+    doc.addEventListener("dragover", function (e) {
+      e.preventDefault(); var d = e.target.closest && e.target.closest("[data-drop]"); mark(d);
+      if (e.dataTransfer) e.dataTransfer.dropEffect = d ? "copy" : "none";
+    });
+    doc.addEventListener("dragleave", function (e) { if (!e.relatedTarget) mark(null); });
+    doc.addEventListener("drop", function (e) {
+      e.preventDefault(); var d = e.target.closest && e.target.closest("[data-drop]"); mark(null); if (!d || !e.dataTransfer) return;
+      var fs = [].slice.call(e.dataTransfer.files || []); if (!fs.length) return;
+      post({ drop: d.getAttribute("data-drop"), many: !!d.getAttribute("data-many"), files: d.getAttribute("data-many") ? fs : fs.slice(0, 1) });
+    });
+    window.addEventListener("message", function (e) {
+      var g = e.data && e.data.go; if (!g) return; var el = doc.querySelector("[data-sec=" + g + "]"); if (!el) return;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - 18, behavior: "smooth" }); el.classList.remove("pv-hi"); void el.offsetWidth; el.classList.add("pv-hi");
+    });
+    // a character just added: put the cursor on their name
+    if (o.focus) {
+      var f = doc.querySelector('[data-ink="' + o.focus + '"]');
+      if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
+    }
   }
 
   // Mirrors wiki-files/Plantilla-Perfil.wiki. Keep it in sync if that template changes.
@@ -287,31 +441,33 @@
     var name = h_(c.name.trim() || title);
     var catK = c.category === "MC" ? "mc" : c.category === "SC" ? "sc" : "character", cat = L(catK);
     var LOREM = '<span class="arc-lorem">Lorem ipsum</span>';
-    var LOREM_LONG = '<span class="arc-lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</span>';
+    var LOREM_TXT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+    var LOREM_LONG = '<span class="arc-lorem">' + LOREM_TXT + "</span>";
     function has(k) { return String(c[k] || "").trim(); }
     // every stat is always shown; empty ones say "Lorem ipsum" (same as the template)
     var stats = ["pronouns", "age", "height", "birthdate", "powers", "species", "role"]
-      .map(function (k) { return "<div" + E("char." + k) + "><b" + EL(k) + ">" + L(k) + ":</b> " + (has(k) ? inline(c[k]) : LOREM) + "</div>"; }).join("") +
+      .map(function (k) { return "<div" + E("char." + k) + "><b" + EL(k) + ">" + L(k) + ":</b> " + (!LM && plain(c[k]) ? "<span" + INK("char." + k, "Lorem ipsum") + ">" + h_(c[k]) + "</span>" : has(k) ? inline(c[k]) : LOREM) + "</div>"; }).join("") +
       extraRows(c.extra).map(function (r) { return "<div" + E("char.extra") + ">" + (r[0] ? "<b>" + inline(r[0]) + ":</b> " : "") + inline(r[1]) + "</div>"; }).join("");
     function box(cls, k, html, p) { return '<div class="' + cls + '"' + E(p) + ' data-sec="' + p.split(".")[1] + '"><div class="arc-perfil-campo-titulo"' + EL(k) + ">" + L(k) + "</div>" + html + "</div>"; }
-    var rel = String(c.relationships || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
-    var gal = String(c.gallery || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+    // keep each line's place in the text, so dragging moves the right one
+    function lines(x) { return String(x || "").split("\n").map(function (l, i) { return { l: l.trim(), i: i }; }).filter(function (o) { return o.l; }); }
+    var rel = lines(c.relationships), gal = lines(c.gallery);
     var img = has("image") ? '<img src="' + h_(fileUrl(c.image)) + '" alt="">' : "";
     var photo = has("framed")
-      ? '<div class="arc-enmarcada" data-sec="photo"' + E("char.image") + '>' + img + "</div>"
-      : '<div class="arc-polaroid" data-sec="photo"' + E("char.image") + '><div class="arc-polaroid-foto">' + img + '</div><div class="arc-polaroid-nombre">' + name + "</div></div>";
+      ? '<div class="arc-enmarcada" data-sec="photo"' + E("char.image") + DROP("char.image") + '>' + img + "</div>"
+      : '<div class="arc-polaroid" data-sec="photo"' + E("char.image") + DROP("char.image") + '><div class="arc-polaroid-foto">' + img + '</div><div class="arc-polaroid-nombre">' + name + "</div></div>";
     var body =
       '<div class="arc"><div class="arc-volver"><a href="#"' + EL("back") + ">" + L("back") + "</a></div>" +
       '<div class="arc-bloque arc-perfil-top" data-sec="cdata"><div class="arc-perfil-datos"><div class="arc-perfil-categoria"' + (LM ? EL(catK) : E("char.category")) + '>' + cat + "</div>" +
-      '<div class="arc-perfil-nombre"' + E("char.name") + '>' + name + '</div><div class="arc-perfil-stats">' + stats + "</div></div>" + photo + "</div>" +
-      box("arc-bloque arc-perfil-caja", "appearance", has("appearance") ? blocks(c.appearance) : LOREM_LONG, "char.appearance") +
-      box("arc-bloque arc-perfil-caja", "personality", has("personality") ? blocks(c.personality) : LOREM_LONG, "char.personality") +
+      '<div class="arc-perfil-nombre"' + E("char.name") + '>' + (LM ? name : "<span" + INK("char.name", title) + ">" + h_(c.name) + "</span>") + '</div><div class="arc-perfil-stats">' + stats + "</div>" + ADD("extra", t("cv_addInfo")) + "</div>" + photo + "</div>" +
+      box("arc-bloque arc-perfil-caja", "appearance", !LM && plain(c.appearance) ? inkBlock("char.appearance", c.appearance, LOREM_TXT) : has("appearance") ? blocks(c.appearance) : LOREM_LONG, "char.appearance") +
+      box("arc-bloque arc-perfil-caja", "personality", !LM && plain(c.personality) ? inkBlock("char.personality", c.personality, LOREM_TXT) : has("personality") ? blocks(c.personality) : LOREM_LONG, "char.personality") +
       box("arc-perfil-seccion", "relationships", "<ul>" + (rel.length
-        ? rel.map(function (l) { return "<li>" + inline(l.replace(/^\*\s*/, "")) + "</li>"; }).join("")
-        : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>", "char.relationships") +
-      box("arc-perfil-seccion arc-galeria", "gallery", gal.length
-        ? '<div class="pv-gal">' + gal.map(function (g) { var x = g.split("|"); return '<img src="' + h_(fileUrl(x[0])) + '" alt="" title="' + h_(x[1] || "") + '">'; }).join("") + "</div>"
-        : '<div class="arc-galeria-vacia"><div></div><div></div><div></div></div>', "char.gallery") +
+        ? rel.map(function (o) { return "<li" + ITEM("char.relationships", o.i, "char.relationships") + ">" + inline(o.l.replace(/^\*\s*/, "")) + "</li>"; }).join("")
+        : [1, 2, 3].map(function () { return "<li>" + LOREM + " — dolor sit</li>"; }).join("")) + "</ul>" + ADD("rel", t("cv_addRel")), "char.relationships") +
+      box("arc-perfil-seccion arc-galeria", "gallery", (gal.length
+        ? '<div class="pv-gal"' + DROP("char.gallery", 1) + ">" + gal.map(function (o) { var x = o.l.split("|"); return '<img src="' + h_(fileUrl(x[0])) + '" alt="" title="' + h_(x[1] || "") + '"' + ITEM("char.gallery", o.i, "char.gallery") + ">"; }).join("") + "</div>"
+        : '<div class="arc-galeria-vacia"' + DROP("char.gallery", 1) + "><div></div><div></div><div></div></div>") + ADD("pic", t("cv_addPic")), "char.gallery") +
       "</div>";
     return previewDoc(body);
   }
@@ -361,6 +517,7 @@
 
   /* ---------------- automatic saving (only when /api/wiki is set up on Vercel) ---------------- */
   // the helper sends the link once with ?pin=…; the browser keeps it
+  var TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   var LOC = window.location || {}, PIN_KEY = KEY + "-pin", pin = "", AUTO = false;
   try { pin = localStorage.getItem(PIN_KEY) || ""; } catch (e) {}
   var pm = /[?&]pin=([^&]+)/.exec(LOC.search || "");
@@ -518,7 +675,59 @@
       })();
     });
   }
-  function setupState(i) { var h = hash(stepText(i)); return S.setup[i] === h ? "ok" : (S.setup[i] ? "upd" : "todo"); }
+  /* ---------------- reading the wiki directly ---------------- */
+  // Fandom lets any page read its public API (origin=*): this works before automatic saving is set up, and from the file too
+  function canRead() { return /^(https?|file):$/.test(LOC.protocol || "") && !!window.fetch && !offline(); }
+  function wikiGet(params) {
+    if (!canRead()) return Promise.reject(new Error("offline"));
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    return Promise.resolve().then(function () { return fetch(D.api + "?" + q + "&format=json&formatversion=2&origin=*"); }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.query) throw new Error("wiki"); return j;
+    });
+  }
+  // several pages at once → { title: its text, or null if the page doesn't exist }
+  function wikiTexts(titles) {
+    return wikiGet({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", titles: titles.join("|") }).then(function (j) {
+      var to = {}, by = {}, out = {};
+      (j.query.normalized || []).forEach(function (x) { to[x.from] = x.to; });
+      (j.query.pages || []).forEach(function (p) { by[p.title] = p; });
+      titles.forEach(function (tl) {
+        var p = by[to[tl] || tl], r = p && !p.missing && p.revisions && p.revisions[0];
+        out[tl] = r ? (r.slots ? r.slots.main.content : r.content) : null;
+      });
+      return out;
+    });
+  }
+  // the wiki tidies what it saves (line ends, spaces at the end of lines): compare the same way
+  function norm(x) { return String(x || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n").split("\n").map(function (l) { return l.replace(/[ \t]+$/, ""); }).join("\n").trim(); }
+
+  /* ---------------- design pieces: installed, out of date or missing ---------------- */
+  function checkDesign() {
+    return wikiTexts(D.steps.map(function (st) { return st.title; })).then(function (tx) {
+      S.live = {};
+      D.steps.forEach(function (st, i) { S.live[i] = tx[st.title] == null ? "missing" : hash(norm(tx[st.title])); });
+      save(); renderNote(); renderTabs();
+      if (S.tab === "setup") render();
+    }, function () {});
+  }
+  function markStep(i, text) { S.setup[i] = hash(text); if (S.live) S.live[i] = hash(norm(text)); }
+  function setupState(i) {
+    // what the wiki has (when we could look); otherwise what was installed from this device
+    if (S.live && S.live[i] != null) return S.live[i] === hash(norm(stepText(i))) ? "ok" : S.live[i] === "missing" ? "todo" : "upd";
+    var h = hash(stepText(i)); return S.setup[i] === h ? "ok" : (S.setup[i] ? "upd" : "todo");
+  }
+  function livePending() { return !!S.live && D.steps.some(function (_, i) { return setupState(i) !== "ok"; }); }
+  // on the main pages: the wiki still has the old design → one button
+  function designNotice() {
+    if (!livePending()) return "";
+    var n = D.steps.filter(function (_, i) { return setupState(i) !== "ok"; }).length;
+    return '<div class="dnote"><span class="dn-mark">✦</span><div class="dn-t"><b>' + t("dn_title") + "</b><small>" +
+      t("dn_sub").replace("{n}", n).replace("{all}", D.steps.length) + "</small></div>" +
+      (AUTO ? '<button class="btn pri sm" data-act="sall">' + t("installAll") + "</button>"
+        : '<button class="btn sm" data-act="tab" data-tab="setup">' + t("dn_how") + "</button>") + "</div>";
+  }
+  function noteBox() { return '<div id="dnote">' + designNotice() + "</div>"; }
+  function renderNote() { var el = $("dnote"); if (el) el.innerHTML = designNotice(); }
   function setupPending() { return D.steps.some(function (_, i) { return setupState(i) !== "ok"; }); }
 
   /* ---------------- path binding (data-p="home.main.0.nombre" / "char.age") ---------------- */
@@ -538,12 +747,15 @@
     var hint = opts.pic && AUTO ? t("picHintAuto") : opts.hint;
     // text boxes get B / I / link buttons (the wiki's '''bold''', ''italic'', [[link]]); they sit outside the label
     var tools = opts.area && !opts.multi ? '<div class="fmt">' +
-      '<button type="button" data-act="fmt" data-f="b" data-p="' + path + '" title="' + esc(t("fmt_b")) + '"><b>B</b></button>' +
-      '<button type="button" data-act="fmt" data-f="i" data-p="' + path + '" title="' + esc(t("fmt_i")) + '"><i>I</i></button>' +
+      '<button type="button" data-act="fmt" data-f="b" data-p="' + path + '" title="' + esc(t("fmt_b")) + '">' + ICON.bold + "</button>" +
+      '<button type="button" data-act="fmt" data-f="i" data-p="' + path + '" title="' + esc(t("fmt_i")) + '">' + ICON.italic + "</button>" +
       '<button type="button" data-act="fmt" data-f="l" data-p="' + path + '" title="' + esc(t("fmt_l")) + '">' + ICON.link + "</button></div>" : "";
     // a small picture under the picture's name, so she sees it's the right one
     var raw = String(getP(path) || "").trim();
     var thumb = opts.pic && !opts.multi ? '<img class="thumb" data-thumb="' + path + '" alt="" src="' + (raw ? esc(fileUrl(raw)) : "") + '"' + (raw ? "" : " hidden") + ">" : "";
+    // a long text is one editor box: the B / I / link buttons sit in its top edge
+    if (tools) return (label ? '<span class="f-lbl">' + esc(label) + "</span>" : "") +
+      '<div class="f"><div class="ed">' + tools + ctl + "</div>" + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</div>";
     return (label && tools ? '<span class="f-lbl">' + esc(label) + "</span>" : "") + tools +
       '<label class="f">' + (label && !tools ? "<span>" + esc(label) + "</span>" : "") + ctl + (hint ? "<small>" + esc(hint) + "</small>" : "") + "</label>" + thumb +
       (opts.pic && AUTO ? '<label class="btn sm pick">' + ICON.photo + t(opts.multi ? "pickPics" : "pickPic") +
@@ -551,7 +763,7 @@
   }
 
   /* ---------------- row editors: one line of the wiki text = one row with two boxes ---------------- */
-  // Friends & family "Haley — sister", More details "Food: pizza", Gallery "Picture.png|caption"
+  // Friends & family "Name — sister", More details "Food: pizza", Gallery "Picture.png|caption"
   var ROWK = { "char.relationships": "rel", "char.extra": "extra", "char.gallery": "gal" };
   function splitRow(kind, l) {
     l = String(l || "");
@@ -583,11 +795,11 @@
         (kind === "gal" ? '<img class="rthumb" alt="" src="' + (r[0] ? esc(fileUrl(r[0])) : "") + '"' + (r[0] ? "" : " hidden") + ">" : "") +
         '<input data-rj="0" value="' + esc(r[0]) + '" placeholder="' + esc(ph[0]) + '"' + (kind === "rel" ? ' list="chnames"' : "") + (last ? " data-focus" : "") + ">" +
         '<input data-rj="1" value="' + esc(r[1]) + '" placeholder="' + esc(ph[1]) + '">' +
-        '<button class="ib" data-act="rup" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("up")) + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
-        '<button class="ib" data-act="rdel" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("del")) + '">✕</button></div>';
+        '<button class="ib" data-act="rup" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("up")) + '"' + (i === 0 ? " disabled" : "") + ">" + ICON.up + "</button>" +
+        '<button class="ib" data-act="rdel" data-p="' + path + '" data-i="' + i + '" title="' + esc(t("del")) + '">' + ICON.x + "</button></div>";
     }).join("");
     return (label ? '<span class="f-lbl">' + esc(label) + "</span>" : "") + '<div class="rows" data-rows="' + path + '">' + rows + "</div>" +
-      '<div class="sh-row"><button class="btn sm add" data-act="radd" data-p="' + path + '">' + t("r_add") + "</button>" +
+      '<div class="sh-row"><button class="btn sm add" data-act="radd" data-p="' + path + '">' + ICON.plus + t("r_add") + "</button>" +
       (kind === "gal" && AUTO ? '<label class="btn sm pick">' + ICON.photo + t("pickPics") + '<input type="file" accept="image/*" data-up="' + path + '" multiple hidden></label>' : "") + "</div>" +
       (kind === "rel" ? nameList() : "");
   }
@@ -599,18 +811,20 @@
   // page header: what you're editing, whether it's on the wiki, and the one big button
   function head(key, title) {
     return '<div class="head card"><h1>' + esc(title) + '</h1><span id="state"></span>' +
-      '<button class="btn sm undo" data-act="undolast" id="undobtn" hidden>↶ ' + t("undoLast") + "</button>" +
-      '<button class="btn pri big" data-act="publish" data-k="' + key + '">' + t("publish") + " ↗</button>" +
+      '<span class="saved" id="savedhere" title="' + esc(t("savedTip")) + '">' + ICON.check + t("savedHere") + "</span>" +
+      '<button class="btn sm undo" data-act="undolast" id="undobtn" hidden>' + ICON.undo + t("undoLast") + "</button>" +
+      '<button class="btn pri big" data-act="publish" data-k="' + key + '">' + t("publish") + ICON.out + "</button>" +
       '<div class="notice" id="notice">' + noticeHtml(pubKey(key)) + "</div></div>";
   }
-  function stateHtml(key) { var ok = isFresh(key); return '<span class="state' + (ok ? " ok" : "") + '">' + (ok ? t("status_ok") : t("status_no")) + "</span>"; }
+  // said quietly, like a note: no colored dot
+  function stateHtml(key) { var ok = isFresh(key); return '<span class="state' + (ok ? " ok" : "") + '">' + (ok ? ICON.check + t("status_ok") : t("status_no")) + "</span>"; }
 
   // the wiki page itself is the editor: tap something and a small card opens with just that box
   function stage(doc, foot) {
     return '<section class="card pv stage"><div class="pv-lbl"><span class="hand">' + ICON.tap + "</span>" + t("tapHint") + "</div>" +
       '<iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe></section>' + (foot ? '<div class="foot">' + foot + "</div>" : "");
   }
-  function sampleChar() { var c = curChar(); if (c) return [c, S.cur]; var f = charList()[0]; return [S.chars[f && f.title] || blankChar(f ? f.title : "Haley", "MC"), f ? f.title : "Haley"]; }
+  function sampleChar() { var c = curChar(); if (c) return [c, S.cur]; var f = charList()[0]; return [S.chars[f && f.title] || blankChar(f ? f.title : t("sampleName"), "MC"), f ? f.title : t("sampleName")]; }
   function currentDoc() {
     LM = S.tab === "text";
     var doc = S.tab === "home" || (LM && S.lblView === "home") ? homePreview(S.home)
@@ -638,23 +852,35 @@
 
   /* ---------------- look: tiger icon, menu icons, avatars ---------------- */
   var TIGER = (document.getElementById("tiger-svg") || {}).innerHTML || "";
+  // Phosphor icons (duotone, MIT): one soft, consistent set for every button
   var ICON = {
-    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
-    text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6V4h16v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>',
-    photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-7 7"/></svg>',
-    tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10a2 2 0 0 1 4 0v1"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4.6 15a2 2 0 0 1 3.2-2.4L9 14"/></svg>',
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
-    char: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5"/><path d="M14 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.4 4.6 4.5"/></svg>',
-    setup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
+    bold: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,160a40,40,0,0,1-40,40H80V48h68a36,36,0,0,1,0,72h12A40,40,0,0,1,200,160Z" opacity="0.2"/><path d="M178.48,115.7A44,44,0,0,0,148,40H80a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8h80a48,48,0,0,0,18.48-92.3ZM88,56h60a28,28,0,0,1,0,56H88Zm72,136H88V128h72a32,32,0,0,1,0,64Z"/></svg>',
+    italic: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M192,56,144,200H64L112,56Z" opacity="0.2"/><path d="M200,56a8,8,0,0,1-8,8H157.77L115.1,192H144a8,8,0,0,1,0,16H64a8,8,0,0,1,0-16H98.23L140.9,64H112a8,8,0,0,1,0-16h80A8,8,0,0,1,200,56Z"/></svg>',
+    link: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M209.94,113.94l-96,96a48,48,0,0,1-67.88-67.88l96-96a48,48,0,0,1,67.88,67.88Z" opacity="0.2"/><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"/></svg>',
+    text: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232,164c0,15.46-14.33,28-32,28s-32-12.54-32-28,14.33-28,32-28S232,148.54,232,164ZM34.82,152h90.36L80,56Z" opacity="0.2"/><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/></svg>',
+    photo: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,56V178.06l-39.72-39.72a8,8,0,0,0-11.31,0L147.31,164,97.66,114.34a8,8,0,0,0-11.32,0L32,168.69V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg>',
+    tap: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,148v36c0,24-8,40-8,40H72L42.68,174a20,20,0,0,1,34.64-20L96,184V76a20,20,0,0,1,40,0v56a20,20,0,0,1,40,0v16a20,20,0,0,1,40,0Z" opacity="0.2"/><path d="M56,76a60,60,0,0,1,120,0,8,8,0,0,1-16,0,44,44,0,0,0-88,0,8,8,0,1,1-16,0Zm140,44a27.9,27.9,0,0,0-13.36,3.39A28,28,0,0,0,144,106.7V76a28,28,0,0,0-56,0v80l-3.82-6.13a28,28,0,0,0-48.41,28.17l29.32,50A8,8,0,1,0,78.89,220L49.6,170a12,12,0,1,1,20.78-12l.14.23,18.68,30A8,8,0,0,0,104,184V76a12,12,0,0,1,24,0v68a8,8,0,1,0,16,0V132a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0v36c0,21.61-7.1,36.3-7.16,36.42a8,8,0,0,0,3.58,10.73A7.9,7.9,0,0,0,208,232a8,8,0,0,0,7.16-4.42c.37-.73,8.85-18,8.85-43.58V148A28,28,0,0,0,196,120Z"/></svg>',
+    home: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,120v96H152V152H104v64H40V120a8,8,0,0,1,2.34-5.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,216,120Z" opacity="0.2"/><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg>',
+    char: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" opacity="0.2"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>',
+    setup: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M230.1,108.76,198.25,90.62c-.64-1.16-1.31-2.29-2-3.41l-.12-36A104.61,104.61,0,0,0,162,32L130,49.89c-1.34,0-2.69,0-4,0L94,32A104.58,104.58,0,0,0,59.89,51.25l-.16,36c-.7,1.12-1.37,2.26-2,3.41l-31.84,18.1a99.15,99.15,0,0,0,0,38.46l31.85,18.14c.64,1.16,1.31,2.29,2,3.41l.12,36A104.61,104.61,0,0,0,94,224l32-17.87c1.34,0,2.69,0,4,0L162,224a104.58,104.58,0,0,0,34.08-19.25l.16-36c.7-1.12,1.37-2.26,2-3.41l31.84-18.1A99.15,99.15,0,0,0,230.1,108.76ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"/><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.1,8.1,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8,8,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></svg>',
+    out: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M184,80V208a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H176A8,8,0,0,1,184,80Z" opacity="0.2"/><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg>',
+    check: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z" opacity="0.2"/><path d="M205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z"/></svg>',
+    x: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" opacity="0.2"/><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>',
+    pencil: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,90.34,192,120,136,64l29.66-29.66a8,8,0,0,1,11.31,0L221.66,79A8,8,0,0,1,221.66,90.34Z" opacity="0.2"/><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg>',
+    grip: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32V224a16,16,0,0,1-16,16H64a16,16,0,0,1-16-16V32A16,16,0,0,1,64,16H192A16,16,0,0,1,208,32Z" opacity="0.2"/><path d="M104,60A12,12,0,1,1,92,48,12,12,0,0,1,104,60Zm60,12a12,12,0,1,0-12-12A12,12,0,0,0,164,72ZM92,116a12,12,0,1,0,12,12A12,12,0,0,0,92,116Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,116ZM92,184a12,12,0,1,0,12,12A12,12,0,0,0,92,184Zm72,0a12,12,0,1,0,12,12A12,12,0,0,0,164,184Z"/></svg>',
+    undo: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M80,40v96L32,88Z" opacity="0.2"/><path d="M168,80H88V40a8,8,0,0,0-13.66-5.66l-48,48a8,8,0,0,0,0,11.32l48,48A8,8,0,0,0,88,136V96h80a48,48,0,0,1,0,96H80a8,8,0,0,0,0,16h88a64,64,0,0,0,0-128ZM72,116.69,43.31,88,72,59.31Z"/></svg>',
+    up: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,112H56l72-72Z" opacity="0.2"/><path d="M205.66,106.34l-72-72a8,8,0,0,0-11.32,0l-72,72A8,8,0,0,0,56,120h64v96a8,8,0,0,0,16,0V120h64a8,8,0,0,0,5.66-13.66ZM75.31,104,128,51.31,180.69,104Z"/></svg>',
+    down: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,144l-72,72L56,144Z" opacity="0.2"/><path d="M207.39,140.94A8,8,0,0,0,200,136H136V40a8,8,0,0,0-16,0v96H56a8,8,0,0,0-5.66,13.66l72,72a8,8,0,0,0,11.32,0l72-72A8,8,0,0,0,207.39,140.94ZM128,204.69,75.31,152H180.69Z"/></svg>',
+    plus: '<svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>'
   };
   // each character gets a steady soft color for their round avatar
-  var AV = ["#E07A2E", "#5BAE7A", "#D8708F", "#6C9BD2", "#B68A4E", "#9A7BC4", "#3F8A5C", "#E3A63A"];
+  var AV = ["#C98A4B", "#D27A8E", "#7E9C7A", "#8A7BA0", "#B86B52", "#6F8FA6", "#A9865B", "#B3607A"];
   function avColor(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return AV[Math.abs(h) % AV.length]; }
   function initials(s) { var p = String(s).trim().split(/\s+/); return ((p[0] || "")[0] || "?").toUpperCase() + (p[1] ? p[1][0].toUpperCase() : ""); }
 
   /* ---------------- views ---------------- */
   // board: one big tile per part of the page, with a peek at what's written there
-  var DOTS = ["#E07A2E", "#5BAE7A", "#D8708F", "#6C9BD2", "#E3A63A", "#9A7BC4"];
+  var DOTS = ["#D9667F", "#B8752F", "#5F8A68", "#6F8FA6", "#C9A24B", "#8A7BA0"];
   function peek(v) { v = String(v || "").replace(/'''?|\[\[|\]\]|\{\{!\}\}/g, "").trim().split("\n")[0]; return v.length > 40 ? v.slice(0, 40) + "…" : v; }
   function names(list) { return list.map(function (m) { return m.nombre.trim(); }).filter(Boolean).join(", "); }
   function sections() {
@@ -683,12 +909,12 @@
   function renderBoard() { var b = $("board"); if (b && (S.tab === "home" || S.tab === "text" || (S.tab === "char" && curChar()))) b.innerHTML = boardHtml(); }
 
   function viewText() {
-    return head("labels", t("tab_text")) + '<section class="card board-card"><div class="pv-lbl">' + t("textHint") + '</div><p class="intro sm">' + t("textsIntro") + "</p>" +
+    return head("labels", t("tab_text")) + noteBox() + '<section class="card board-card"><div class="pv-lbl">' + t("textHint") + '</div><p class="intro sm">' + t("textsIntro") + "</p>" +
       '<div class="board two-tiles" id="board">' + boardHtml() + "</div></section>" + stage(currentDoc(), "");
   }
 
   function viewHome() {
-    return head("home", t("tab_home")) + board() + stage(currentDoc(), '<button class="link" data-act="undo">' + t("undo") + "</button>");
+    return head("home", t("tab_home")) + noteBox() + board() + stage(currentDoc(), '<button class="link" data-act="undo">' + t("undo") + "</button>");
   }
 
   function renderPills() {
@@ -697,35 +923,55 @@
       var pk = "char:" + c.title, ok = S.chars[c.title] && S.pub[pk] === hash(charText(S.chars[c.title]));
       return '<button class="cpill' + (c.title === S.cur ? " on" : "") + '" data-act="sel" data-c="' + esc(c.title) + '">' +
         '<span class="av" style="background:' + avColor(c.title) + '">' + esc(initials(c.title)) + '<i class="' + (ok ? "ok" : "") + '"></i></span><span class="nm">' + esc(c.title) + "</span></button>";
-    }).join("") + '<button class="cpill new" data-act="newchar"><span class="av">+</span><span class="nm">' + t("newChar").replace("+ ", "") + "</span></button>";
+    }).join("") + '<button class="cpill new" data-act="newchar"><span class="av">' + ICON.plus + '</span><span class="nm">' + t("newChar") + "</span></button>";
   }
   function viewChar() {
     if (!S.cur && charList().length) S.cur = charList()[0].title;
     var c = curChar();
     var pills = '<section class="card"><div class="pills" id="pills"></div></section>';
     if (!c) return pills + '<section class="card"><div class="empty">' + t("noChars") + "</div></section>";
-    return pills + head("char", c.name || S.cur) + board() + stage(currentDoc(), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
+    return pills + head("char", c.name || S.cur) + noteBox() + board() + stage(currentDoc(), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
   }
 
+  var HEALTH = null, healthAsked = false;
+  function checkHealth() {
+    if (healthAsked || !/^https?:$/.test(LOC.protocol || "") || !window.fetch) return;
+    healthAsked = true;
+    Promise.resolve().then(function () { return fetch("/api/wiki", { cache: "no-store" }); }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      HEALTH = j && j.service === "panthera-tigris" ? j : false; if (S.tab === "setup") render();
+    }, function () { HEALTH = false; if (S.tab === "setup") render(); });
+  }
+  function checklist() {
+    if (HEALTH === null) { checkHealth(); return '<p class="acheck">' + t("ck_wait") + "</p>"; }
+    var srv = HEALTH !== false, cfg = srv && !!HEALTH.configured, rows = [];
+    function row(ok, label, fix) {
+      rows.push('<li class="' + (ok === true ? "ok" : ok === false ? "bad" : "") + '"><b>' + label + "</b>" + (ok === false ? "<small>" + fix + "</small>" : "") + "</li>");
+    }
+    row(srv, t("ck_server"), t("ck_server_no"));
+    row(srv ? cfg : null, t("ck_keys"), t("ck_keys_no"));
+    row(cfg ? HEALTH.pinLongEnough !== false : null, t("ck_pinlen"), t("ck_pinlen_no"));
+    row(!!pin && autoWhy !== "pin", t("ck_pinhere"), autoWhy === "pin" ? t("off_pin") : t("ck_pinhere_no"));
+    return '<p class="intro">' + t("ck_link") + " <b>" + esc(LOC.host || "") + '</b></p><ul class="checks">' + rows.join("") + "</ul>";
+  }
   function viewSetup() {
     var n = D.steps.filter(function (_, i) { return setupState(i) === "ok"; }).length;
     var rows = D.steps.map(function (s, i) {
       var st = setupState(i);
       return '<div class="srow"><div class="t"><b>' + esc(S.lang === "es" ? s.label_es : s.label) + "</b><small>" + esc(S.lang === "es" ? s.tip_es : s.tip) + "</small></div>" +
         '<span class="chip ' + st + '">' + t(st === "ok" ? "stDone" : st === "upd" ? "stUpd" : "stPending") + "</span>" +
-        '<button class="btn sm' + (st === "ok" ? "" : " pri") + '" data-act="scopy" data-i="' + i + '">' + t("open") + " ↗</button>" +
+        '<button class="btn sm' + (st === "ok" ? "" : " pri") + '" data-act="scopy" data-i="' + i + '">' + t("open") + ICON.out + "</button>" +
         '<button class="btn sm go" data-act="sdone" data-i="' + i + '"' + (st === "ok" ? " disabled" : "") + ">" + t("markDone") + "</button></div>";
     }).join("");
     var pinBox = autoWhy !== "file" ? '<div class="pinrow"><input id="pinbox" type="password" autocomplete="off" placeholder="' + esc(t("pinLbl")) + '">' +
       '<button class="btn sm" data-act="setpin">' + t("setPin") + "</button></div>" : "";
     var auto = card(t("autoTitle"), AUTO
-      ? '<p class="intro">✓ ' + t("autoOn") + '</p><button class="btn sm" data-act="acheck">' + t("test") + '</button> <span id="acheck" class="acheck"></span>'
-      : (autoWhy ? '<p class="whyoff">' + t("off_" + autoWhy) + "</p>" : "") + pinBox +
+      ? '<p class="intro">' + ICON.check + " " + t("autoOn") + '</p><button class="btn sm" data-act="acheck">' + t("test") + '</button> <span id="acheck" class="acheck"></span>'
+      : (autoWhy === "file" ? '<p class="whyoff">' + t("off_file") + "</p>" : checklist()) + pinBox +
         '<p class="intro">' + t("autoOff") + '</p><ol class="how"><li>' + t("a1") + "</li><li>" + t("a2") + "</li><li>" + t("a3") + "</li></ol>");
     return '<div class="setup">' + auto + card(t("setupTitle"),
       (AUTO && n < D.steps.length ? '<button class="btn pri" data-act="sall">' + t("installAll") + "</button>" : "") +
       '<p class="intro">' + t("setupIntro") + "</p>" +
-      '<ol class="how"><li>' + t("h1") + "</li><li>" + t("h2") + "</li></ol>" +
+      '<ol class="how"><li>' + t("h1") + "</li><li>" + t(TOUCH ? "h2t" : "h2") + "</li></ol>" +
       '<div class="lbl">' + n + " / " + D.steps.length + (n === D.steps.length ? " · " + t("allDone") : "") + "</div>" +
       '<div class="meter"><i style="width:' + Math.round(n / D.steps.length * 100) + '%"></i></div>' + rows) + "</div>";
   }
@@ -736,7 +982,7 @@
     $("tabs").innerHTML = tabs.map(function (k) {
       return '<button class="' + (S.tab === k ? "on" : "") + '" data-act="tab" data-tab="' + k + '">' + ICON[k] + t("tab_" + k) + (dirty[k] ? '<span class="dot"></span>' : "") + "</button>";
     }).join("");
-    $("helper").textContent = t("helper");
+    $("helper").innerHTML = esc(t("helper")) + (livePending() ? ' <span class="hdot"></span>' : "");
     var pa = $("puball"), n = AUTO ? pending().length : 0;
     if (pa) pa.innerHTML = n >= 2 ? '<button class="btn pri wide" data-act="puball">' + t("pubAll") + " (" + n + ")</button>" : "";
     ["en", "es", "ms"].forEach(function (l) { $("l-" + l).className = S.lang === l ? "on" : ""; });
@@ -786,10 +1032,10 @@
       var base = "home." + l + "." + i + ".";
       return '<div class="sh-item">' + '<input data-p="' + base + 'nombre" value="' + esc(m.nombre) + '" placeholder="' + esc(t("ph_pick")) + '" list="chnames"' +
         (i === S.home[l].length - 1 && !m.nombre.trim() ? " data-focus" : "") + ">" +
-        (l === "side" ? '<button class="ib" data-act="item" data-p="' + base + 'nombre" title="' + esc(t("f_image")) + '">✎</button>' : "") +
-        '<button class="ib" data-act="del" data-l="' + l + '" data-i="' + i + '" title="' + esc(t("del")) + '">✕</button></div>';
+        (l === "side" ? '<button class="ib" data-act="item" data-p="' + base + 'nombre" title="' + esc(t("f_image")) + '">' + ICON.pencil + "</button>" : "") +
+        '<button class="ib" data-act="del" data-l="' + l + '" data-i="' + i + '" title="' + esc(t("del")) + '">' + ICON.x + "</button></div>";
     }).join("");
-    return [t(l === "main" ? "mc" : "sc"), rows + '<button class="btn sm add" data-act="add" data-l="' + l + '">' + t(l === "main" ? "addMC" : "addSC") + "</button>" + nameList()];
+    return [t(l === "main" ? "mc" : "sc"), rows + '<button class="btn sm add" data-act="add" data-l="' + l + '">' + ICON.plus + t(l === "main" ? "addMC" : "addSC") + "</button>" + nameList()];
   }
   function lblField(x) { return field(x[1], "lbl." + x[0], { ph: x[1] }); }
   function sheetFor(p) {
@@ -818,10 +1064,10 @@
       var body = field("", base + "nombre", { ph: t("ph_pick"), list: "chnames" }) + nameList();
       var it0 = S.home[l][i];
       if (it0 && linkPage(it0)) body += '<small class="linkto">' + esc(t("linksTo")) + " " + esc(it0.pagina) + "</small>";
-      if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint"), pic: 1 }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
-      body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ " + t("up") + "</button>" +
-        '<button class="btn sm" data-act="down" data-l="' + l + '" data-i="' + i + '"' + (i === S.home[l].length - 1 ? " disabled" : "") + ">↓ " + t("down") + "</button>" +
-        '<button class="btn sm del" data-act="del" data-l="' + l + '" data-i="' + i + '">✕ ' + t("del") + "</button></div>";
+      if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Portrait.png", hint: t("picHint"), pic: 1 }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
+      body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">" + ICON.up + t("up") + "</button>" +
+        '<button class="btn sm" data-act="down" data-l="' + l + '" data-i="' + i + '"' + (i === S.home[l].length - 1 ? " disabled" : "") + ">" + ICON.down + t("down") + "</button>" +
+        '<button class="btn sm del" data-act="del" data-l="' + l + '" data-i="' + i + '">' + ICON.x + t("del") + "</button></div>";
       return [t(l === "main" ? "mc" : "sc"), body];
     }
     var k = p.split(".")[1];
@@ -838,7 +1084,7 @@
         var c = curChar(), tog = function (v, label) { return '<button class="tog' + (c.category === v ? " on" : "") + '" data-act="cat" data-v="' + v + '">' + label + "</button>"; };
         return [t("type"), '<div class="togs">' + tog("MC", t("catMC")) + tog("SC", t("catSC")) + "</div>"];
       case "char.image":
-        return [t("f_image"), field("", "char.image", { ph: "Haley.png", hint: t("picHint"), pic: 1 }) +
+        return [t("f_image"), field("", "char.image", { ph: "Portrait.png", hint: t("picHint"), pic: 1 }) +
           '<label class="check"><input type="checkbox" data-act="framed"' + (curChar().framed ? " checked" : "") + "> " + t("f_framed") + "</label>"];
       case "char.appearance": case "char.personality": return [t(k), field("", p, { area: true })];
       case "char.relationships": return [t("rel"), rowsField("", p)];
@@ -854,8 +1100,8 @@
     sheetPath = p; sheetHome = JSON.parse(JSON.stringify({ main: S.home.main, side: S.home.side }));
     var sh = $("sheet");
     if (!sh) { sh = document.createElement("div"); sh.id = "sheet"; document.body.appendChild(sh); }
-    sh.innerHTML = '<div class="sh-head"><b>' + esc(it[0]) + '</b><button class="ib" data-act="shclose" title="' + t("ok") + '">✕</button></div>' + it[1] +
-      (it[2] ? "" : '<button class="btn pri wide" data-act="shclose">' + t("ok") + " ✓</button>");
+    sh.innerHTML = '<div class="sh-head"><b>' + esc(it[0]) + '</b><button class="ib" data-act="shclose" title="' + t("ok") + '">' + ICON.x + "</button></div>" + it[1] +
+      (it[2] ? "" : '<button class="btn pri wide" data-act="shclose">' + t("ok") + ICON.check + "</button>");
     sh.className = "sheet show" + (p.indexOf("sec:") === 0 ? " wide-sh" : "");
     renderBoard();
     var el = sh.querySelector("[data-focus]") || sh.querySelector("input:not([type=checkbox]),textarea");
@@ -873,7 +1119,9 @@
   }
   function inList() { return sheetPath === "sec:main" || sheetPath === "sec:side" ? sheetPath : null; }
   // something changed that the card doesn't type itself (add, move, type…): redraw page and card
-  function changed(reopen) { save(); refreshPreview(true); refreshStatus(); if (reopen) openSheet(reopen); else closeSheet(); }
+  var savedT;
+  function flashSaved() { var el = $("savedhere"); if (!el) return; el.className = "saved on"; clearTimeout(savedT); savedT = setTimeout(function () { el.className = "saved"; }, 1600); }
+  function changed(reopen) { save(); flashSaved(); refreshPreview(true); refreshStatus(); if (reopen) openSheet(reopen); else closeSheet(); }
   function addItem(l) {
     snap();
     S.home[l].push(l === "main" ? { nombre: "", pagina: "" } : { nombre: "", imagen: "", etiqueta: "", pagina: "" });
@@ -888,11 +1136,22 @@
     if (!m) { m = document.createElement("div"); m.id = "modal"; document.body.appendChild(m); }
     m.className = "modal show";
     m.innerHTML = '<div class="box"><span class="logo">' + TIGER + '</span><h2>' + t("m_title") + "</h2>" +
-      '<ol class="steps">' + (needOpen ? '<li><button class="btn sm pri" data-act="again">' + t("m_open") + " ↗</button></li>" : '<li class="ok">' + t("m1") + "</li>") +
-      "<li>" + t("m2") + "</li><li>" + t("m3") + "</li></ol>" +
-      '<button class="btn go big wide" data-act="done">' + t("m_done") + " ✓</button>" +
-      '<div class="mrow"><button class="link" data-act="again">' + t("m_again") + ' ↗</button><button class="link" data-act="close">' + t("m_cancel") + "</button></div></div>";
+      '<ol class="steps">' + (needOpen ? '<li><button class="btn sm pri" data-act="again">' + t("m_open") + ICON.out + "</button></li>" : '<li class="ok">' + t("m1") + "</li>") +
+      "<li>" + t(TOUCH ? "m2t" : "m2") + "</li><li>" + t("m3") + "</li></ol>" +
+      (canRead() ? '<p class="mwait" id="mwait">' + t("mwait") + "</p>" : "") +
+      '<button class="btn go big wide" data-act="done">' + t("m_done") + ICON.check + "</button>" +
+      '<div class="mrow"><button class="link" data-act="again">' + t("m_again") + ICON.out + '</button><button class="link" data-act="close">' + t("m_cancel") + "</button></div></div>";
   }
+  function checkPasted() {
+    var k = modalKey; if (!k) return;
+    var tg = target(k);
+    wikiTexts([tg.title]).then(function (tx) {
+      if (modalKey !== k) return;
+      if (tx[tg.title] != null && norm(tx[tg.title]) === norm(tg.text)) A.done();
+      else { var w = $("mwait"); if (w) { w.textContent = t("notYet"); w.className = "mwait no"; } }
+    }, function () {});
+  }
+  function onBack() { if (modalKey) checkPasted(); if (S.tab === "setup" || !S.live) checkDesign(); }
   function hideModal() { var m = $("modal"); if (m) m.className = "modal"; modalKey = null; }
 
   /* ---------------- actions ---------------- */
@@ -980,16 +1239,16 @@
     acheck: function (el) {
       var out = $("acheck"); el.disabled = true; out.className = "acheck"; out.textContent = t("testing");
       api({ action: "check" }).then(function (j) {
-        el.disabled = false; out.className = "acheck ok"; out.textContent = "✓ " + t("testOk") + " " + j.user;
+        el.disabled = false; out.className = "acheck ok"; out.innerHTML = ICON.check + esc(t("testOk") + " " + j.user);
       }, function (e) {
-        el.disabled = false; out.className = "acheck bad"; out.textContent = "✕ " + (e.detail || e.message);
+        el.disabled = false; out.className = "acheck bad"; out.innerHTML = ICON.x + esc(e.detail || e.message);
       });
     },
     sall: function (el) {
       if (offline()) { toast(t("offline"), true); return; }
       el.disabled = true; el.textContent = t("sending");
       var list = D.steps.map(function (st, i) { return { i: i, pk: i === LBL_STEP ? "labels" : "", title: st.title, text: stepText(i) }; }).filter(function (x) { return setupState(x.i) !== "ok"; });
-      saveAll(list, function (x) { S.setup[x.i] = hash(x.text); if (x.i === LBL_STEP) markLabels(); save(); })
+      saveAll(list, function (x) { markStep(x.i, x.text); if (x.i === LBL_STEP) markLabels(); save(); })
         .then(function () { render(); toast(t("allDone")); }, function () { render(); toast(t("autoFail2"), true); });
     },
     again: function () { if (modalKey) { copyOpen(modalKey); toast(t("copied")); } },
@@ -1007,7 +1266,7 @@
     },
     rmchar: function () { if (!confirm(t("confirmRemove"))) return; snap(); delete S.chars[S.cur]; delete S.pub["char:" + S.cur]; S.cur = null; save(); render(); },
     scopy: function (el) { var i = +el.getAttribute("data-i"), s = D.steps[i]; copyText(stepText(i)); window.open(s.url, "_blank", "noopener"); toast(t("copied")); },
-    sdone: function (el) { var i = +el.getAttribute("data-i"); S.setup[i] = hash(stepText(i)); if (i === LBL_STEP) markLabels(); save(); render(); }
+    sdone: function (el) { var i = +el.getAttribute("data-i"); markStep(i, stepText(i)); if (i === LBL_STEP) markLabels(); save(); render(); }
   };
 
   document.addEventListener("click", function (e) {
@@ -1051,20 +1310,26 @@
       rd.readAsDataURL(file);
     });
   }
-  document.addEventListener("change", function (e) {
-    var p = e.target.getAttribute && e.target.getAttribute("data-up"); if (!p) return;
-    var files = [].slice.call(e.target.files || []), multi = e.target.multiple, names = [];
+  function uploadPics(p, files, multi) {
+    var names = [];
     if (!files.length) return;
     toast(t("uploading"));
+    function put() {
+      if (!names.length) return;
+      var r = resolve(p); snap();
+      r.obj[r.k] = multi ? String(r.obj[r.k] || "").split("\n").map(function (l) { return l.trim(); }).concat(names).filter(Boolean).join("\n") : names[0];
+      changed(sheetPath);
+    }
     (function next(i) {
-      if (i >= files.length) {
-        var r = resolve(p);
-        r.obj[r.k] = multi ? [String(r.obj[r.k] || "").trim()].concat(names).filter(Boolean).join("\n") : names[0];
-        changed(sheetPath); toast(t("upOk")); return;
-      }
+      if (i >= files.length) { put(); toast(t("upOk")); return; }
       prepImage(files[i]).then(function (img) { return api({ action: "upload", name: img.name, data: img.data }); })
-        .then(function (j) { names.push(j.name); next(i + 1); }, function (e) { toast(t(e && e.code === "type" ? "upType" : "upFail"), true); });
+        // one failed: the ones that did upload stay
+        .then(function (j) { names.push(j.name); next(i + 1); }, function (e) { put(); toast(t(e && e.code === "type" ? "upType" : "upFail"), true); });
     })(0);
+  }
+  document.addEventListener("change", function (e) {
+    var p = e.target.getAttribute && e.target.getAttribute("data-up"); if (!p) return;
+    uploadPics(p, [].slice.call(e.target.files || []), e.target.multiple);
   });
   document.addEventListener("input", function (e) {
     var box = e.target.closest && e.target.getAttribute("data-rj") != null && e.target.closest("[data-rows]");
@@ -1073,31 +1338,87 @@
       setRows(rp, [].map.call(box.querySelectorAll(".row"), function (row) {
         var ins = row.querySelectorAll("input"); return joinRow(kind, ins[0].value, ins[1].value);
       }));
-      save(); refreshStatus(); refreshPreview();
+      save(); flashSaved(); refreshStatus(); refreshPreview();
       var im = e.target.parentNode.querySelector(".rthumb");
       if (im && e.target.getAttribute("data-rj") === "0") { var fn = e.target.value.trim(); im.hidden = !fn; im.src = fn ? fileUrl(fn) : ""; }
       return;
     }
     var p = e.target.getAttribute && e.target.getAttribute("data-p"); if (!p) return;
-    var r = resolve(p); r.obj[r.k] = e.target.value; keepPage(p); save(); refreshStatus(); refreshPreview();
+    var r = resolve(p); r.obj[r.k] = e.target.value; keepPage(p); save(); flashSaved(); refreshStatus(); refreshPreview();
     var th = document.querySelector && document.querySelector('[data-thumb="' + p + '"]');
     if (th) { var nm = e.target.value.trim(); th.hidden = !nm; th.src = nm ? fileUrl(nm) : ""; }
   });
 
-  // tapped something on the page: open the small card for it ("add:main" / "add:side" add a new character first)
+  /* ---------------- the page as a canvas ---------------- */
+  var inkPath = null;
+  function listArr(list) { return /^home\.(main|side)$/.test(list) ? S.home[list.slice(5)] : null; }
+  function addRow(p) { snap(); var ls = rowLines(p); if (ls[ls.length - 1].trim()) ls.push(""); setRows(p, ls); changed(p); }
+  // typed right on the page: keep it, without redrawing the page under her fingers
+  function canvasInk(d) {
+    if (d.ink === "focus") { if (sheetPath) closeSheet(); snap(); inkPath = d.p; sheetHome = JSON.parse(JSON.stringify({ main: S.home.main, side: S.home.side })); return; }
+    if (d.ink === "blur") {
+      inkPath = null;
+      // a new character left without a name goes away again
+      var m = /^home\.(main|side)\.(\d+)\.nombre$/.exec(d.p), it = m && S.home[m[1]][+m[2]];
+      if (it && !it.nombre.trim() && !String(it.imagen || "").trim() && !String(it.etiqueta || "").trim()) { S.home[m[1]].splice(+m[2], 1); save(); refreshPreview(); refreshStatus(); }
+      return;
+    }
+    if (d.ink !== "set" || d.p !== inkPath || typeof d.v !== "string") return;
+    var r; try { r = resolve(d.p); } catch (x) { return; }
+    if (!r.obj) return;
+    r.obj[r.k] = d.v; keepPage(d.p); save(); flashSaved(); refreshStatus();
+  }
+  function moveItem(list, from, before) {
+    var arr = listArr(list), rows = arr ? null : rowLines(list), a = arr || rows;
+    if (!(from >= 0 && from < a.length)) return;
+    var to = before < 0 ? a.length - 1 : before > from ? before - 1 : before;
+    if (to === from) return;
+    snap(); var x = a.splice(from, 1)[0]; a.splice(to, 0, x);
+    if (rows) setRows(list, rows);
+    changed(null);
+  }
+  function removeItem(list, i) {
+    var arr = listArr(list), rows = arr ? null : rowLines(list), a = arr || rows;
+    if (!(i >= 0 && i < a.length)) return;
+    snap(); a.splice(i, 1); if (rows) setRows(list, rows.length ? rows : [""]);
+    changed(null); toast(t("cv_removed"));
+  }
+  function dropPics(p, files, many) {
+    if (!AUTO) { toast(t("cv_needAuto"), true); openSheet(p); return; }
+    uploadPics(p, files, many);
+  }
+  // tapped something on the page: open the small card for it; "add:…" adds something new right there
   window.addEventListener("message", function (e) {
-    var f = $("pv"), p = e.data && e.data.edit;
-    if (!f || e.source !== f.contentWindow || typeof p !== "string") return;
-    if (p === "add:main" || p === "add:side") addItem(p.slice(4)); else openSheet(p);
+    var f = $("pv"), d = e.data;
+    if (!f || e.source !== f.contentWindow || !d || typeof d !== "object") return;
+    var p = d.edit;
+    if (typeof p === "string") {
+      if (p === "add:main" || p === "add:side") {
+        var l = p.slice(4); snap();
+        S.home[l].push(l === "main" ? { nombre: "", pagina: "" } : { nombre: "", imagen: "", etiqueta: "", pagina: "" });
+        inkFocus = "home." + l + "." + (S.home[l].length - 1) + ".nombre"; changed(null);
+      } else if (p === "add:rel") addRow("char.relationships");
+      else if (p === "add:extra") addRow("char.extra");
+      else if (p === "add:pic") openSheet("char.gallery");
+      else openSheet(p);
+      return;
+    }
+    if (d.ink) return canvasInk(d);
+    if (typeof d.move === "string") return moveItem(d.move, +d.from, +d.before);
+    if (typeof d.remove === "string") return removeItem(d.remove, +d.i);
+    if (typeof d.drop === "string" && d.files && d.files.length) return dropPics(d.drop, [].slice.call(d.files), !!d.many);
   });
 
   render();
   checkAuto();
+  checkDesign();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") onBack(); });
 
   // without internet: tell her once, and check the automatic saving again when it's back
   if (window.addEventListener) {
     window.addEventListener("offline", function () { toast(t("offline"), true); });
-    window.addEventListener("online", function () { toast(t("online")); checkAuto(); });
+    window.addEventListener("online", function () { toast(t("online")); checkAuto(); checkDesign(); });
+    window.addEventListener("focus", onBack);
   }
   // keep a copy of the tool so it opens without internet (only from the Vercel / GitHub Pages link)
   if (/^https?:$/.test(LOC.protocol || "") && window.navigator && navigator.serviceWorker) {

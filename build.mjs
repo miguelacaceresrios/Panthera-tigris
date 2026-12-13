@@ -3,9 +3,9 @@
 //                  y home.wiki (la portada con la que arranca). Para otro wiki: cambia wiki.json
 //                  y borra home.wiki → la herramienta arranca en blanco.
 //   wiki-files/  → plantillas y diseño del wiki (iguales para cualquier wiki)
-//   ui/          → aspecto (app.css), lógica (app.js), logo (tiger.svg) y copia sin internet (sw.js)
+//   ui/          → aspecto (app.css), lógica (app/*.js, en orden), logo (tiger.svg) y copia sin internet (sw.js)
 // Uso: node build.mjs   (vuelve a ejecutarlo tras cambiar algo en wiki-files/ o ui/)
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -88,7 +88,10 @@ ${read("ui", "app.css")}
 <template id="tiger-svg">${tiger}</template>
 <script>window.DATA = ${json};</script>
 <script>
-${read("ui", "app.js")}
+(function () {
+"use strict";
+${readdirSync(join(DIR, "ui", "app")).filter((f) => f.endsWith(".js")).sort().map((f) => read("ui", "app", f)).join("\n")}
+})();
 </script>
 </body></html>`;
 writeFileSync(join(DIR, "Panthera-tigris.html"), html);

@@ -7,26 +7,29 @@ Con Panthera tigris cambias **tu wiki de Fandom** sin saber nada de código. Ves
 ## Cómo se usa
 
 1. **Abre tu enlace** (el que te pasaron). Funciona en el ordenador y en el móvil, incluso sin internet.
-2. **Elige qué cambiar.** Toca una de las fichas de arriba (Info, Personajes principales…) o toca directamente en la página lo que quieras cambiar.
+2. **Elige qué cambiar.** Toca una parte en la tira de miniaturas al lado de la página (Info, Personajes principales…) o toca directamente en la página lo que quieras cambiar.
 3. **Escribe** en la tarjetita que se abre y pulsa **Listo**. La página cambia mientras escribes, y **Guardado aquí** te avisa que quedó en tu dispositivo.
-4. Pulsa el botón naranja **Ponerlo en el wiki**. Si sale **¡Guardado!**, ya está.
+4. Pulsa el botón grande **Ponerlo en el wiki**. Si sale **¡Guardado!**, ya está.
 
 > Si en vez de eso sale una ventana con pasos: pulsa el botón para abrir el wiki, pon todo en el cuadro de texto grande (en el ordenador `Ctrl+A` y luego `Ctrl+V`; en el móvil mantén pulsado → **Seleccionar todo** → **Pegar**) y pulsa **Guardar**. Al volver, la herramienta revisa el wiki sola.
 
 ## Directo en la página
 
-- Toca un nombre o un texto en la página y escribe. Se guarda mientras escribes.
-- Pasa el puntero por encima de un personaje (en el celular, tócalo) y sale una barrita: arrastra **⠿** para moverlo, **✎** abre todas sus casillas y **✕** lo quita (**Deshacer** lo trae de vuelta).
+- Toca un nombre o un texto en la página y escribe. Se guarda mientras escribes. Mientras escribes, **B** y *I* (o `Ctrl+B` / `Ctrl+I`) lo ponen en negrita o cursiva.
+- Pasa el puntero por encima de algo (en el celular, tócalo) y sale una barrita con lo que puedes hacer ahí:
+  - en un personaje o una línea: arrastra **⠿** o usa las flechas para moverlo, **✎** abre todas sus casillas y **✕** lo quita (**Deshacer** lo trae de vuelta). En *Amigos y familia* también puedes duplicar una línea;
+  - en una foto: cambiarla o quitarla; en la galería: añadir fotos.
+- **Añadir**, arriba de la página, abre una listita con lo que puedes agregar ahí: personajes, un dato, un amigo, fotos a la galería o una página de personaje nueva.
 - Suelta una foto de tu computadora sobre un retrato, la foto del perfil o la galería. Con el guardado automático activo, se sube sola.
-- **+ Añadir** en la página crea el nuevo ahí mismo, con el cursor en su nombre.
-- Los textos con negrita, cursiva o enlaces abren su tarjetita, para que no se pierda nada.
+- La tira al lado de la página muestra cada parte en chiquito y marca dónde estás. Toca una para ir ahí.
+- Los textos con enlaces abren su tarjetita, para que no se pierda nada.
 
 ## Personajes
 
 - Entra en **Personajes** y toca el círculo de un personaje para abrir su página.
-- **+ Nuevo** crea uno: escribe su nombre y pulsa **Crear**.
-- Para ponerlo en la portada, ve a **Portada**, toca la ficha **Personajes principales** (o **secundarios**) y pulsa **+ Añadir**. Mientras escribes, te sugiere los personajes que ya existen.
-- Para quitar o mover uno, tócalo: **Quitar**, **Subir** y **Bajar** están en su tarjetita.
+- **Nuevo** (o **Añadir → Página de personaje**) crea uno: escribe su nombre y pulsa **Crear**. Entra solo a la lista de la portada; si lo cambias a *secundario*, pasa a esa lista.
+- **Quitar este personaje de la lista** lo saca de la portada y de la lista de aquí (la página del wiki se queda). **Deshacer** lo trae de vuelta.
+- La tarjeta de un secundario sin foto propia usa la foto de su perfil.
 
 ## Fotos
 

@@ -7,26 +7,29 @@ With Panthera tigris you change **your Fandom wiki** without knowing any code. Y
 ## How to use it
 
 1. **Open your link** (the one you were given). It works on a computer and on a phone, even without internet.
-2. **Pick what to change.** Tap one of the tiles at the top (Info, Main characters…) or tap the thing you want to change right on the page.
+2. **Pick what to change.** Tap a part in the strip of little pictures beside the page (Info, Main characters…), or tap the thing you want to change right on the page.
 3. **Type** in the small card that opens and press **Done**. The page changes while you type, and **Saved here** tells you it's kept on your device.
-4. Press the big orange button **Put it on the wiki**. If it says **Saved!**, you're done.
+4. Press the big button **Put it on the wiki**. If it says **Saved!**, you're done.
 
 > If a window with steps shows up instead: press the button to open the wiki, put everything in the big text box (on a computer `Ctrl+A` then `Ctrl+V`; on a phone touch and hold → **Select all** → **Paste**) and press **Save**. When you come back, the tool checks the wiki by itself.
 
 ## Right on the page
 
-- Tap a name or a text on the page and type. It's kept as you type.
-- Move the pointer over a character (on a phone, tap them) and a small bar shows up: drag **⠿** to move them, **✎** opens all their boxes, **✕** removes them (**Undo** brings them back).
+- Tap a name or a text on the page and type. It's kept as you type. While you type, **B** and *I* (or `Ctrl+B` / `Ctrl+I`) make it bold or italic.
+- Move the pointer over something (on a phone, tap it) and a small bar shows up with what you can do there:
+  - on a character or a line: drag **⠿** or use the arrows to move it, **✎** opens all its boxes, **✕** removes it (**Undo** brings it back). In *Friends & family* you can also duplicate a line;
+  - on a picture: change it or remove it; on the gallery: add photos.
+- **Add**, at the top of the page, opens a small list of what you can add there: characters, a detail, a friend, gallery photos or a new character page.
 - Drop a picture from your computer onto a portrait, the profile photo or the gallery. With automatic saving on, it uploads by itself.
-- **+ Add** on the page makes the new one right there, with the cursor on their name.
-- Texts with bold, italics or links open their small card, so nothing gets lost.
+- The strip beside the page shows each part in small and marks where you are. Tap one to go there.
+- Texts with links open their small card, so nothing gets lost.
 
 ## Characters
 
 - Go to **Characters** and tap a character's circle to open their page.
-- **+ New** makes one: type their name and press **Create**.
-- To put them on the home page, go to **Home page**, tap the **Main characters** (or **Side characters**) tile and press **+ Add**. While you type, it suggests the characters that already exist.
-- To remove or move one, tap it: **Remove**, **Move up** and **Move down** are in its small card.
+- **New** (or **Add → Character page**) makes one: type their name and press **Create**. It goes on the home page list by itself; if you switch them to *Side character*, they move to that list.
+- **Remove this character from the list** takes them off the home page and the list here (the wiki page stays). **Undo** brings them back.
+- A side character's card with no picture of its own uses their profile photo.
 
 ## Pictures
 

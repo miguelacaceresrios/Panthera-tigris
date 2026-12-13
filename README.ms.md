@@ -7,26 +7,29 @@ Dengan Panthera tigris kamu boleh tukar **wiki Fandom kamu** tanpa perlu tahu ko
 ## Cara guna
 
 1. **Buka pautan kamu** (yang diberi kepada kamu). Boleh guna di komputer dan telefon, walaupun tanpa internet.
-2. **Pilih apa yang mahu diubah.** Sentuh salah satu kad di atas (Info, Watak utama…) atau sentuh terus benda yang kamu mahu ubah di halaman.
+2. **Pilih apa yang mahu diubah.** Sentuh satu bahagian dalam jalur gambar kecil di sebelah halaman (Info, Watak utama…) atau sentuh terus benda yang kamu mahu ubah di halaman.
 3. **Tulis** dalam kad kecil yang terbuka dan tekan **Siap**. Halaman berubah semasa kamu menulis, dan **Disimpan di sini** memberitahu ia tersimpan dalam peranti kamu.
-4. Tekan butang oren besar **Letak di wiki**. Kalau keluar **Tersimpan!**, sudah siap.
+4. Tekan butang besar **Letak di wiki**. Kalau keluar **Tersimpan!**, sudah siap.
 
 > Kalau keluar tetingkap dengan langkah-langkah: tekan butang untuk buka wiki, letak semuanya dalam kotak teks besar (di komputer `Ctrl+A` kemudian `Ctrl+V`; di telefon tekan lama → **Pilih semua** → **Tampal**) dan tekan **Simpan**. Bila kamu kembali, alat ini menyemak wiki sendiri.
 
 ## Terus di halaman
 
-- Sentuh nama atau teks di halaman dan tulis. Ia disimpan semasa kamu menulis.
-- Letak penunjuk di atas watak (di telefon, sentuh watak itu) dan satu bar kecil muncul: seret **⠿** untuk alih, **✎** buka semua kotaknya, **✕** buang (**Buat asal** bawa balik).
+- Sentuh nama atau teks di halaman dan tulis. Ia disimpan semasa kamu menulis. Semasa menulis, **B** dan *I* (atau `Ctrl+B` / `Ctrl+I`) jadikan huruf tebal atau condong.
+- Letak penunjuk di atas sesuatu (di telefon, sentuh) dan satu bar kecil muncul dengan apa yang boleh dibuat di situ:
+  - pada watak atau satu baris: seret **⠿** atau guna anak panah untuk alih, **✎** buka semua kotaknya, **✕** buang (**Buat asal** bawa balik). Dalam *Kawan & keluarga* kamu juga boleh salin satu baris;
+  - pada gambar: tukar atau buang; pada galeri: tambah gambar.
+- **Tambah**, di atas halaman, buka senarai kecil apa yang boleh ditambah di situ: watak, satu maklumat, kawan, gambar galeri atau halaman watak baharu.
 - Lepaskan gambar dari komputer ke atas potret, foto profil atau galeri. Bila simpanan automatik aktif, ia dimuat naik sendiri.
-- **+ Tambah** di halaman buat yang baharu di situ juga, dengan kursor pada namanya.
-- Teks dengan huruf tebal, condong atau pautan buka kad kecilnya, supaya tiada yang hilang.
+- Jalur di sebelah halaman tunjuk setiap bahagian dalam saiz kecil dan tanda di mana kamu berada. Sentuh satu untuk pergi ke situ.
+- Teks dengan pautan buka kad kecilnya, supaya tiada yang hilang.
 
 ## Watak
 
 - Pergi ke **Watak** dan sentuh bulatan watak untuk buka halamannya.
-- **+ Baru** untuk buat watak baharu: tulis namanya dan tekan **Cipta**.
-- Untuk letak di halaman utama, pergi ke **Halaman utama**, sentuh kad **Watak utama** (atau **Watak sampingan**) dan tekan **+ Tambah**. Semasa kamu menulis, ia mencadangkan watak yang sudah ada.
-- Untuk buang atau alih watak, sentuh watak itu: **Buang**, **Naik** dan **Turun** ada dalam kad kecilnya.
+- **Baru** (atau **Tambah → Halaman watak**) buat watak baharu: tulis namanya dan tekan **Cipta**. Ia masuk senarai halaman utama sendiri; kalau kamu tukar jadi *watak sampingan*, ia pindah ke senarai itu.
+- **Buang watak ini dari senarai** keluarkan watak dari halaman utama dan senarai di sini (halaman wiki tetap ada). **Buat asal** bawa balik.
+- Kad watak sampingan tanpa gambar sendiri guna foto profilnya.
 
 ## Gambar
 

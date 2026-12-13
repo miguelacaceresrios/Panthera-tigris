@@ -17,7 +17,7 @@
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty, tap to fill it in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
-      addMC: "Add main character", addSC: "Add side character", up: "Move up", cv_move: "Drag to move", cv_more: "More options", cv_del: "Remove", ad_btn: "Add", ad_title: "What would you like to add?", ad_main: "Main character", ad_mainD: "Goes on the home page list", ad_side: "Side character", ad_sideD: "With their own card and photo", ad_new: "Character page", ad_newD: "A new page for someone", ad_extra: "A detail", ad_extraD: "Like a favourite colour or a birthday", ad_rel: "Friend or family", ad_relD: "Someone in their life", ad_pic: "Photos for the gallery", ad_picD: "From your computer or phone", cv_up: "Move earlier", cv_down: "Move later", cv_dup: "Duplicate", cv_pic: "Change photo", cv_addPics: "Add photos", cv_clear: "Remove photo", cv_b: "Bold", cv_i: "Italic", cv_removed: "Removed. Was that a slip? Tap Undo.", cv_needAuto: "Dropping photos here needs automatic saving. For now, upload it to the wiki and type its name.", cv_addRel: "Add friend or family", cv_addPic: "Add pictures", cv_addInfo: "Add a detail", dn_title: "Your wiki has a new look waiting", dn_sub: "{n} of the {all} pieces still need to go in. It only takes doing once.", dn_how: "Show me", savedHere: "Saved", savedTip: "Saved on this device. Put it on the wiki whenever you're ready.", m2t: "In that tab, touch and hold inside the big text box and choose <b>Select all</b>. Then touch and hold again and choose <b>Paste</b>.", h2t: "There: touch and hold → <b>Select all</b> → <b>Paste</b>, then <b>Save</b>.", mwait: "When you come back to this tab, the wiki is checked by itself.", notYet: "The changes aren't on the wiki yet. Did you press Save?", ck_link: "The keys go in the Vercel project of this link:", ck_wait: "Checking…", ck_server: "Saving server (/api/wiki)", ck_server_no: "There's no server at this link (the GitHub Pages copy can't save by itself). Use the Vercel link.", ck_keys: "Keys BOT_USER, BOT_PASS and EDIT_PIN", ck_keys_no: "Vercel doesn't see them. Add them in this project → Settings → Environment Variables, tick Production, then Deployments → Redeploy.", ck_pinlen: "EDIT_PIN has 10 characters or more", ck_pinlen_no: "It's too short. Make it longer in Vercel, then Redeploy.", ck_pinhere: "The PIN is saved in this browser", ck_pinhere_no: "Type it below, or open the link once with ?pin=… at the end.", sampleName: "Name", offline: "No internet right now. What you write stays here, and you can put it on the wiki once you're back.", online: "Back online!", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "Add another", ph_pick: "Type or pick a character", del: "Remove",
+      addMC: "Add main character", addSC: "Add side character", up: "Move up", cv_move: "Drag to move", cv_more: "More options", cv_del: "Remove", ad_btn: "Add", ad_title: "What would you like to add?", ad_main: "Main character", ad_mainD: "Goes on the home page list", ad_side: "Side character", ad_sideD: "With their own card and photo", ad_new: "Character page", ad_newD: "A new page for someone", ad_extra: "A detail", ad_extraD: "Like a favourite colour or a birthday", ad_rel: "Friend or family", ad_relD: "Someone in their life", ad_pic: "Photos for the gallery", ad_picD: "From your computer or phone", cv_up: "Move earlier", cv_down: "Move later", cv_dup: "Duplicate", cv_pic: "Change photo", cv_addPics: "Add photos", cv_clear: "Remove photo", cv_b: "Bold", cv_i: "Italic", cv_link: "Link (Ctrl+K)", cv_linkPh: "Wiki page or https://…", cv_lok: "Put the link", cv_unlink: "Remove the link", cv_removed: "Removed. Was that a slip? Tap Undo.", cv_needAuto: "Dropping photos here needs automatic saving. For now, upload it to the wiki and type its name.", cv_addRel: "Add friend or family", cv_addPic: "Add pictures", cv_addInfo: "Add a detail", dn_title: "Your wiki has a new look waiting", dn_sub: "{n} of the {all} pieces still need to go in. It only takes doing once.", dn_how: "Show me", savedHere: "Saved", savedTip: "Saved on this device. Put it on the wiki whenever you're ready.", m2t: "In that tab, touch and hold inside the big text box and choose <b>Select all</b>. Then touch and hold again and choose <b>Paste</b>.", h2t: "There: touch and hold → <b>Select all</b> → <b>Paste</b>, then <b>Save</b>.", mwait: "When you come back to this tab, the wiki is checked by itself.", notYet: "The changes aren't on the wiki yet. Did you press Save?", ck_link: "The keys go in the Vercel project of this link:", ck_wait: "Checking…", ck_server: "Saving server (/api/wiki)", ck_server_no: "There's no server at this link (the GitHub Pages copy can't save by itself). Use the Vercel link.", ck_keys: "Keys BOT_USER, BOT_PASS and EDIT_PIN", ck_keys_no: "Vercel doesn't see them. Add them in this project → Settings → Environment Variables, tick Production, then Deployments → Redeploy.", ck_pinlen: "EDIT_PIN has 10 characters or more", ck_pinlen_no: "It's too short. Make it longer in Vercel, then Redeploy.", ck_pinhere: "The PIN is saved in this browser", ck_pinhere_no: "Type it below, or open the link once with ?pin=… at the end.", sampleName: "Name", offline: "No internet right now. What you write stays here, and you can put it on the wiki once you're back.", online: "Back online!", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "Add another", ph_pick: "Type or pick a character", del: "Remove",
       scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Portrait.png", ph_tag: "Label, e.g. Friend",
       why: "Why I made this fandom",
       more: "More options", f_nombre: "Wiki name", f_logo: "Logo picture", f_derecha: "Short text above the menu",
@@ -49,7 +49,7 @@
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío, toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
-      addMC: "Añadir principal", addSC: "Añadir secundario", up: "Subir", cv_move: "Arrastra para mover", cv_more: "Más opciones", cv_del: "Quitar", ad_btn: "Añadir", ad_title: "¿Qué quieres añadir?", ad_main: "Personaje principal", ad_mainD: "Va a la lista de la portada", ad_side: "Personaje secundario", ad_sideD: "Con su tarjeta y su foto", ad_new: "Página de personaje", ad_newD: "Una página nueva para alguien", ad_extra: "Un dato", ad_extraD: "Como su color favorito o su cumpleaños", ad_rel: "Amigo o familia", ad_relD: "Alguien de su vida", ad_pic: "Fotos a la galería", ad_picD: "Desde tu computador o tu celular", cv_up: "Mover antes", cv_down: "Mover después", cv_dup: "Duplicar", cv_pic: "Cambiar foto", cv_addPics: "Añadir fotos", cv_clear: "Quitar foto", cv_b: "Negrita", cv_i: "Cursiva", cv_removed: "Lo quité. ¿Fue sin querer? Toca Deshacer.", cv_needAuto: "Para soltar fotos aquí hace falta el guardado automático. Mientras tanto, súbela al wiki y escribe su nombre.", cv_addRel: "Añadir amigo o familia", cv_addPic: "Añadir fotos", cv_addInfo: "Añadir un dato", dn_title: "Tu wiki tiene un diseño nuevo esperando", dn_sub: "Faltan {n} de las {all} piezas. Se instalan una sola vez.", dn_how: "Ver cómo", savedHere: "Guardado", savedTip: "Guardado en este dispositivo. Ponlo en el wiki cuando quieras.", m2t: "En esa pestaña, mantén el dedo dentro del cuadro grande de texto y elige <b>Seleccionar todo</b>. Luego mantén otra vez y elige <b>Pegar</b>.", h2t: "Allí: mantén pulsado → <b>Seleccionar todo</b> → <b>Pegar</b> y <b>Guardar</b>.", mwait: "Al volver a esta pestaña, el wiki se revisa solo.", notYet: "Todavía no se ven los cambios en el wiki. ¿Pulsaste Guardar?", ck_link: "Las claves van en el proyecto de Vercel de este enlace:", ck_wait: "Revisando…", ck_server: "Servidor de guardado (/api/wiki)", ck_server_no: "Este enlace no tiene servidor (la copia de GitHub Pages no guarda sola). Usa el enlace de Vercel.", ck_keys: "Claves BOT_USER, BOT_PASS y EDIT_PIN", ck_keys_no: "Vercel no las ve. Añádelas en este proyecto → Settings → Environment Variables, marca Production y luego Deployments → Redeploy.", ck_pinlen: "EDIT_PIN tiene 10 caracteres o más", ck_pinlen_no: "Es muy corto. Alárgalo en Vercel y haz Redeploy.", ck_pinhere: "El PIN está guardado en este navegador", ck_pinhere_no: "Escríbelo abajo, o abre una vez el enlace con ?pin=… al final.", sampleName: "Nombre", offline: "Sin internet por ahora. Lo que escribas se queda aquí, y lo subes al wiki cuando vuelva.", online: "¡Volvió el internet!", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "Añadir otro", ph_pick: "Escribe o elige un personaje", del: "Quitar",
+      addMC: "Añadir principal", addSC: "Añadir secundario", up: "Subir", cv_move: "Arrastra para mover", cv_more: "Más opciones", cv_del: "Quitar", ad_btn: "Añadir", ad_title: "¿Qué quieres añadir?", ad_main: "Personaje principal", ad_mainD: "Va a la lista de la portada", ad_side: "Personaje secundario", ad_sideD: "Con su tarjeta y su foto", ad_new: "Página de personaje", ad_newD: "Una página nueva para alguien", ad_extra: "Un dato", ad_extraD: "Como su color favorito o su cumpleaños", ad_rel: "Amigo o familia", ad_relD: "Alguien de su vida", ad_pic: "Fotos a la galería", ad_picD: "Desde tu computador o tu celular", cv_up: "Mover antes", cv_down: "Mover después", cv_dup: "Duplicar", cv_pic: "Cambiar foto", cv_addPics: "Añadir fotos", cv_clear: "Quitar foto", cv_b: "Negrita", cv_i: "Cursiva", cv_link: "Enlace (Ctrl+K)", cv_linkPh: "Página del wiki o https://…", cv_lok: "Poner el enlace", cv_unlink: "Quitar el enlace", cv_removed: "Lo quité. ¿Fue sin querer? Toca Deshacer.", cv_needAuto: "Para soltar fotos aquí hace falta el guardado automático. Mientras tanto, súbela al wiki y escribe su nombre.", cv_addRel: "Añadir amigo o familia", cv_addPic: "Añadir fotos", cv_addInfo: "Añadir un dato", dn_title: "Tu wiki tiene un diseño nuevo esperando", dn_sub: "Faltan {n} de las {all} piezas. Se instalan una sola vez.", dn_how: "Ver cómo", savedHere: "Guardado", savedTip: "Guardado en este dispositivo. Ponlo en el wiki cuando quieras.", m2t: "En esa pestaña, mantén el dedo dentro del cuadro grande de texto y elige <b>Seleccionar todo</b>. Luego mantén otra vez y elige <b>Pegar</b>.", h2t: "Allí: mantén pulsado → <b>Seleccionar todo</b> → <b>Pegar</b> y <b>Guardar</b>.", mwait: "Al volver a esta pestaña, el wiki se revisa solo.", notYet: "Todavía no se ven los cambios en el wiki. ¿Pulsaste Guardar?", ck_link: "Las claves van en el proyecto de Vercel de este enlace:", ck_wait: "Revisando…", ck_server: "Servidor de guardado (/api/wiki)", ck_server_no: "Este enlace no tiene servidor (la copia de GitHub Pages no guarda sola). Usa el enlace de Vercel.", ck_keys: "Claves BOT_USER, BOT_PASS y EDIT_PIN", ck_keys_no: "Vercel no las ve. Añádelas en este proyecto → Settings → Environment Variables, marca Production y luego Deployments → Redeploy.", ck_pinlen: "EDIT_PIN tiene 10 caracteres o más", ck_pinlen_no: "Es muy corto. Alárgalo en Vercel y haz Redeploy.", ck_pinhere: "El PIN está guardado en este navegador", ck_pinhere_no: "Escríbelo abajo, o abre una vez el enlace con ?pin=… al final.", sampleName: "Nombre", offline: "Sin internet por ahora. Lo que escribas se queda aquí, y lo subes al wiki cuando vuelva.", online: "¡Volvió el internet!", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "Añadir otro", ph_pick: "Escribe o elige un personaje", del: "Quitar",
       scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Retrato.png", ph_tag: "Etiqueta, p. ej. Amiga",
       why: "Por qué hice este fandom",
       more: "Más opciones", f_nombre: "Nombre del wiki", f_logo: "Foto del logo", f_derecha: "Texto corto encima del menú",
@@ -81,7 +81,7 @@
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong, sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
-      addMC: "Tambah watak utama", addSC: "Tambah watak sampingan", up: "Naik", cv_move: "Seret untuk alih", cv_more: "Pilihan lain", cv_del: "Buang", ad_btn: "Tambah", ad_title: "Apa yang kamu nak tambah?", ad_main: "Watak utama", ad_mainD: "Masuk senarai halaman utama", ad_side: "Watak sampingan", ad_sideD: "Dengan kad dan gambarnya", ad_new: "Halaman watak", ad_newD: "Halaman baru untuk seseorang", ad_extra: "Satu maklumat", ad_extraD: "Macam warna kegemaran atau hari jadi", ad_rel: "Kawan atau keluarga", ad_relD: "Seseorang dalam hidupnya", ad_pic: "Gambar untuk galeri", ad_picD: "Dari komputer atau telefon kamu", cv_up: "Alih ke depan", cv_down: "Alih ke belakang", cv_dup: "Salin", cv_pic: "Tukar gambar", cv_addPics: "Tambah gambar", cv_clear: "Buang gambar", cv_b: "Tebal", cv_i: "Condong", cv_removed: "Sudah dibuang. Tersilap? Tekan Buat asal.", cv_needAuto: "Untuk lepaskan gambar di sini, perlu simpanan automatik. Buat masa ini, muat naik ke wiki dan tulis namanya.", cv_addRel: "Tambah kawan atau keluarga", cv_addPic: "Tambah gambar", cv_addInfo: "Tambah butiran", dn_title: "Wiki kamu ada rupa baharu yang sedang menunggu", dn_sub: "{n} daripada {all} bahagian belum dipasang. Cuma perlu buat sekali.", dn_how: "Tunjukkan", savedHere: "Disimpan", savedTip: "Disimpan dalam peranti ini. Letak di wiki bila-bila kamu sedia.", m2t: "Dalam tab itu, tekan lama di dalam kotak teks besar dan pilih <b>Pilih semua</b>. Kemudian tekan lama lagi dan pilih <b>Tampal</b>.", h2t: "Di sana: tekan lama → <b>Pilih semua</b> → <b>Tampal</b>, kemudian <b>Simpan</b>.", mwait: "Bila kamu kembali ke tab ini, wiki disemak secara automatik.", notYet: "Perubahan belum kelihatan di wiki. Sudah tekan Simpan?", ck_link: "Kunci diletak dalam projek Vercel untuk pautan ini:", ck_wait: "Menyemak…", ck_server: "Pelayan simpanan (/api/wiki)", ck_server_no: "Pautan ini tiada pelayan (salinan GitHub Pages tak boleh simpan sendiri). Guna pautan Vercel.", ck_keys: "Kunci BOT_USER, BOT_PASS dan EDIT_PIN", ck_keys_no: "Vercel tak nampak kunci itu. Tambah dalam projek ini → Settings → Environment Variables, tandakan Production, kemudian Deployments → Redeploy.", ck_pinlen: "EDIT_PIN ada 10 aksara atau lebih", ck_pinlen_no: "Terlalu pendek. Panjangkan di Vercel, kemudian Redeploy.", ck_pinhere: "PIN disimpan dalam pelayar ini", ck_pinhere_no: "Tulis di bawah, atau buka pautan sekali dengan ?pin=… di hujung.", sampleName: "Nama", offline: "Tiada internet buat masa ini. Apa yang kamu tulis kekal di sini, dan boleh diletak di wiki bila sambungan kembali.", online: "Internet sudah kembali!", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "Tambah lagi", ph_pick: "Tulis atau pilih watak", del: "Buang",
+      addMC: "Tambah watak utama", addSC: "Tambah watak sampingan", up: "Naik", cv_move: "Seret untuk alih", cv_more: "Pilihan lain", cv_del: "Buang", ad_btn: "Tambah", ad_title: "Apa yang kamu nak tambah?", ad_main: "Watak utama", ad_mainD: "Masuk senarai halaman utama", ad_side: "Watak sampingan", ad_sideD: "Dengan kad dan gambarnya", ad_new: "Halaman watak", ad_newD: "Halaman baru untuk seseorang", ad_extra: "Satu maklumat", ad_extraD: "Macam warna kegemaran atau hari jadi", ad_rel: "Kawan atau keluarga", ad_relD: "Seseorang dalam hidupnya", ad_pic: "Gambar untuk galeri", ad_picD: "Dari komputer atau telefon kamu", cv_up: "Alih ke depan", cv_down: "Alih ke belakang", cv_dup: "Salin", cv_pic: "Tukar gambar", cv_addPics: "Tambah gambar", cv_clear: "Buang gambar", cv_b: "Tebal", cv_i: "Condong", cv_link: "Pautan (Ctrl+K)", cv_linkPh: "Halaman wiki atau https://…", cv_lok: "Letak pautan", cv_unlink: "Buang pautan", cv_removed: "Sudah dibuang. Tersilap? Tekan Buat asal.", cv_needAuto: "Untuk lepaskan gambar di sini, perlu simpanan automatik. Buat masa ini, muat naik ke wiki dan tulis namanya.", cv_addRel: "Tambah kawan atau keluarga", cv_addPic: "Tambah gambar", cv_addInfo: "Tambah butiran", dn_title: "Wiki kamu ada rupa baharu yang sedang menunggu", dn_sub: "{n} daripada {all} bahagian belum dipasang. Cuma perlu buat sekali.", dn_how: "Tunjukkan", savedHere: "Disimpan", savedTip: "Disimpan dalam peranti ini. Letak di wiki bila-bila kamu sedia.", m2t: "Dalam tab itu, tekan lama di dalam kotak teks besar dan pilih <b>Pilih semua</b>. Kemudian tekan lama lagi dan pilih <b>Tampal</b>.", h2t: "Di sana: tekan lama → <b>Pilih semua</b> → <b>Tampal</b>, kemudian <b>Simpan</b>.", mwait: "Bila kamu kembali ke tab ini, wiki disemak secara automatik.", notYet: "Perubahan belum kelihatan di wiki. Sudah tekan Simpan?", ck_link: "Kunci diletak dalam projek Vercel untuk pautan ini:", ck_wait: "Menyemak…", ck_server: "Pelayan simpanan (/api/wiki)", ck_server_no: "Pautan ini tiada pelayan (salinan GitHub Pages tak boleh simpan sendiri). Guna pautan Vercel.", ck_keys: "Kunci BOT_USER, BOT_PASS dan EDIT_PIN", ck_keys_no: "Vercel tak nampak kunci itu. Tambah dalam projek ini → Settings → Environment Variables, tandakan Production, kemudian Deployments → Redeploy.", ck_pinlen: "EDIT_PIN ada 10 aksara atau lebih", ck_pinlen_no: "Terlalu pendek. Panjangkan di Vercel, kemudian Redeploy.", ck_pinhere: "PIN disimpan dalam pelayar ini", ck_pinhere_no: "Tulis di bawah, atau buka pautan sekali dengan ?pin=… di hujung.", sampleName: "Nama", offline: "Tiada internet buat masa ini. Apa yang kamu tulis kekal di sini, dan boleh diletak di wiki bila sambungan kembali.", online: "Internet sudah kembali!", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "Tambah lagi", ph_pick: "Tulis atau pilih watak", del: "Buang",
       scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Potret.png", ph_tag: "Label, cth. Kawan",
       why: "Kenapa saya buat fandom ini",
       more: "Pilihan lain", f_nombre: "Nama wiki", f_logo: "Gambar logo", f_derecha: "Teks pendek di atas menu",
@@ -218,8 +218,8 @@
   function fileUrl(name) { return D.wiki + "Special:FilePath/" + encodeURIComponent(name.trim().replace(/ /g, "_")); }
   function inline(s) {
     return h_(s)
-      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a href="#">$2</a>')
-      .replace(/\[\[([^\]]+)\]\]/g, '<a href="#">$1</a>')
+      .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '<a href="#wl:$1">$2</a>')
+      .replace(/\[\[([^\]]+)\]\]/g, '<a href="#wl:$1">$1</a>')
       .replace(/\[(https?:\/\/[^\s\]]+) ([^\]]+)\]/g, '<a href="$1" target="_blank">$2</a>')
       .replace(/'''(.+?)'''/g, "<b>$1</b>").replace(/''(.+?)''/g, "<i>$1</i>");
   }
@@ -263,7 +263,7 @@
   // in the texts tab every fixed text is typed right where it is
   function EL(k) { return LM ? ' data-edit="lbl.' + k + '" data-ink="lbl.' + k + '" data-ph="' + h_(LDEF[k]) + '"' : ""; }
   // canvas marks: data-ink = typed right on the page (plain text only), data-item = can be dragged, data-drop = photos can be dropped
-  function plain(x) { return !/\[\[|\]\]|\{\{|\}\}|<|\[https?:|^\s*\*/m.test(String(x || "")); }
+  function plain(x) { return !/\[\[\s*(File|Image|Archivo|Imagen|Fail|Gambar)\s*:|\{\{|\}\}|<|^\s*\*/m.test(String(x || "")); }
   function INK(p, ph, multi) { return LM ? "" : ' data-ink="' + p + '"' + (ph ? ' data-ph="' + h_(ph) + '"' : "") + (multi ? ' data-multi="1"' : ""); }
   function ITEM(list, i, card) { return LM ? "" : ' data-item="' + list + '" data-i="' + i + '" data-card="' + card + '"'; }
   function DROP(p, many) { return LM ? "" : ' data-drop="' + p + '"' + (many ? ' data-many="1"' : ""); }
@@ -322,7 +322,7 @@
       ".pv-add:hover{background:rgba(217,102,127,.12);outline:none!important}" +
       "[data-sec]{scroll-margin-top:18px}.pv-hi{animation:pvhi 1.6s ease}@keyframes pvhi{0%,55%{box-shadow:0 0 0 4px #D9667F}100%{box-shadow:0 0 0 4px rgba(217,102,127,0)}}" + CANVAS_CSS + "</style></head>" +
       '<body class="skin-fandomdesktop"><div class="main-container">' + body + "</div>" +
-      "<script>(" + canvasScript + ")(" + JSON.stringify({ focus: o.focus, tips: { move: t("cv_move"), more: t("cv_more"), del: t("cv_del"), up: t("cv_up"), down: t("cv_down"), dup: t("cv_dup"), pic: t("cv_pic"), addPics: t("cv_addPics"), clear: t("cv_clear"), b: t("cv_b"), i: t("cv_i") }, icons: { grip: ICON.grip, more: ICON.pencil, del: ICON.x, up: ICON.up, down: ICON.down, dup: ICON.dup, photo: ICON.photo, noPic: ICON.x, bold: ICON.bold, italic: ICON.italic } }).replace(/</g, "\\u003c") + ");<\/script></body></html>";
+      "<script>(" + canvasScript + ")(" + JSON.stringify({ focus: o.focus, tips: { move: t("cv_move"), more: t("cv_more"), del: t("cv_del"), up: t("cv_up"), down: t("cv_down"), dup: t("cv_dup"), pic: t("cv_pic"), addPics: t("cv_addPics"), clear: t("cv_clear"), b: t("cv_b"), i: t("cv_i"), link: t("cv_link"), linkPh: t("cv_linkPh"), lok: t("cv_lok"), unlink: t("cv_unlink") }, pages: charList().map(function (c) { return c.title; }), icons: { grip: ICON.grip, more: ICON.pencil, del: ICON.x, up: ICON.up, down: ICON.down, dup: ICON.dup, photo: ICON.photo, noPic: ICON.x, bold: ICON.bold, italic: ICON.italic, link: ICON.link, ok: ICON.check } }).replace(/</g, "\\u003c") + ");<\/script></body></html>";
   }
   // the page as a canvas: what can be typed, dragged and dropped on
   var CANVAS_CSS =
@@ -333,6 +333,7 @@
     ".cv-bar{position:absolute;z-index:50;display:none;gap:2px;padding:3px;background:#1F1B18;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}" +
     ".cv-bar button{all:unset;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;font:600 14px/1 system-ui,sans-serif;cursor:pointer}" +
     ".cv-bar button:hover{background:rgba(255,255,255,.16)}.cv-bar .cv-grip{cursor:grab;touch-action:none}" +
+    ".cv-in{all:unset;box-sizing:border-box;height:28px;width:210px;padding:0 9px;margin-right:2px;border-radius:7px;background:#fff;color:#1F1B18;font:14px system-ui,sans-serif}" +
     ".cv-sep{width:1px;margin:5px 3px;background:rgba(255,255,255,.2)}.cv-bar.h [data-cv=up] svg,.cv-bar.h [data-cv=down] svg{transform:rotate(-90deg)}" +
     ".cv-drag{opacity:.35}.cv-line{position:absolute;z-index:49;height:4px;background:#D9667F;border-radius:3px;pointer-events:none}.cv-line.v{width:4px}" +
     "[data-drop].cv-over{outline:3px dashed #D9667F!important;outline-offset:4px}" +
@@ -350,6 +351,14 @@
         if (c.nodeType !== 1) return;
         var tag = c.tagName; if (tag === "BR") { out += "\n"; return; }
         var x = wiki(c), st = c.style || {};
+        if (tag === "A") {
+          var hr = c.getAttribute("href") || "", txt = x.trim();
+          if (!txt) return;
+          if (hr.indexOf("#wl:") === 0) { var pg = hr.slice(4).trim(); out += pg === txt.replace(/'{2,}/g, "") ? "[[" + pg + "]]" : "[[" + pg + "|" + txt + "]]"; }
+          else if (/^https?:\/\//.test(hr)) out += "[" + hr + " " + txt + "]";
+          else out += x;
+          return;
+        }
         var mark = function (m) { x = x.replace(/^(\s*)([\s\S]*?)(\s*)$/, function (a, l, mid, r) { return mid ? l + m + mid + m + r : a; }); };
         if (tag === "I" || tag === "EM" || st.fontStyle === "italic") mark("''");
         if (tag === "B" || tag === "STRONG" || /^(bold|[6-9]00)$/.test(st.fontWeight || "")) mark("'''");
@@ -372,6 +381,7 @@
       if (e.key === "Escape" || (e.key === "Enter" && !el.getAttribute("data-multi"))) { e.preventDefault(); el.blur(); }
       // the wiki has no underline
       if ((e.ctrlKey || e.metaKey) && (e.key === "u" || e.key === "U")) e.preventDefault();
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); showBar(el); openLink(); }
     });
     doc.addEventListener("paste", function (e) {
       var el = e.target.closest && e.target.closest("[data-ink]"); if (!el || !e.clipboardData) return;
@@ -392,7 +402,7 @@
       var el = e.target.closest && e.target.closest("[data-ink]"); if (!el) return;
       if (!val(el)) el.innerHTML = "";
       post({ ink: "blur", p: el.getAttribute("data-ink") });
-      setTimeout(function () { if (!inkNow()) showBar(null); }, 0);
+      setTimeout(function () { if (!inkNow() && !linking) showBar(null); }, 0);
     });
     // the little bar on what's under the pointer (or being typed): what you can do with that thing, right there
     var bar = doc.createElement("div"); bar.className = "cv-bar";
@@ -401,8 +411,46 @@
     function B(cv, icon, tip) { return '<button data-cv="' + cv + '" title="' + tip + '" aria-label="' + tip + '">' + o.icons[icon] + "</button>"; }
     function inkNow() { var x = doc.activeElement; return x && x.closest ? x.closest("[data-ink]") : null; }
     function isGrid(items) { var l = {}; items.forEach(function (x) { l[Math.round(x.getBoundingClientRect().left)] = 1; }); return Object.keys(l).length > 1; }
+    // a link: remember the words picked, ask where it goes, put it back on them
+    var linking = null, pages = doc.createElement("datalist"); pages.id = "cv-pages";
+    pages.innerHTML = (o.pages || []).map(function (p) { return '<option value="' + String(p).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") + '">'; }).join("");
+    doc.body.appendChild(pages);
+    function openLink() {
+      var el = inkNow(), sel = getSelection(); if (!el || !sel.rangeCount) return;
+      var rg = sel.getRangeAt(0).cloneRange(), node = rg.commonAncestorContainer, a = (node.nodeType === 1 ? node : node.parentNode).closest("a");
+      if (a && !el.contains(a)) a = null;
+      linking = { el: el, rg: rg, a: a };
+      var now = a ? a.getAttribute("href") || "" : "";
+      bar.innerHTML = '<input class="cv-in" list="cv-pages" placeholder="' + tp.linkPh + '" aria-label="' + tp.link + '">' + B("lok", "ok", tp.lok) + (a ? B("unlink", "noPic", tp.unlink) : "");
+      var inp = bar.querySelector("input"); inp.value = now.indexOf("#wl:") === 0 ? now.slice(4) : now; inp.focus(); inp.select();
+      var r = el.getBoundingClientRect();
+      bar.style.left = Math.max(4, Math.min(r.right + scrollX - bar.offsetWidth + 8, innerWidth + scrollX - bar.offsetWidth - 4)) + "px";
+    }
+    function backToText() { var L = linking; linking = null; if (!L) return null; L.el.focus(); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(L.rg); return L; }
+    function putLink(v) {
+      var L = backToText(); if (!L) return; v = String(v || "").trim();
+      if (v) {
+        var href = /^(https?:\/\/|www\.)/i.test(v) ? (/^www\./i.test(v) ? "https://" + v : v) : "#wl:" + v.replace(/[\[\]{}|<>#]/g, "").trim();
+        var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+        if (L.a) { L.a.setAttribute("href", href); L.el.dispatchEvent(new Event("input", { bubbles: true })); }
+        else if (L.rg.collapsed) doc.execCommand("insertHTML", false, '<a href="' + esc(href) + '">' + esc(href.indexOf("#wl:") === 0 ? href.slice(4) : v) + "</a>&nbsp;");
+        else doc.execCommand("createLink", false, href);
+      }
+      showBar(L.el);
+    }
+    function dropLink() {
+      var L = backToText(); if (!L) return;
+      if (L.a) { var r = doc.createRange(); r.selectNodeContents(L.a); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); doc.execCommand("unlink"); }
+      showBar(L.el);
+    }
+    bar.addEventListener("keydown", function (e) {
+      if (!e.target.classList || !e.target.classList.contains("cv-in")) return;
+      if (e.key === "Enter") { e.preventDefault(); putLink(e.target.value); }
+      if (e.key === "Escape") { e.preventDefault(); var L = backToText(); if (L) showBar(L.el); }
+      e.stopPropagation();
+    });
     function showBar(el) {
-      if (dragging) return;
+      if (dragging || linking) return;
       var ink = inkNow(), it = el && el.closest ? el.closest("[data-item]") : null;
       var dr = ink ? null : el && el.closest ? (el.closest("[data-drop]") || (it && it.querySelector("[data-drop]"))) : null;
       if (ink) it = ink.closest("[data-item]");
@@ -410,7 +458,7 @@
       var anchor = cur || ink || curDrop;
       if (!anchor) { bar.style.display = "none"; return; }
       var h = [], grid = false;
-      if (ink) h.push(B("b", "bold", tp.b) + B("i", "italic", tp.i));
+      if (ink) h.push(B("b", "bold", tp.b) + B("i", "italic", tp.i) + B("link", "link", tp.link));
       if (curDrop) {
         var many = !!curDrop.getAttribute("data-many"), has = !many && !cur && [].some.call(curDrop.querySelectorAll("img"), function (x) { return !!x.getAttribute("src"); });
         h.push(B("pic", "photo", many ? tp.addPics : tp.pic) + (has ? B("clear", "noPic", tp.clear) : "") + (!cur && curDrop.closest("[data-edit]") ? B("more", "more", tp.more) : ""));
@@ -431,9 +479,12 @@
       showBar(e.target.closest("[data-item]") || e.target.closest("[data-drop]"));
     });
     // pressing the bar keeps the cursor (and the selected words) where they were
-    bar.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    bar.addEventListener("mousedown", function (e) { if (!e.target.classList.contains("cv-in")) e.preventDefault(); });
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("[data-cv]"); if (!b) return; var a = b.getAttribute("data-cv");
+      if (a === "link") return openLink();
+      if (a === "lok") return putLink(bar.querySelector(".cv-in").value);
+      if (a === "unlink") return dropLink();
       if (a === "b" || a === "i") { try { doc.execCommand("styleWithCSS", false, false); } catch (x) {} doc.execCommand(a === "b" ? "bold" : "italic"); return; }
       if (a === "pic" && curDrop) return post({ pick: curDrop.getAttribute("data-drop"), many: !!curDrop.getAttribute("data-many") });
       if (a === "clear" && curDrop) return post({ clear: curDrop.getAttribute("data-drop") });

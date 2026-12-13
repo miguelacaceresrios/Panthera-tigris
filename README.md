@@ -22,7 +22,7 @@ With Panthera tigris you change **your Fandom wiki** without knowing any code. Y
 - **Add**, at the top of the page, opens a small list of what you can add there: characters, a detail, a friend, gallery photos or a new character page.
 - Drop a picture from your computer onto a portrait, the profile photo or the gallery. With automatic saving on, it uploads by itself.
 - The strip beside the page shows each part in small and marks where you are. Tap one to go there.
-- Texts with links open their small card, so nothing gets lost.
+- Links too: while you type, the link button (or `Ctrl+K`) asks for a wiki page (it suggests your characters) or a web address. Texts with pictures, templates or lists open their small card, so nothing gets lost.
 
 ## Characters
 

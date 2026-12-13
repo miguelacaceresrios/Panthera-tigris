@@ -1,18 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Panthera tigris: the easy editor for your Fandom wiki">
   <rect width="1200" height="340" rx="28" fill="#FBF8F3"/>
-  <!-- the palette, like paint chips -->
-  <g font-family="'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#6F665E">
-    <rect x="780" y="56" width="70" height="196" rx="14" fill="#1F1B18"/>
-    <rect x="862" y="76" width="70" height="176" rx="14" fill="#D9667F"/>
-    <rect x="944" y="96" width="70" height="156" rx="14" fill="#F1C9D2"/>
-    <rect x="1026" y="116" width="70" height="136" rx="14" fill="#B8752F"/>
-    <rect x="1108" y="136" width="70" height="116" rx="14" fill="#5F8A68"/>
-    <text x="815" y="282" text-anchor="middle">INK</text>
-    <text x="897" y="282" text-anchor="middle">LILY</text>
-    <text x="979" y="282" text-anchor="middle">PETAL</text>
-    <text x="1061" y="282" text-anchor="middle">OCHRE</text>
-    <text x="1143" y="282" text-anchor="middle">SAGE</text>
-  </g>
   <text x="84" y="120" font-family="'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="3" fill="#B9506A">FANDOM WIKI EDITOR · EN · ES · MS</text>
   <text x="80" y="200" font-family="'Playfair Display',Georgia,'Times New Roman',serif" font-size="78" font-weight="800" fill="#1F1B18">Panthera tigris</text>
   <g font-family="'DM Sans','Segoe UI','Helvetica Neue',Arial,sans-serif">

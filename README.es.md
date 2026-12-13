@@ -22,7 +22,7 @@ Con Panthera tigris cambias **tu wiki de Fandom** sin saber nada de código. Ves
 - **Añadir**, arriba de la página, abre una listita con lo que puedes agregar ahí: personajes, un dato, un amigo, fotos a la galería o una página de personaje nueva.
 - Suelta una foto de tu computadora sobre un retrato, la foto del perfil o la galería. Con el guardado automático activo, se sube sola.
 - La tira al lado de la página muestra cada parte en chiquito y marca dónde estás. Toca una para ir ahí.
-- Los textos con enlaces abren su tarjetita, para que no se pierda nada.
+- También enlaces: mientras escribes, el botón de enlace (o `Ctrl+K`) te pide una página del wiki (te sugiere tus personajes) o una dirección web. Los textos con fotos, plantillas o listas abren su tarjetita, para que no se pierda nada.
 
 ## Personajes
 

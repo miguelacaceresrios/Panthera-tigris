@@ -22,7 +22,7 @@ Dengan Panthera tigris kamu boleh tukar **wiki Fandom kamu** tanpa perlu tahu ko
 - **Tambah**, di atas halaman, buka senarai kecil apa yang boleh ditambah di situ: watak, satu maklumat, kawan, gambar galeri atau halaman watak baharu.
 - Lepaskan gambar dari komputer ke atas potret, foto profil atau galeri. Bila simpanan automatik aktif, ia dimuat naik sendiri.
 - Jalur di sebelah halaman tunjuk setiap bahagian dalam saiz kecil dan tanda di mana kamu berada. Sentuh satu untuk pergi ke situ.
-- Teks dengan pautan buka kad kecilnya, supaya tiada yang hilang.
+- Pautan juga: semasa menulis, butang pautan (atau `Ctrl+K`) minta halaman wiki (ia cadangkan watak kamu) atau alamat web. Teks dengan gambar, templat atau senarai buka kad kecilnya, supaya tiada yang hilang.
 
 ## Watak
 

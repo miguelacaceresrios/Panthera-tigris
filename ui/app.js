@@ -17,7 +17,7 @@
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
-      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
+      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
       scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Joyce.png", ph_tag: "Label, e.g. Friend",
       why: "Why I made this fandom",
       more: "More options", f_nombre: "Wiki name", f_logo: "Logo picture", f_derecha: "Short text above the menu",
@@ -49,7 +49,7 @@
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
-      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
+      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
       scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Joyce.png", ph_tag: "Etiqueta, p. ej. Amiga",
       why: "Por qué hice este fandom",
       more: "Más opciones", f_nombre: "Nombre del wiki", f_logo: "Foto del logo", f_derecha: "Texto corto encima del menú",
@@ -81,7 +81,7 @@
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
-      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
+      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
       scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Joyce.png", ph_tag: "Label, cth. Kawan",
       why: "Kenapa saya buat fandom ini",
       more: "Pilihan lain", f_nombre: "Nama wiki", f_logo: "Gambar logo", f_derecha: "Teks pendek di atas menu",
@@ -165,17 +165,18 @@
       lore_url: p.lore_url || "", wattpad_url: p.wattpad_url || "", wattpad_usuario: p.wattpad_usuario || "", por_que: p.por_que || ""
     };
   }
+  function linkPage(m) { var p = String(m.pagina || "").trim(); return p && p !== String(m.nombre || "").trim(); }
   function homeText(h) {
     var L = ["__NOTOC__ __NOEDITSECTION__", "{{Portada",
       "| nombre      = " + v(h.nombre), "| logo_imagen = " + v(h.logo_imagen), "| derecha     = " + v(h.derecha), "",
       "| info =", v(h.info), "", "| main ="];
     h.main.filter(function (m) { return m.nombre.trim(); }).forEach(function (m, i) {
-      L.push("{{EntradaMC|num=" + String(i + 1).padStart(2, "0") + "|nombre=" + v(m.nombre) + (m.pagina.trim() ? "|pagina=" + v(m.pagina) : "") + "}}");
+      L.push("{{EntradaMC|num=" + String(i + 1).padStart(2, "0") + "|nombre=" + v(m.nombre) + (linkPage(m) ? "|pagina=" + v(m.pagina) : "") + "}}");
     });
     L.push("", "| side =");
     h.side.filter(function (m) { return m.nombre.trim(); }).forEach(function (m) {
       L.push("{{TarjetaSC|nombre=" + v(m.nombre) + (m.imagen.trim() ? "|imagen=" + v(m.imagen) : "") +
-        (m.etiqueta.trim() ? "|etiqueta=" + v(m.etiqueta) : "") + (m.pagina.trim() ? "|pagina=" + v(m.pagina) : "") + "}}");
+        (m.etiqueta.trim() ? "|etiqueta=" + v(m.etiqueta) : "") + (linkPage(m) ? "|pagina=" + v(m.pagina) : "") + "}}");
     });
     L.push("", "| lore_url    = " + v(h.lore_url), "| wattpad_url = " + v(h.wattpad_url), "| wattpad_usuario = " + v(wpUser(h)), "", "| por_que =", v(h.por_que), "}}");
     return L.join("\n");
@@ -429,7 +430,8 @@
     if (hasLabels() && !isFresh("labels")) out.push({ pk: "labels", title: "Template:Textos", text: labelsText() });
     Object.keys(S.chars).forEach(function (k) {
       var c = S.chars[k], tx = charText(c);
-      if (S.pub["char:" + k] !== hash(tx) && hasContent(c) && !S.remote["char:" + k]) out.push({ pk: "char:" + k, title: k, text: tx });
+      var real = hasContent(c) || c.created || S.pub["char:" + k] || S.base["char:" + k];
+      if (S.pub["char:" + k] !== hash(tx) && real && !S.remote["char:" + k]) out.push({ pk: "char:" + k, title: k, text: tx });
     });
     return out;
   }
@@ -762,7 +764,20 @@
 
   /* ---------------- small edit card (opens when you tap the page) ---------------- */
   var STATS = ["pronouns", "age", "height", "birthdate", "powers", "species", "role"];
-  var sheetPath = null;
+  var sheetPath = null, sheetHome = null;
+  // the lists as they were when the card opened: renaming a character keeps the link to the page they already have
+  function hasPage(n) {
+    n = String(n || "").trim(); if (!n) return false;
+    var w = (S.wikiChars.main || []).concat(S.wikiChars.side || []);
+    return w.indexOf(n) >= 0 || !!S.chars[n] || !!S.pub["char:" + n];
+  }
+  function keepPage(p) {
+    var m = /^home\.(main|side)\.(\d+)\.nombre$/.exec(p); if (!m || !sheetHome) return;
+    var it = S.home[m[1]][+m[2]], o = sheetHome[m[1]][+m[2]]; if (!it || !o) return;
+    var old = String(o.nombre || "").trim();
+    if (String(it.pagina || "").trim() || !old || it.nombre.trim() === old || !hasPage(old)) return;
+    it.pagina = old;
+  }
   var ALIAS = { "sec:info": "home.info", "sec:why": "home.por_que", "sec:photo": "char.image", "sec:appearance": "char.appearance",
     "sec:personality": "char.personality", "sec:relationships": "char.relationships", "sec:gallery": "char.gallery" };
   function listSheet(l) {
@@ -800,6 +815,8 @@
     if (m) {
       var l = m[1], i = +m[2], base = "home." + l + "." + i + ".";
       var body = field("", base + "nombre", { ph: t("ph_pick"), list: "chnames" }) + nameList();
+      var it0 = S.home[l][i];
+      if (it0 && linkPage(it0)) body += '<small class="linkto">' + esc(t("linksTo")) + " " + esc(it0.pagina) + "</small>";
       if (l === "side") body += field(t("f_image"), base + "imagen", { ph: "Joyce.png", hint: t("picHint"), pic: 1 }) + field(t("tag"), base + "etiqueta", { ph: t("ph_tag") });
       body += '<div class="sh-row"><button class="btn sm" data-act="up" data-l="' + l + '" data-i="' + i + '"' + (i === 0 ? " disabled" : "") + ">↑ " + t("up") + "</button>" +
         '<button class="btn sm" data-act="down" data-l="' + l + '" data-i="' + i + '"' + (i === S.home[l].length - 1 ? " disabled" : "") + ">↓ " + t("down") + "</button>" +
@@ -833,7 +850,7 @@
   function openSheet(p) {
     var it = sheetFor(p); if (!it) return;
     snap();
-    sheetPath = p;
+    sheetPath = p; sheetHome = JSON.parse(JSON.stringify({ main: S.home.main, side: S.home.side }));
     var sh = $("sheet");
     if (!sh) { sh = document.createElement("div"); sh.id = "sheet"; document.body.appendChild(sh); }
     sh.innerHTML = '<div class="sh-head"><b>' + esc(it[0]) + '</b><button class="ib" data-act="shclose" title="' + t("ok") + '">✕</button></div>' + it[1] +
@@ -982,7 +999,7 @@
     create: function () {
       // page names can't have these characters
       var n = ($("newname").value || "").replace(/[:#<>\[\]{}|]/g, "").trim(); if (!n) return;
-      if (!S.chars[n]) S.chars[n] = blankChar(n, "MC"); S.cur = n; save(); render(); goSec("cdata");
+      if (!S.chars[n]) { S.chars[n] = blankChar(n, "MC"); S.chars[n].created = 1; } S.cur = n; save(); render(); goSec("cdata");
     },
     rmchar: function () { if (!confirm(t("confirmRemove"))) return; snap(); delete S.chars[S.cur]; delete S.pub["char:" + S.cur]; S.cur = null; save(); render(); },
     scopy: function (el) { var i = +el.getAttribute("data-i"), s = D.steps[i]; copyText(stepText(i)); window.open(s.url, "_blank", "noopener"); toast(t("copied")); },
@@ -1001,19 +1018,29 @@
   });
 
   // pictures: big ones are made smaller first so they fit; then they go to the wiki and the name is filled in
+  var PIC_EXT = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" };
+  // the wiki only takes simple names: accents go, odd symbols go, and an empty one becomes Picture-date
+  function picName(name, ext) {
+    var stem = String(name || "").replace(/\.[^.]*$/, "");
+    if (stem.normalize) stem = stem.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    stem = stem.replace(/[^\w\-. ()]/g, " ").replace(/\s+/g, " ").replace(/^[\s.\-]+|[\s.\-]+$/g, "").slice(0, 100);
+    if (!stem) { var d = new Date(); stem = "Picture-" + d.toISOString().slice(0, 19).replace(/[T:]/g, "-"); }
+    return stem.charAt(0).toUpperCase() + stem.slice(1) + "." + ext;
+  }
   function prepImage(file) {
     return new Promise(function (ok, bad) {
       var rd = new FileReader();
       rd.onerror = bad;
       rd.onload = function () {
-        var url = rd.result;
-        if (file.size <= 2800000) return ok({ name: file.name, data: url.split(",")[1] });
-        var im = new Image(); im.onerror = bad;
+        var url = rd.result, ext = PIC_EXT[file.type];
+        if (ext && file.size <= 2800000) return ok({ name: picName(file.name, ext), data: url.split(",")[1] });
+        // too big, or a kind the wiki won't take (like iPhone HEIC): redraw it as a JPG
+        var im = new Image(); im.onerror = function () { bad({ code: "type" }); };
         im.onload = function () {
           var k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
           c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          ok({ name: file.name.replace(/\.[^.]+$/, "") + ".jpg", data: c.toDataURL("image/jpeg", 0.88).split(",")[1] });
+          var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          ok({ name: picName(file.name, "jpg"), data: c.toDataURL("image/jpeg", 0.88).split(",")[1] });
         };
         im.src = url;
       };
@@ -1032,7 +1059,7 @@
         changed(sheetPath); toast(t("upOk")); return;
       }
       prepImage(files[i]).then(function (img) { return api({ action: "upload", name: img.name, data: img.data }); })
-        .then(function (j) { names.push(j.name); next(i + 1); }, function () { toast(t("upFail"), true); });
+        .then(function (j) { names.push(j.name); next(i + 1); }, function (e) { toast(t(e && e.code === "type" ? "upType" : "upFail"), true); });
     })(0);
   });
   document.addEventListener("input", function (e) {
@@ -1048,7 +1075,7 @@
       return;
     }
     var p = e.target.getAttribute && e.target.getAttribute("data-p"); if (!p) return;
-    var r = resolve(p); r.obj[r.k] = e.target.value; save(); refreshStatus(); refreshPreview();
+    var r = resolve(p); r.obj[r.k] = e.target.value; keepPage(p); save(); refreshStatus(); refreshPreview();
     var th = document.querySelector && document.querySelector('[data-thumb="' + p + '"]');
     if (th) { var nm = e.target.value.trim(); th.hidden = !nm; th.src = nm ? fileUrl(nm) : ""; }
   });

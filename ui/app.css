@@ -222,3 +222,4 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 .rows .row .ib:disabled{opacity:.35;cursor:default}
 .rthumb{flex:0 0 46px;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);object-fit:cover;background:var(--card2)}
 @media (max-width:640px){.rows .row{flex-wrap:wrap}.rows .row input{flex:1 1 40%}}
+.linkto{display:block;margin:-4px 0 12px;color:var(--dim);font-size:13px}

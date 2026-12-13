@@ -29,11 +29,14 @@ export function allowedTitle(title) {
 }
 
 export function cleanName(name) {
-  let n = String(name || "").split(/[\\/]/).pop().replace(/[^\w\-. ()]/g, "").replace(/\s+/g, " ").trim();
-  const m = /\.([a-z0-9]+)$/i.exec(n);
+  const base = String(name || "").split(/[\\/]/).pop();
+  const m = /\.([a-z0-9]+)$/i.exec(base);
   if (!m || !PIC_TYPES[m[1].toLowerCase()]) return null;
-  if (n.length > 120) n = n.slice(0, 110) + n.slice(n.lastIndexOf("."));
-  return n.charAt(0).toUpperCase() + n.slice(1);
+  // accents go, odd symbols go; a name with nothing left becomes Picture-<date>
+  let stem = base.slice(0, m.index).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\-. ()]/g, " ").replace(/\s+/g, " ").replace(/^[\s.\-]+|[\s.\-]+$/g, "").slice(0, 110);
+  if (!stem) stem = "Picture-" + new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-");
+  return stem.charAt(0).toUpperCase() + stem.slice(1) + "." + m[1].toLowerCase();
 }
 
 // a tiny MediaWiki API client that keeps the login cookies

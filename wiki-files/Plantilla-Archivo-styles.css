@@ -53,7 +53,7 @@
   font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
   color: #C9A43A;
 }
-.arc-logo { font-family: "Cinzel Decorative", "Fraunces", Georgia, serif; color: #E2B93B; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: 0.5px; margin-top: 6px; }
+.arc-logo { font-family: "Cinzel", "Fraunces", Georgia, serif; color: #E2B93B; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: 1px; margin-top: 6px; }
 .arc-header-divisor { width: 1px; align-self: stretch; background: linear-gradient(transparent, #E6C65C, transparent); }
 .arc-header-derecha { flex: 1; }
 .arc-header-texto { color: #7D6F57; margin-bottom: 8px; }
@@ -252,7 +252,7 @@
   color: #E6C65C; margin: 0 auto 14px; max-width: 420px;
   background: linear-gradient(90deg, transparent, #E6C65C 45%, transparent 45%, transparent 55%, #E6C65C 55%, transparent) no-repeat center / 100% 1px;
 }
-.arc-pie-nombre { font-family: "Cinzel Decorative", "Fraunces", Georgia, serif; font-weight: 700; font-size: 18px; color: #FFE494; }
+.arc-pie-nombre { font-family: "Cinzel", "Fraunces", Georgia, serif; font-weight: 700; font-size: 18px; color: #FFE494; }
 .arc-pie-linea { font-size: 14px; color: #A0AEC0; margin: 2px 0 10px; }
 .arc-pie-enlaces a, .arc-pie-enlaces a:visited { margin: 0 10px; font-family: "Fraunces", Georgia, serif; font-weight: 600; color: #E6C65C; text-decoration: none; }
 

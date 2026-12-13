@@ -13,7 +13,7 @@
       tab_home: "Home page", tab_char: "Characters", tab_setup: "Setup",
       status_ok: "Up to date on the wiki", status_no: "Only here for now", publish: "Put it on the wiki",
       preview: "This is how it will look", tapHint: "Tap any text on the page to write. To reorder, drag by the little dots.", ok: "Done", tag: "Label", type: "Type",
-      board: "What would you like to change today?", tab_text: "Page texts", textHint: "Which texts would you like to change?", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles show on every page. Leave one empty and it goes back to the original.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "It couldn't save by itself. Let's do it by hand, it's quick.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", fmt_b: "Bold", fmt_i: "Italic", fmt_l: "Link to a wiki page", fmt_text: "text", undoLast: "Undo", undone: "Undone!", n_newer: "The wiki has newer changes than what you have here. Which one do you keep?", takeWiki: "Use the wiki's", keepMine: "Keep mine", n_foreign: "This page on the wiki was made another way. If you save, it gets replaced.", gotIt: "Got it", n_conflict: "Someone just changed this page on the wiki. Choose which version to keep.", n_first: "First choose: the wiki's version or yours.", tookWiki: "Done: now you have the wiki's version.", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_short: "The EDIT_PIN in Vercel is too short: use at least 10 characters so nobody can guess it. Change it and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a key you make up, 10 characters or more). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
+      board: "What would you like to change today?", strip: "Parts of the page", tab_text: "Page texts", textHint: "Which texts would you like to change?", lblHome: "Home page texts", lblChar: "Character page texts", extra: "More details", extra_ph: "One per line, like: Favorite food: pizza", textsIntro: "These titles show on every page. Leave one empty and it goes back to the original.", sending: "Saving…", pubAll: "Save everything", allSaved: "Everything is on the wiki!", autoFail: "It couldn't save by itself. Let's do it by hand, it's quick.", autoFail2: "Some pages didn't save. Try again.", m_open: "Copy & open the wiki", pickPic: "Choose a picture", pickPics: "Add pictures", uploading: "Uploading picture…", upOk: "Picture uploaded!", upFail: "Couldn't upload the picture.", picHintAuto: "Choose a picture from your device and it uploads by itself.", newTitle: "New character", create: "Create", installAll: "Install everything", autoTitle: "Automatic saving", fmt_b: "Bold", fmt_i: "Italic", fmt_l: "Link to a wiki page", fmt_text: "text", undoLast: "Undo", undone: "Undone!", n_newer: "The wiki has newer changes than what you have here. Which one do you keep?", takeWiki: "Use the wiki's", keepMine: "Keep mine", n_foreign: "This page on the wiki was made another way. If you save, it gets replaced.", gotIt: "Got it", n_conflict: "Someone just changed this page on the wiki. Choose which version to keep.", n_first: "First choose: the wiki's version or yours.", tookWiki: "Done: now you have the wiki's version.", off_file: "This is the file on your computer: automatic saving only works from the Vercel link.", off_nopin: "This browser doesn't have the PIN yet. Type it here or use the ?pin= link.", off_pin: "The PIN is wrong. Type it again.", off_cfg: "Vercel doesn't have the keys yet (BOT_USER, BOT_PASS, EDIT_PIN). Add them and redeploy.", off_short: "The EDIT_PIN in Vercel is too short: use at least 10 characters so nobody can guess it. Change it and redeploy.", off_net: "Couldn't reach /api/wiki. Check that the latest version is deployed.", pinLbl: "PIN", setPin: "Save PIN", test: "Test connection", testing: "Testing…", testOk: "Connected to the wiki as", autoOn: "On: the big button saves straight to the wiki, and pictures upload by themselves.", autoOff: "Off: she copies and pastes by hand. To turn it on (once):", a1: "On Fandom, log in and open <b>Special:BotPasswords</b>. Create one that can edit pages, create pages, upload files and, if you're an admin, edit the site CSS.", a2: "In Vercel → Settings → Environment Variables add <kbd>BOT_USER</kbd> (like <i>Name@PantheraTigris</i>), <kbd>BOT_PASS</kbd> and <kbd>EDIT_PIN</kbd> (a key you make up, 10 characters or more). Then redeploy.", a3: "Send her the link once with <kbd>?pin=YOUR_KEY</kbd> at the end. Her browser remembers it.",
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty, tap to fill it in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
@@ -45,7 +45,7 @@
       tab_home: "Portada", tab_char: "Personajes", tab_setup: "Instalación",
       status_ok: "Al día en el wiki", status_no: "Por ahora solo está aquí", publish: "Ponerlo en el wiki",
       preview: "Así se va a ver", tapHint: "Toca cualquier texto de la página para escribir. Para ordenar, arrastra desde los puntitos.", ok: "Listo", tag: "Etiqueta", type: "Tipo",
-      board: "¿Qué quieres cambiar hoy?", tab_text: "Textos", textHint: "¿Qué textos quieres cambiar?", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos salen en todas las páginas. Si dejas uno vacío, vuelve al original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Lo hacemos a mano, es rápido.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", fmt_b: "Negrita", fmt_i: "Cursiva", fmt_l: "Enlace a una página del wiki", fmt_text: "texto", undoLast: "Deshacer", undone: "¡Deshecho!", n_newer: "El wiki tiene cambios más nuevos que lo que tienes aquí. ¿Con cuál te quedas?", takeWiki: "Usar la del wiki", keepMine: "Quedarme con la mía", n_foreign: "Esta página del wiki está hecha de otra forma. Si guardas, se reemplaza.", gotIt: "Entendido", n_conflict: "Alguien acaba de cambiar esta página en el wiki. Elige con qué versión te quedas.", n_first: "Primero elige: la versión del wiki o la tuya.", tookWiki: "Listo: ahora tienes la versión del wiki.", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_short: "El EDIT_PIN de Vercel es muy corto: usa al menos 10 caracteres para que nadie lo adivine. Cámbialo y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave que inventes, de 10 caracteres o más). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
+      board: "¿Qué quieres cambiar hoy?", strip: "Partes de la página", tab_text: "Textos", textHint: "¿Qué textos quieres cambiar?", lblHome: "Textos de la portada", lblChar: "Textos de los perfiles", extra: "Más datos", extra_ph: "Uno por línea, como: Comida favorita: pizza", textsIntro: "Estos títulos salen en todas las páginas. Si dejas uno vacío, vuelve al original.", sending: "Guardando…", pubAll: "Subir todo", allSaved: "¡Todo está en el wiki!", autoFail: "No se pudo guardar solo. Lo hacemos a mano, es rápido.", autoFail2: "Algunas páginas no se guardaron. Prueba otra vez.", m_open: "Copiar y abrir el wiki", pickPic: "Elegir foto", pickPics: "Añadir fotos", uploading: "Subiendo foto…", upOk: "¡Foto subida!", upFail: "No se pudo subir la foto.", picHintAuto: "Elige una foto de tu dispositivo y se sube sola.", newTitle: "Nuevo personaje", create: "Crear", installAll: "Instalar todo", autoTitle: "Guardado automático", fmt_b: "Negrita", fmt_i: "Cursiva", fmt_l: "Enlace a una página del wiki", fmt_text: "texto", undoLast: "Deshacer", undone: "¡Deshecho!", n_newer: "El wiki tiene cambios más nuevos que lo que tienes aquí. ¿Con cuál te quedas?", takeWiki: "Usar la del wiki", keepMine: "Quedarme con la mía", n_foreign: "Esta página del wiki está hecha de otra forma. Si guardas, se reemplaza.", gotIt: "Entendido", n_conflict: "Alguien acaba de cambiar esta página en el wiki. Elige con qué versión te quedas.", n_first: "Primero elige: la versión del wiki o la tuya.", tookWiki: "Listo: ahora tienes la versión del wiki.", off_file: "Esto es el archivo de tu ordenador: el guardado automático solo funciona desde el enlace de Vercel.", off_nopin: "Este navegador aún no tiene el PIN. Escríbelo aquí o usa el enlace con ?pin=.", off_pin: "El PIN no es correcto. Escríbelo otra vez.", off_cfg: "Vercel aún no tiene las claves (BOT_USER, BOT_PASS, EDIT_PIN). Añádelas y vuelve a desplegar.", off_short: "El EDIT_PIN de Vercel es muy corto: usa al menos 10 caracteres para que nadie lo adivine. Cámbialo y vuelve a desplegar.", off_net: "No se pudo llegar a /api/wiki. Revisa que la última versión esté desplegada.", pinLbl: "PIN", setPin: "Guardar PIN", test: "Probar conexión", testing: "Probando…", testOk: "Conectado al wiki como", autoOn: "Activado: el botón grande guarda directo en el wiki y las fotos se suben solas.", autoOff: "Desactivado: ella copia y pega a mano. Para activarlo (una vez):", a1: "En Fandom, entra con tu cuenta y abre <b>Especial:BotPasswords</b>. Crea una que pueda editar páginas, crear páginas, subir archivos y, si eres admin, editar el CSS del sitio.", a2: "En Vercel → Settings → Environment Variables añade <kbd>BOT_USER</kbd> (como <i>Nombre@PantheraTigris</i>), <kbd>BOT_PASS</kbd> y <kbd>EDIT_PIN</kbd> (una clave que inventes, de 10 caracteres o más). Luego vuelve a desplegar.", a3: "Pásale el enlace una vez con <kbd>?pin=TU_CLAVE</kbd> al final. Su navegador lo recuerda.",
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío, toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
@@ -77,7 +77,7 @@
       tab_home: "Halaman utama", tab_char: "Watak", tab_setup: "Pemasangan",
       status_ok: "Terkini di wiki", status_no: "Buat masa ini hanya di sini", publish: "Letak di wiki",
       preview: "Beginilah rupanya nanti", tapHint: "Sentuh mana-mana teks di halaman untuk menulis. Untuk susun semula, seret pada titik kecil itu.", ok: "Siap", tag: "Label", type: "Jenis",
-      board: "Apa yang kamu nak ubah hari ini?", tab_text: "Teks", textHint: "Teks mana yang kamu nak ubah?", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk ini keluar di setiap halaman. Kalau dibiarkan kosong, ia kembali kepada yang asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual, cepat saja.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", fmt_b: "Tebal", fmt_i: "Condong", fmt_l: "Pautan ke halaman wiki", fmt_text: "teks", undoLast: "Buat asal", undone: "Dibatalkan!", n_newer: "Wiki ada perubahan lebih baharu daripada yang ada di sini. Mana satu kamu mahu simpan?", takeWiki: "Guna versi wiki", keepMine: "Kekalkan saya punya", n_foreign: "Halaman wiki ini dibuat dengan cara lain. Kalau kamu simpan, ia akan diganti.", gotIt: "Faham", n_conflict: "Seseorang baru ubah halaman ini di wiki. Pilih versi yang mahu disimpan.", n_first: "Pilih dulu: versi wiki atau versi kamu.", tookWiki: "Siap: sekarang kamu ada versi wiki.", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_short: "EDIT_PIN di Vercel terlalu pendek: guna sekurang-kurangnya 10 aksara supaya tiada siapa dapat meneka. Tukar dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci yang kamu reka, 10 aksara atau lebih). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
+      board: "Apa yang kamu nak ubah hari ini?", strip: "Bahagian halaman", tab_text: "Teks", textHint: "Teks mana yang kamu nak ubah?", lblHome: "Teks halaman utama", lblChar: "Teks halaman watak", extra: "Butiran lain", extra_ph: "Satu setiap baris, contohnya: Makanan kegemaran: piza", textsIntro: "Tajuk ini keluar di setiap halaman. Kalau dibiarkan kosong, ia kembali kepada yang asal.", sending: "Menyimpan…", pubAll: "Simpan semua", allSaved: "Semua sudah ada di wiki!", autoFail: "Tak dapat simpan sendiri. Jom buat secara manual, cepat saja.", autoFail2: "Ada halaman tak tersimpan. Cuba lagi.", m_open: "Salin & buka wiki", pickPic: "Pilih gambar", pickPics: "Tambah gambar", uploading: "Memuat naik gambar…", upOk: "Gambar dimuat naik!", upFail: "Tak dapat muat naik gambar.", picHintAuto: "Pilih gambar dari peranti kamu dan ia dimuat naik sendiri.", newTitle: "Watak baharu", create: "Cipta", installAll: "Pasang semua", autoTitle: "Simpan automatik", fmt_b: "Tebal", fmt_i: "Condong", fmt_l: "Pautan ke halaman wiki", fmt_text: "teks", undoLast: "Buat asal", undone: "Dibatalkan!", n_newer: "Wiki ada perubahan lebih baharu daripada yang ada di sini. Mana satu kamu mahu simpan?", takeWiki: "Guna versi wiki", keepMine: "Kekalkan saya punya", n_foreign: "Halaman wiki ini dibuat dengan cara lain. Kalau kamu simpan, ia akan diganti.", gotIt: "Faham", n_conflict: "Seseorang baru ubah halaman ini di wiki. Pilih versi yang mahu disimpan.", n_first: "Pilih dulu: versi wiki atau versi kamu.", tookWiki: "Siap: sekarang kamu ada versi wiki.", off_file: "Ini fail di komputer kamu: simpan automatik hanya berfungsi dari pautan Vercel.", off_nopin: "Pelayar ini belum ada PIN. Tulis di sini atau guna pautan ?pin=.", off_pin: "PIN salah. Tulis sekali lagi.", off_cfg: "Vercel belum ada kunci (BOT_USER, BOT_PASS, EDIT_PIN). Tambah dan deploy semula.", off_short: "EDIT_PIN di Vercel terlalu pendek: guna sekurang-kurangnya 10 aksara supaya tiada siapa dapat meneka. Tukar dan deploy semula.", off_net: "Tak dapat sambung ke /api/wiki. Semak versi terbaru sudah di-deploy.", pinLbl: "PIN", setPin: "Simpan PIN", test: "Uji sambungan", testing: "Menguji…", testOk: "Disambung ke wiki sebagai", autoOn: "Hidup: butang besar terus simpan ke wiki, dan gambar dimuat naik sendiri.", autoOff: "Mati: dia salin dan tampal secara manual. Untuk hidupkan (sekali sahaja):", a1: "Di Fandom, log masuk dan buka <b>Special:BotPasswords</b>. Cipta satu yang boleh sunting halaman, cipta halaman, muat naik fail dan, jika kamu admin, sunting CSS laman.", a2: "Di Vercel → Settings → Environment Variables tambah <kbd>BOT_USER</kbd> (contohnya <i>Nama@PantheraTigris</i>), <kbd>BOT_PASS</kbd> dan <kbd>EDIT_PIN</kbd> (kunci yang kamu reka, 10 aksara atau lebih). Kemudian deploy semula.", a3: "Hantar pautan kepadanya sekali dengan <kbd>?pin=KUNCI_KAMU</kbd> di hujung. Pelayarnya akan ingat.",
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong, sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
@@ -149,26 +149,43 @@
     return o;
   }
   function items(s, name) {
-    var out = [], re = new RegExp("\\{\\{" + name + "\\|([^{}]*)\\}\\}", "g"), m;
-    while ((m = re.exec(s || ""))) out.push(params("x|" + m[1]));
+    var out = [], re = new RegExp("\\{\\{" + name + "\\|((?:[^{}]|\\{\\{!\\}\\})*)\\}\\}", "g"), m;
+    while ((m = re.exec(s || ""))) out.push(unAll(params("x|" + m[1])));
     return out;
   }
+  // back from wiki code to what the person typed: {{!}} is a "|", and the stray-brace codes v() writes
+  function un(x) { return String(x).replace(/\{\{!\}\}/g, "|").replace(/&#123;/g, "{").replace(/&#125;/g, "}").replace(/&#91;/g, "[").replace(/&#93;/g, "]"); }
+  function unAll(o) { Object.keys(o).forEach(function (k) { o[k] = un(o[k]); }); return o; }
   // a "|" typed by the user would break the template, unless it's inside [[link|text]]
+  // stray {{ }} [[ ]] (ones that don't pair up) would break it too, so they're written as plain characters
+  var STRAY = { "{": "&#123;", "}": "&#125;", "[": "&#91;", "]": "&#93;" };
   function v(s) {
-    s = String(s || "").trim(); var o = "", d = 0;
-    for (var i = 0; i < s.length; i++) {
-      var c = s[i], n = s[i + 1];
-      if ((c === "{" && n === "{") || (c === "[" && n === "[")) { d++; o += c + n; i++; continue; }
-      if ((c === "}" && n === "}") || (c === "]" && n === "]")) { d = Math.max(0, d - 1); o += c + n; i++; continue; }
-      o += (c === "|" && d === 0) ? "{{!}}" : c;
+    s = String(s || "").trim();
+    var tok = [], st = [], i, c, n;
+    for (i = 0; i < s.length; i++) {
+      c = s[i]; n = s[i + 1];
+      if ((c === "{" || c === "[") && n === c) { st.push(tok.length); tok.push({ t: c + c, ok: false }); i++; }
+      else if ((c === "}" || c === "]") && n === c) {
+        var want = c === "}" ? "{{" : "[[", k = st.length && tok[st[st.length - 1]].t === want ? st.pop() : -1;
+        tok.push({ t: c + c, ok: k >= 0 }); if (k >= 0) tok[k].ok = true; i++;
+      } else tok.push({ t: c });
     }
-    return o.replace(/\{\{!\}\}/g, "{{!}}");
+    var o = "", d = 0;
+    tok.forEach(function (x) {
+      if (x.t.length === 2) {
+        if (!x.ok) { o += STRAY[x.t[0]] + STRAY[x.t[0]]; return; }
+        d += (x.t[0] === "{" || x.t[0] === "[") ? 1 : -1; o += x.t; return;
+      }
+      o += (x.t === "|" && d === 0) ? "{{!}}" : x.t;
+    });
+    return o;
   }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }
 
   /* ---------------- home page ---------------- */
   function parseHome(text) {
     var p = params(findTpl(strip(text), "Portada") || "");
+    ["nombre", "logo_imagen", "derecha", "info", "lore_url", "wattpad_url", "wattpad_usuario", "por_que"].forEach(function (k) { if (p[k] != null) p[k] = un(p[k]); });
     return {
       nombre: p.nombre || "", logo_imagen: p.logo_imagen || "", derecha: p.derecha || "", info: p.info || "",
       main: items(p.main, "EntradaMC").map(function (x) { return { nombre: x.nombre || "", pagina: x.pagina || "" }; }),
@@ -176,6 +193,7 @@
       lore_url: p.lore_url || "", wattpad_url: p.wattpad_url || "", wattpad_usuario: p.wattpad_usuario || "", por_que: p.por_que || ""
     };
   }
+  function sideImg(m) { var c = S.chars[String(m.pagina || m.nombre || "").trim()]; return String(m.imagen || "").trim() || (c && String(c.image || "").trim()) || ""; }
   function linkPage(m) { var p = String(m.pagina || "").trim(); return p && p !== String(m.nombre || "").trim(); }
   function homeText(h) {
     var L = ["__NOTOC__ __NOEDITSECTION__", "{{Portada",
@@ -186,7 +204,7 @@
     });
     L.push("", "| side =");
     h.side.filter(function (m) { return m.nombre.trim(); }).forEach(function (m) {
-      L.push("{{TarjetaSC|nombre=" + v(m.nombre) + (m.imagen.trim() ? "|imagen=" + v(m.imagen) : "") +
+      L.push("{{TarjetaSC|nombre=" + v(m.nombre) + (sideImg(m) ? "|imagen=" + v(sideImg(m)) : "") +
         (m.etiqueta.trim() ? "|etiqueta=" + v(m.etiqueta) : "") + (linkPage(m) ? "|pagina=" + v(m.pagina) : "") + "}}");
     });
     L.push("", "| lore_url    = " + v(h.lore_url), "| wattpad_url = " + v(h.wattpad_url), "| wattpad_usuario = " + v(wpUser(h)), "", "| por_que =", v(h.por_que), "}}");
@@ -267,7 +285,7 @@
     var sc = h.side.map(function (m, i) {
       if (!m.nombre.trim() && LM) return "";
       var b = "home.side." + i + ".";
-      return '<div class="arc-sc"' + E(b + "nombre") + ITEM("home.side", i, b + "nombre") + '><div class="arc-sc-retrato"' + DROP(b + "imagen") + ">" + (m.imagen.trim() ? '<img src="' + h_(fileUrl(m.imagen)) + '" alt="">' : "") + "</div>" +
+      return '<div class="arc-sc"' + E(b + "nombre") + ITEM("home.side", i, b + "nombre") + '><div class="arc-sc-retrato"' + DROP(b + "imagen") + ">" + (sideImg(m) ? '<img src="' + h_(fileUrl(sideImg(m))) + '" alt="">' : "") + "</div>" +
         '<div class="arc-sc-nombre"><a href="#"' + INK(b + "nombre", t("ph_pick")) + ">" + h_(m.nombre) + "</a></div>" + (m.etiqueta.trim() ? '<span class="arc-sc-etiqueta"' + INK(b + "etiqueta") + ">" + h_(m.etiqueta) + "</span>" : "") + "</div>";
     }).join("");
     var body =
@@ -425,6 +443,15 @@
       var fs = [].slice.call(e.dataTransfer.files || []); if (!fs.length) return;
       post({ drop: d.getAttribute("data-drop"), many: !!d.getAttribute("data-many"), files: d.getAttribute("data-many") ? fs : fs.slice(0, 1) });
     });
+    var spyT, spied = "";
+    addEventListener("scroll", function () {
+      clearTimeout(spyT); spyT = setTimeout(function () {
+        var at = "", line = innerHeight * 0.35;
+        q("[data-sec]").forEach(function (el) { if (el.getBoundingClientRect().top < line) at = el.getAttribute("data-sec"); });
+        if (!at) { var f0 = q("[data-sec]")[0]; at = f0 ? f0.getAttribute("data-sec") : ""; }
+        if (at !== spied) { spied = at; post({ spy: at }); }
+      }, 80);
+    }, { passive: true });
     window.addEventListener("message", function (e) {
       var g = e.data && e.data.go; if (!g) return; var el = doc.querySelector("[data-sec=" + g + "]"); if (!el) return;
       scrollTo({ top: el.getBoundingClientRect().top + scrollY - 18, behavior: "smooth" }); el.classList.remove("pv-hi"); void el.offsetWidth; el.classList.add("pv-hi");
@@ -481,7 +508,7 @@
   function blankChar(name, cat) { var c = {}; CF.forEach(function (k) { c[k] = ""; }); c.name = name || ""; c.category = cat || ""; return c; }
   function parseChar(text) {
     var p = params(findTpl(strip(text), "Perfil") || ""), c = blankChar();
-    CF.forEach(function (k) { if (p[k] != null) c[k] = p[k]; });
+    CF.forEach(function (k) { if (p[k] != null) c[k] = un(p[k]); });
     c.relationships = c.relationships.split("\n").map(function (l) { return l.replace(/^\*\s*/, "").trim(); }).filter(Boolean).join("\n");
     c.gallery = c.gallery.replace(/<\/?gallery[^>]*>/g, "").trim();
     c.extra = c.extra.split("\n").map(function (l) {
@@ -508,7 +535,7 @@
   S.home = S.home || parseHome(D.homeText);
   S.chars = S.chars || {}; S.pub = S.pub || {}; S.setup = S.setup || {}; S.lbl = S.lbl || {}; S.lblView = S.lblView || "home";
   // in step with the wiki: revision each page is based on, the wiki's version when both changed, characters in the wiki's categories
-  S.base = S.base || {}; S.remote = S.remote || {}; S.wikiChars = S.wikiChars || { main: [], side: [] };
+  S.base = S.base || {}; S.remote = S.remote || {}; S.wikiChars = S.wikiChars || { main: [], side: [] }; S.hidden = S.hidden || [];
   S.tab = S.tab || "home";
   // first visit: pick the browser language if we have it (Malay, Spanish), else English
   var nav = (navigator.language || "").slice(0, 2);
@@ -554,11 +581,12 @@
     function add(title, cat) { title = title.trim(); if (!title || seen[title]) return; seen[title] = 1; out.push({ title: title, cat: cat }); }
     S.home.main.forEach(function (m) { add(m.pagina || m.nombre, "MC"); });
     S.home.side.forEach(function (m) { add(m.pagina || m.nombre, "SC"); });
-    (S.wikiChars.main || []).forEach(function (n) { add(n, "MC"); });
-    (S.wikiChars.side || []).forEach(function (n) { add(n, "SC"); });
+    (S.wikiChars.main || []).forEach(function (n) { if (S.hidden.indexOf(n) < 0) add(n, "MC"); });
+    (S.wikiChars.side || []).forEach(function (n) { if (S.hidden.indexOf(n) < 0) add(n, "SC"); });
     Object.keys(S.chars).forEach(function (k) { add(k, S.chars[k].category); });
     return out;
   }
+  function onHome(n) { return S.home.main.concat(S.home.side).some(function (m) { return String(m.pagina || m.nombre || "").trim() === n; }); }
   function curChar() {
     if (!S.cur) return null;
     if (!S.chars[S.cur]) {
@@ -820,9 +848,11 @@
   function stateHtml(key) { var ok = isFresh(key); return '<span class="state' + (ok ? " ok" : "") + '">' + (ok ? ICON.check + t("status_ok") : t("status_no")) + "</span>"; }
 
   // the wiki page itself is the editor: tap something and a small card opens with just that box
-  function stage(doc, foot) {
-    return '<section class="card pv stage"><div class="pv-lbl"><span class="hand">' + ICON.tap + "</span>" + t("tapHint") + "</div>" +
-      '<iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe></section>' + (foot ? '<div class="foot">' + foot + "</div>" : "");
+  function stage(doc, foot, strip) {
+    var frame = '<iframe id="pv" title="' + t("preview") + '" srcdoc="' + esc(doc) + '"></iframe>';
+    return '<section class="card pv stage' + (strip ? " has-strip" : "") + '"><div class="pv-lbl"><span class="hand">' + ICON.tap + "</span>" + t("tapHint") + "</div>" +
+      (strip ? '<div class="stage-row"><nav class="strip" id="strip" aria-label="' + esc(t("strip")) + '">' + stripHtml() + "</nav>" + frame + "</div>" : frame) +
+      "</section>" + (foot ? '<div class="foot">' + foot + "</div>" : "");
   }
   function sampleChar() { var c = curChar(); if (c) return [c, S.cur]; var f = charList()[0]; return [S.chars[f && f.title] || blankChar(f ? f.title : t("sampleName"), "MC"), f ? f.title : t("sampleName")]; }
   function currentDoc() {
@@ -905,8 +935,63 @@
         '<i style="background:' + DOTS[i % DOTS.length] + '"></i><b>' + esc(x[1]) + "</b><small>" + esc(p || t("empty")) + "</small></button>";
     }).join("");
   }
+  var spyOn = "";
+  function stripHtml() {
+    return sections().map(function (x, i) {
+      return '<button class="pg" data-act="sec" data-s="' + x[0] + '"><span class="pg-shot" data-shot="' + x[0] + '"></span>' +
+        '<span class="pg-cap"><em>' + (i + 1) + "</em>" + esc(x[1]) + "</span></button>";
+    }).join("");
+  }
+  function markStrip() {
+    var st = $("strip"); if (!st || !st.querySelectorAll || (S.tab === "char" && !curChar())) return;
+    var on = sheetPath && sheetPath.indexOf("sec:") === 0 ? sheetPath.slice(4) : "", secs = sections();
+    [].forEach.call(st.querySelectorAll(".pg"), function (b, i) {
+      var id = b.getAttribute("data-s"), x = secs[i];
+      b.className = "pg" + (id === on ? " on" : "") + (id === spyOn ? " seen" : "") + (x && !peek(x[2]) ? " blank" : "");
+    });
+  }
+  // each picture is a real copy of the page, scaled down and cut to that part
+  var shotFonts = false;
+  function paintShots() {
+    var f = $("pv"), st = $("strip"), d; if (!f || !st) return;
+    try { d = f.contentDocument; } catch (e) { return; }
+    if (!d || !d.body || !st.attachShadow) return;
+    if (!shotFonts) {
+      shotFonts = true;
+      (D.commonCss.match(/@import\s+url\(["']?[^"')]+/g) || []).forEach(function (m) {
+        var l = document.createElement("link"); l.rel = "stylesheet"; l.href = m.replace(/^@import\s+url\(["']?/, ""); document.head.appendChild(l);
+      });
+    }
+    (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () {
+      if ($("pv") !== f || !d.body) return;
+      var css = [].map.call(d.querySelectorAll("style"), function (x) { return x.textContent; }).join("\n")
+        .replace(/@import\s+url\([^)]*\)[^;]*;/g, "").replace(/:root\b/g, ".pg-page").replace(/(^|[}\s,])html(?=[\s{,.:#\[>])/g, "$1.pg-page").replace(/(^|[}\s,])body(?=[\s{,.:#\[>])/g, "$1.pg-body");
+      css += ":host{display:block;position:relative;overflow:hidden;pointer-events:none}.pg-page{position:absolute;left:0;top:0;transform-origin:0 0}" +
+        ".pg-body{min-height:0!important}[data-ink]:empty::before{opacity:.35}";
+      var clone = d.body.cloneNode(true);
+      [].forEach.call(clone.querySelectorAll("script,.cv-bar,.cv-line,.pv-add,iframe"), function (x) { x.remove(); });
+      var html = clone.innerHTML, W = d.documentElement.clientWidth;
+      [].forEach.call(st.querySelectorAll("[data-shot]"), function (box) {
+        var id = box.getAttribute("data-shot"), root = box.shadowRoot || box.attachShadow({ mode: "open" });
+        root.innerHTML = "<style>" + css + '</style><div class="pg-page ' + esc(d.documentElement.className) + '" style="width:' + W + 'px"><div class="pg-body ' + esc(d.body.className) + '">' + html + "</div></div>";
+        var page = root.querySelector(".pg-page"), el = root.querySelector('[data-sec="' + id + '"]');
+        if (!el) { box.style.height = "44px"; page.style.display = "none"; return; }
+        var p0 = page.getBoundingClientRect(), r = el.getBoundingClientRect(), top = r.top - p0.top, left = r.left - p0.left, w = r.width, h = r.height;
+        if (h < 70) {
+          // only the heading carries the mark: take the page down to the next part
+          var next = [].map.call(root.querySelectorAll("[data-sec]"), function (x) { return x.getBoundingClientRect().top - p0.top; })
+            .filter(function (y) { return y > top + 5; }).sort(function (a, b) { return a - b; })[0];
+          h = (next || top + 320) - top;
+          var blk = el.closest(".arc-bloque"); if (blk) { var br = blk.getBoundingClientRect(); left = br.left - p0.left; w = br.width; } else { left = 0; w = W; }
+        }
+        var pad = 10, bw = box.clientWidth || 150, sc = bw / (w + pad * 2);
+        box.style.height = Math.round(Math.min(Math.max((h + pad * 2) * sc, 44), 118)) + "px";
+        page.style.transform = "scale(" + sc + ") translate(" + (pad - left) + "px," + (pad - top) + "px)";
+      });
+    });
+  }
   function board() { return '<section class="card board-card"><div class="pv-lbl">' + t("board") + '</div><div class="board" id="board">' + boardHtml() + "</div></section>"; }
-  function renderBoard() { var b = $("board"); if (b && (S.tab === "home" || S.tab === "text" || (S.tab === "char" && curChar()))) b.innerHTML = boardHtml(); }
+  function renderBoard() { markStrip(); var b = $("board"); if (b && (S.tab === "home" || S.tab === "text" || (S.tab === "char" && curChar()))) b.innerHTML = boardHtml(); }
 
   function viewText() {
     return head("labels", t("tab_text")) + noteBox() + '<section class="card board-card"><div class="pv-lbl">' + t("textHint") + '</div><p class="intro sm">' + t("textsIntro") + "</p>" +
@@ -914,7 +999,7 @@
   }
 
   function viewHome() {
-    return head("home", t("tab_home")) + noteBox() + board() + stage(currentDoc(), '<button class="link" data-act="undo">' + t("undo") + "</button>");
+    return head("home", t("tab_home")) + noteBox() + stage(currentDoc(), '<button class="link" data-act="undo">' + t("undo") + "</button>", true);
   }
 
   function renderPills() {
@@ -930,7 +1015,7 @@
     var c = curChar();
     var pills = '<section class="card"><div class="pills" id="pills"></div></section>';
     if (!c) return pills + '<section class="card"><div class="empty">' + t("noChars") + "</div></section>";
-    return pills + head("char", c.name || S.cur) + noteBox() + board() + stage(currentDoc(), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>");
+    return pills + head("char", c.name || S.cur) + noteBox() + stage(currentDoc(), '<button class="link" data-act="rmchar">' + t("removeChar") + "</button>", true);
   }
 
   var HEALTH = null, healthAsked = false;
@@ -991,6 +1076,7 @@
     closeSheet();
     document.documentElement.lang = S.lang;
     $("view").innerHTML = S.tab === "home" ? viewHome() : S.tab === "char" ? viewChar() : S.tab === "text" ? viewText() : viewSetup();
+    spyOn = ""; var pf = $("pv"); if (pf && pf.addEventListener && $("strip")) pf.addEventListener("load", paintShots);
     renderTabs(); renderPills();
     if (S.tab !== "setup") refreshStatus();
   }
@@ -998,14 +1084,14 @@
   /* ---------------- undo ---------------- */
   // a snapshot before each card opens and before adding / removing / moving / switching version; kept while the tool is open
   var HIST = [];
-  function snapshot() { return JSON.stringify({ home: S.home, chars: S.chars, lbl: S.lbl }); }
+  function snapshot() { return JSON.stringify({ home: S.home, chars: S.chars, lbl: S.lbl, hidden: S.hidden }); }
   function snap() { var x = snapshot(); if (HIST[HIST.length - 1] !== x) HIST.push(x); if (HIST.length > 40) HIST.shift(); }
   function canUndo() { var now = snapshot(); return HIST.some(function (x) { return x !== now; }); }
   function undoLast() {
     var now = snapshot(), x;
     while (HIST.length && (x = HIST.pop()) === now) x = null;
     if (!x) return;
-    var o = JSON.parse(x); S.home = o.home; S.chars = o.chars; S.lbl = o.lbl;
+    var o = JSON.parse(x); S.home = o.home; S.chars = o.chars; S.lbl = o.lbl; S.hidden = o.hidden || [];
     save(); render(); toast(t("undone"));
   }
 
@@ -1256,15 +1342,33 @@
     close: hideModal,
     undo: function () { if (!confirm(t("confirmUndo"))) return; snap(); S.home = parseHome(D.homeText); save(); render(); },
     sel: function (el) { S.cur = el.getAttribute("data-c"); save(); render(); syncPage("char:" + S.cur); },
-    cat: function (el) { snap(); curChar().category = el.getAttribute("data-v"); changed(sheetPath || "char.category"); },
+    cat: function (el) {
+      snap(); var c = curChar(), to = el.getAttribute("data-v"); c.category = to;
+      // a character made here follows its category between the two home lists
+      if (c.created && (to === "MC" || to === "SC")) {
+        var n = S.cur, from = to === "MC" ? "side" : "main", into = to === "MC" ? "main" : "side";
+        var i = S.home[from].map(function (m) { return String(m.pagina || m.nombre).trim(); }).indexOf(n);
+        if (i >= 0) { var m = S.home[from].splice(i, 1)[0]; S.home[into].push(into === "main" ? { nombre: m.nombre, pagina: m.pagina || "" } : { nombre: m.nombre, imagen: "", etiqueta: "", pagina: m.pagina || "" }); }
+      }
+      changed(sheetPath || "char.category");
+    },
     framed: function (el) { snap(); curChar().framed = el.checked ? "yes" : ""; save(); refreshPreview(); refreshStatus(); },
     newchar: function () { openSheet("new"); },
     create: function () {
       // page names can't have these characters
       var n = ($("newname").value || "").replace(/[:#<>\[\]{}|]/g, "").trim(); if (!n) return;
-      if (!S.chars[n]) { S.chars[n] = blankChar(n, "MC"); S.chars[n].created = 1; } S.cur = n; save(); render(); goSec("cdata");
+      snap(); S.hidden = S.hidden.filter(function (x) { return x !== n; });
+      if (!S.chars[n]) { S.chars[n] = blankChar(n, "MC"); S.chars[n].created = 1; }
+      if (!onHome(n)) S.home[S.chars[n].category === "SC" ? "side" : "main"].push(S.chars[n].category === "SC" ? { nombre: n, imagen: "", etiqueta: "", pagina: "" } : { nombre: n, pagina: "" });
+      S.cur = n; save(); render(); goSec("cdata");
     },
-    rmchar: function () { if (!confirm(t("confirmRemove"))) return; snap(); delete S.chars[S.cur]; delete S.pub["char:" + S.cur]; S.cur = null; save(); render(); },
+    rmchar: function () {
+      if (!confirm(t("confirmRemove"))) return; snap();
+      var n = S.cur, off = function (m) { return String(m.pagina || m.nombre || "").trim() !== n; };
+      S.home.main = S.home.main.filter(off); S.home.side = S.home.side.filter(off);
+      delete S.chars[n]; if (S.hidden.indexOf(n) < 0) S.hidden.push(n);
+      S.cur = null; save(); render(); toast(t("cv_removed"));
+    },
     scopy: function (el) { var i = +el.getAttribute("data-i"), s = D.steps[i]; copyText(stepText(i)); window.open(s.url, "_blank", "noopener"); toast(t("copied")); },
     sdone: function (el) { var i = +el.getAttribute("data-i"); markStep(i, stepText(i)); if (i === LBL_STEP) markLabels(); save(); render(); }
   };
@@ -1391,6 +1495,10 @@
   window.addEventListener("message", function (e) {
     var f = $("pv"), d = e.data;
     if (!f || e.source !== f.contentWindow || !d || typeof d !== "object") return;
+    if (typeof d.spy === "string") { spyOn = d.spy; markStrip(); var sb = document.querySelector('#strip .pg[data-s="' + d.spy + '"]'), sr = $("strip");
+      if (sb && sr && sr.scrollHeight > sr.clientHeight + 4) { var bt = sb.offsetTop - sr.offsetTop; if (bt < sr.scrollTop || bt + sb.offsetHeight > sr.scrollTop + sr.clientHeight) sr.scrollTo({ top: bt - 8, behavior: "smooth" }); }
+      if (sb && sr && sr.scrollWidth > sr.clientWidth + 4) sr.scrollTo({ left: sb.offsetLeft - sr.offsetLeft - 8, behavior: "smooth" });
+      return; }
     var p = d.edit;
     if (typeof p === "string") {
       if (p === "add:main" || p === "add:side") {

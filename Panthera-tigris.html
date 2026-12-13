@@ -292,7 +292,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       s_head: "Title & header", s_links: "Lore & Wattpad", s_data: "Details", empty: "Empty — tap to fill in",
       info: "Info", info_ph: "Tell people about your world…",
       mc: "Main characters", sc: "Side characters", ph_name: "Name",
-      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
+      addMC: "+ Add main character", addSC: "+ Add side character", up: "Move up", offline: "No internet right now. Everything you write stays saved here; put it on the wiki when you're back online.", online: "Back online!", linksTo: "Opens the page:", upType: "This kind of picture can't be used here. Try a JPG or PNG.", down: "Move down", r_who: "Who", r_what: "Sister, best friend…", x_lbl: "Favorite food", x_val: "Pizza", g_cap: "Text under it (optional)", r_add: "+ Add one", ph_pick: "Type or pick a character", del: "Remove",
       scExtra: "Pictures and labels (optional)", ph_img: "Picture, e.g. Joyce.png", ph_tag: "Label, e.g. Friend",
       why: "Why I made this fandom",
       more: "More options", f_nombre: "Wiki name", f_logo: "Logo picture", f_derecha: "Short text above the menu",
@@ -324,7 +324,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       s_head: "Título y cabecera", s_links: "Lore y Wattpad", s_data: "Datos", empty: "Vacío — toca para llenarlo",
       info: "Info", info_ph: "Cuenta de qué trata tu mundo…",
       mc: "Personajes principales", sc: "Personajes secundarios", ph_name: "Nombre",
-      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
+      addMC: "+ Añadir principal", addSC: "+ Añadir secundario", up: "Subir", offline: "Ahora no hay internet. Todo lo que escribas queda guardado aquí; ponlo en el wiki cuando vuelva la conexión.", online: "¡Volvió el internet!", linksTo: "Abre la página:", upType: "Este tipo de foto no se puede usar aquí. Prueba con una JPG o PNG.", down: "Bajar", r_who: "Quién", r_what: "Hermana, mejor amiga…", x_lbl: "Comida favorita", x_val: "Pizza", g_cap: "Texto debajo (opcional)", r_add: "+ Añadir", ph_pick: "Escribe o elige un personaje", del: "Quitar",
       scExtra: "Fotos y etiquetas (opcional)", ph_img: "Foto, p. ej. Joyce.png", ph_tag: "Etiqueta, p. ej. Amiga",
       why: "Por qué hice este fandom",
       more: "Más opciones", f_nombre: "Nombre del wiki", f_logo: "Foto del logo", f_derecha: "Texto corto encima del menú",
@@ -356,7 +356,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       s_head: "Tajuk & kepala", s_links: "Lore & Wattpad", s_data: "Butiran", empty: "Kosong — sentuh untuk isi",
       info: "Info", info_ph: "Ceritakan tentang dunia kamu…",
       mc: "Watak utama", sc: "Watak sampingan", ph_name: "Nama",
-      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
+      addMC: "+ Tambah watak utama", addSC: "+ Tambah watak sampingan", up: "Naik", offline: "Tiada internet sekarang. Semua yang kamu tulis tersimpan di sini; letak di wiki bila sambungan kembali.", online: "Internet sudah kembali!", linksTo: "Buka halaman:", upType: "Jenis gambar ini tak boleh digunakan di sini. Cuba JPG atau PNG.", down: "Turun", r_who: "Siapa", r_what: "Adik, kawan baik…", x_lbl: "Makanan kegemaran", x_val: "Piza", g_cap: "Teks di bawah (pilihan)", r_add: "+ Tambah", ph_pick: "Tulis atau pilih watak", del: "Buang",
       scExtra: "Gambar dan label (pilihan)", ph_img: "Gambar, cth. Joyce.png", ph_tag: "Label, cth. Kawan",
       why: "Kenapa saya buat fandom ini",
       more: "Pilihan lain", f_nombre: "Nama wiki", f_logo: "Gambar logo", f_derecha: "Teks pendek di atas menu",
@@ -659,6 +659,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       if (S.tab === "setup") render();
     });
   }
+  function offline() { return window.navigator && navigator.onLine === false; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function t(k) { return T[S.lang][k]; }
   function $(id) { return document.getElementById(id); }
@@ -1226,6 +1227,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
     },
     publish: function (el) {
       var k = el.getAttribute("data-k");
+      if (offline()) { toast(t("offline"), true); return; }
       if (!AUTO) { copyOpen(k); showModal(k); return; }
       var tg = target(k), pk = pubKey(k), label = el.textContent;
       if (S.remote[pk]) { toast(t("n_first"), true); return; }
@@ -1239,6 +1241,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       });
     },
     puball: function (el) {
+      if (offline()) { toast(t("offline"), true); return; }
       el.disabled = true; el.textContent = t("sending");
       saveAll(pending(), function (it) { S.pub[it.pk] = hash(it.text); if (it.pk === "labels") markLabels(); save(); })
         .then(function () { refreshStatus(); toast(t("allSaved")); }, function () { refreshStatus(); toast(t("autoFail2"), true); });
@@ -1258,6 +1261,7 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
       });
     },
     sall: function (el) {
+      if (offline()) { toast(t("offline"), true); return; }
       el.disabled = true; el.textContent = t("sending");
       var list = D.steps.map(function (st, i) { return { i: i, pk: i === LBL_STEP ? "labels" : "", title: st.title, text: stepText(i) }; }).filter(function (x) { return setupState(x.i) !== "ok"; });
       saveAll(list, function (x) { S.setup[x.i] = hash(x.text); if (x.i === LBL_STEP) markLabels(); save(); })
@@ -1364,6 +1368,16 @@ kbd{display:inline-block;background:var(--paper);border:2px solid var(--line);bo
 
   render();
   checkAuto();
+
+  // without internet: tell her once, and check the automatic saving again when it's back
+  if (window.addEventListener) {
+    window.addEventListener("offline", function () { toast(t("offline"), true); });
+    window.addEventListener("online", function () { toast(t("online")); checkAuto(); });
+  }
+  // keep a copy of the tool so it opens without internet (only from the Vercel / GitHub Pages link)
+  if (/^https?:$/.test(LOC.protocol || "") && window.navigator && navigator.serviceWorker) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
 })();
 
 </script>

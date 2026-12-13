@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const read = (...p) => readFileSync(join(DIR, ...p), "utf8").replace(/^﻿/, "");
@@ -94,4 +95,7 @@ mkdirSync(PUB, { recursive: true });
 writeFileSync(join(PUB, "index.html"), html);
 copyFileSync(join(DIR, "manifest.webmanifest"), join(PUB, "manifest.webmanifest"));
 cpSync(join(DIR, "icons"), join(PUB, "icons"), { recursive: true });
+// the offline copy: a new version of the page makes phones replace their saved copy
+const version = createHash("sha1").update(html).digest("hex").slice(0, 10);
+writeFileSync(join(PUB, "sw.js"), read("ui", "sw.js").replace("__VERSION__", version));
 console.log("Panthera-tigris.html y public/ generados");

@@ -76,6 +76,8 @@
 
   render();
   checkAuto();
+  // the #pin= link opened in a tab where the tool was already open: no reload, so read it now
+  window.addEventListener("hashchange", function () { if (pinFromLink()) checkAuto(); });
   checkDesign();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") onBack(); });
 

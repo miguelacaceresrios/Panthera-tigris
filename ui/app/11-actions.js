@@ -76,7 +76,7 @@
       saveAll(pending(), function (it) { S.pub[it.pk] = hash(it.text); if (it.pk === "labels") markLabels(); save(); })
         .then(function () { refreshStatus(); toast(t("allSaved")); }, function () { refreshStatus(); toast(t("autoFail2"), true); });
     },
-    // helper: type the PIN here instead of using the ?pin= link
+    // helper: type the PIN here instead of using the #pin= link
     setpin: function () {
       pin = ($("pinbox").value || "").trim(); try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
       autoWhy = ""; checkAuto(); render();

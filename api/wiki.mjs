@@ -5,7 +5,7 @@
 // Vercel → Settings → Environment Variables:
 //   BOT_USER  bot password user, like "Name@PantheraTigris" (from Special:BotPasswords on the wiki)
 //   BOT_PASS  bot password
-//   EDIT_PIN  a long key you make up, at least 10 characters; the tool sends it with every request (link: ?pin=…)
+//   EDIT_PIN  a long key you make up, at least 10 characters; the tool sends it with every request (link: #pin=…)
 import { timingSafeEqual } from "node:crypto";
 import { SITE, DESIGN_PAGES } from "./_wiki.mjs";
 

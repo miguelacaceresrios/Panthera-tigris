@@ -13,12 +13,23 @@
   var opened = {};
 
   /* ---------------- automatic saving (only when /api/wiki is set up on Vercel) ---------------- */
-  // the helper sends the link once with ?pin=…; the browser keeps it
+  // the helper sends the link once with #pin=… (after the #, so it never leaves the browser); the browser keeps it.
+  // ?pin=… still works for links already sent.
   var TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   var LOC = window.location || {}, PIN_KEY = KEY + "-pin", pin = "", AUTO = false;
   try { pin = localStorage.getItem(PIN_KEY) || ""; } catch (e) {}
-  var pm = /[?&]pin=([^&]+)/.exec(LOC.search || "");
-  if (pm) { pin = decodeURIComponent(pm[1]); try { localStorage.setItem(PIN_KEY, pin); history.replaceState(null, "", LOC.pathname); } catch (e) {} }
+  function pinFromLink() {
+    var pmH = /(^#|&)pin=([^&]*)/.exec(LOC.hash || ""), pmQ = /[?&]pin=([^&]*)/.exec(LOC.search || "");
+    if (pmH || pmQ) {
+      try { pin = decodeURIComponent((pmH ? pmH[2] : pmQ[1]).replace(/\+/g, " ")).trim(); } catch (e) { pin = (pmH ? pmH[2] : pmQ[1]).trim(); }
+      // take it out of the address bar (and history) right away, keeping anything else that was there
+      var rest = function (str, lead) { var p = str.replace(/^[?#]/, "").split("&").filter(function (x) { return x && !/^pin=/.test(x); }).join("&"); return p ? lead + p : ""; };
+      try { if (pin) localStorage.setItem(PIN_KEY, pin); history.replaceState(null, "", LOC.pathname + rest(LOC.search || "", "?") + rest(LOC.hash || "", "#")); } catch (e) {}
+      return true;
+    }
+    return false;
+  }
+  pinFromLink();
   function api(body) {
     body.pin = pin;
     return fetch("/api/wiki", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
